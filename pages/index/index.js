@@ -12,6 +12,7 @@ const {
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
   RARITY_LABEL,
+  RARITY_ORDER,
 } = require('../../data/options.js')
 
 const STORAGE_FLUSH_DELAY_MS = 250
@@ -313,9 +314,15 @@ Page({
     this._drawQuota = safeGet(STORAGE_KEYS.drawQuota, null)
     this._calendar = safeGet(STORAGE_KEYS.fortuneCalendar, null)
     this._tickets = safeGet(STORAGE_KEYS.fortuneTicket, 0)
+    this._ticketGrantDay = safeGet(STORAGE_KEYS.ticketGrantDay, '')
     this._settings = safeGet(STORAGE_KEYS.settings, { fastReveal: false, reduceMotion: false, anniversaries: [] })
     this._totalDraws = safeGet(STORAGE_KEYS.totalDraws, 0)
     this._lastShell = safeGet(STORAGE_KEYS.lastShell, {})
+
+    // 断签清签：进入应用即结算（只取「清零」分支；发放只在 onConfirmEat 真实记账时评估，
+    // 否则第 7 天发签后次日未决定前 streak 仍是 7，每次冷启动都会误发一张）
+    const grant0 = foodLogic.evaluateTicketGrant(this._history, { tickets: this._tickets, lastGrantDay: this._ticketGrantDay })
+    if (!grant0.granted && grant0.tickets !== this._tickets) { this._tickets = grant0.tickets; safeSet(STORAGE_KEYS.fortuneTicket, this._tickets) }
 
     this.setData({ headerDate: util.formatDate(new Date(), true), settings: this._settings }, () => {
       this.updateFilterSummary()
@@ -574,11 +581,19 @@ Page({
   onConfirmEat() {
     const { currentResult } = this.data
     if (!currentResult) return
+    wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })   // 先弹；若下方发福签，发签 toast 顶替它展示
     if (!this._eatLogged) {
       this._eatLogged = true
       this.addToHistory(currentResult, this.data.currentRarity)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
+      const grant = foodLogic.evaluateTicketGrant(this._history, { tickets: this._tickets, lastGrantDay: this._ticketGrantDay })
+      if (grant.granted) {
+        this._tickets = grant.tickets; this._ticketGrantDay = grant.lastGrantDay
+        this.queueStorageWrite(STORAGE_KEYS.fortuneTicket, this._tickets)
+        this.queueStorageWrite(STORAGE_KEYS.ticketGrantDay, this._ticketGrantDay)
+        this.setData({ fortuneTickets: this._tickets })
+        wx.showToast({ title: '连续 7 天 · 获得 🎐 福签', icon: 'none' })
+      }
     }
-    wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })
   },
 
   // ========== 历史 / 收藏 ==========
@@ -703,9 +718,11 @@ Page({
       const dex = (this._ssrCollection || [])
         .filter(e2 => e2 && typeof e2 === 'object' && e2.name)   // 防御：历史脏数据（裸字符串/null/缺字段）不进渲染
         .map(e2 => {
-          const tiers = Object.keys(e2.tiers || {})
+          const tiers = RARITY_ORDER.filter(t => t in (e2.tiers || {}))   // 稳定档位序（R→KOI），不依赖对象键插入序
           const top = ['KOI', 'SSR', 'SR', 'R'].find(t => tiers.includes(t)) || 'R'
-          return { ...e2, topTier: top, topShell: ((e2.tiers || {})[top] || {}).shell || 'milk', tierDots: tiers, full: tiers.length === 4 }
+          const topShell = ((e2.tiers || {})[top] || {}).shell || 'milk'
+          // 只挑渲染要用的字段，不 spread 整条图鉴记录（tiers 等大字段不过渲染层）
+          return { name: e2.name, emoji: e2.emoji, dexNo: e2.dexNo, topShell, tierDots: tiers, full: tiers.length === 4 }
         })
       const cal = this._calendar || { activeDays: 0 }
       this.setData({

@@ -130,7 +130,7 @@
     <view class="sticker mine-stick">
       <view class="mine-sec-row">
         <text class="mine-sec">饭运日历</text>
-        <text class="mine-sec-small">第 {{calendarDays}} / 52 天</text>
+        <text class="mine-sec-small">{{calendarDays > 0 ? '第 ' + calendarDays + ' / 52 天' : '今天扭一颗，开启饭运日历'}}</text>
       </view>
       <view class="cal-track">
         <text class="cal-node {{calendarDays >= 14 ? 'lit' : ''}}" style="left: 27%">👑</text>
@@ -303,6 +303,7 @@
         </view>
         <view class="rule-sec">
           <text class="rule-h">福签</text>
+          <text class="rule-p">连续 7 天一起决定，获得一张 🎐 福签；断签后福签清零，保底计数不受影响。</text>
           <text class="rule-p">持有 🎐 福签时，抽到 R 自动升为 SR，并消耗一张福签。</text>
         </view>
       </scroll-view>

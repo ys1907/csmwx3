@@ -444,6 +444,19 @@ function calendarOnDraw(record, now = Date.now()) {
   return { record: rec, forcedRarity: m.rarity }
 }
 
+// ===== 福签发放：streak 每满 7 天发一张；断签清签不动保底；同日幂等 =====
+// state: { tickets, lastGrantDay } → { tickets, lastGrantDay, granted }
+function evaluateTicketGrant(history, state, now = Date.now()) {
+  const s = state || { tickets: 0, lastGrantDay: '' }
+  const today = dayKey(new Date(now))
+  const cur = computeStreak(history, now).current
+  if (cur === 0 && (s.tickets || 0) > 0) return { tickets: 0, lastGrantDay: s.lastGrantDay || '', granted: false } // 断签清签
+  if (cur > 0 && cur % 7 === 0 && s.lastGrantDay !== today) {
+    return { tickets: (s.tickets || 0) + 1, lastGrantDay: today, granted: true }
+  }
+  return { tickets: s.tickets || 0, lastGrantDay: s.lastGrantDay || '', granted: false }
+}
+
 // ===== 卡面配色表：WXSS 壳色变量与 canvas 分享卡的单一数据源 =====
 const CARD_PALETTES = {
   milk:     { barFrom: '#C9BCAE', barTo: '#B5A793', artBg: '#FBF6EC', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
@@ -500,5 +513,6 @@ module.exports = {
   nextQuotaRefresh,
   calendarOnDraw,
   isFestival,
-  cardPalette
+  cardPalette,
+  evaluateTicketGrant
 }

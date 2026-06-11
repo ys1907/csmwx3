@@ -7,7 +7,7 @@ const {
   computeStreak, buildMealCombo,
   buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor,
   quotaWindowStart, quotaState, nextQuotaRefresh,
-  calendarOnDraw, isFestival, cardPalette
+  calendarOnDraw, isFestival, cardPalette, evaluateTicketGrant
 } = require('./foodLogic.js')
 const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
 
@@ -642,4 +642,27 @@ test('cardPalette: 10 壳全覆盖且字段齐整；未知壳回退 milk', () =>
     }
   }
   assert.equal(cardPalette('R', 'nonsense').barFrom, cardPalette('R', 'milk').barFrom)
+})
+
+test('福签发放: 第7天发放 / 同日幂等 / 第8天不发 / 断签清签', () => {
+  const mk = n => ({ name: 'x', emoji: '🍜', date: new Date(2026, 0, n).toISOString() })
+  const h7 = [1, 2, 3, 4, 5, 6, 7].map(mk)              // 2026-01-01 ~ 01-07 连续 7 天
+  const now7 = new Date(2026, 0, 7, 12, 0).getTime()
+  // ① 第 7 天：发放一张，lastGrantDay 记为今天（dayKey 月份从 0 计）
+  const g1 = evaluateTicketGrant(h7, { tickets: 0, lastGrantDay: '' }, now7)
+  assert.equal(g1.granted, true)
+  assert.equal(g1.tickets, 1)
+  assert.equal(g1.lastGrantDay, '2026-0-7')
+  // ② 同日重复调用：幂等，不再发
+  const g2 = evaluateTicketGrant(h7, g1, now7)
+  assert.equal(g2.granted, false)
+  assert.equal(g2.tickets, 1)
+  // ③ 第 8 天：streak=8 非 7 的倍数，不发
+  const g3 = evaluateTicketGrant(h7.concat([mk(8)]), g1, new Date(2026, 0, 8, 12, 0).getTime())
+  assert.equal(g3.granted, false)
+  assert.equal(g3.tickets, 1)
+  // ④ 断签：最后记录停在前天 → current=0，持有福签清零（lastGrantDay 不变）
+  const g4 = evaluateTicketGrant(h7, g1, new Date(2026, 0, 9, 12, 0).getTime())
+  assert.equal(g4.granted, false)
+  assert.equal(g4.tickets, 0)
 })
