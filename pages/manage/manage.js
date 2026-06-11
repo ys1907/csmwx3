@@ -384,7 +384,15 @@ Page({
       // 换机迁移要带上抽卡与冷却状态（pkData 属已下线玩法，不再导出；导入侧仍兼容旧备份）
       ssrPity: safeGet(STORAGE_KEYS.ssrPity, 0),
       ssrCollection: safeGet(STORAGE_KEYS.ssrCollection, []),
-      cooldownFamilyPicks: safeGet(STORAGE_KEYS.cooldownFamilyPicks, {})
+      cooldownFamilyPicks: safeGet(STORAGE_KEYS.cooldownFamilyPicks, {}),
+      // v8 扭蛋全量状态：饭运日历/福签/发签日/终生抽数/壳色防重/设置/时段配额
+      fortuneCalendar: safeGet(STORAGE_KEYS.fortuneCalendar, null),
+      fortuneTicket: safeGet(STORAGE_KEYS.fortuneTicket, 0),
+      ticketGrantDay: safeGet(STORAGE_KEYS.ticketGrantDay, ''),
+      totalDraws: safeGet(STORAGE_KEYS.totalDraws, 0),
+      lastShell: safeGet(STORAGE_KEYS.lastShell, {}),
+      settings: safeGet(STORAGE_KEYS.settings, null),
+      drawQuota: safeGet(STORAGE_KEYS.drawQuota, null)
     }
     wx.setClipboardData({
       data: JSON.stringify(payload, null, 2),
@@ -464,13 +472,48 @@ Page({
               safeSet(STORAGE_KEYS.ssrPity, Math.max(safeGet(STORAGE_KEYS.ssrPity, 0), payload.ssrPity))
             }
             if (Array.isArray(payload.ssrCollection)) {
+              // 老备份条目无 tiers → 按 migrations v3 同款规则就地变形（默认壳 goldia）；裸字符串/null 条目丢弃
+              const nowIso = new Date().toISOString()
+              const importedDex = payload.ssrCollection
+                .filter(c => c && typeof c === 'object' && c.name)
+                .map(c => c.tiers ? c : {
+                  name: c.name, emoji: c.emoji, category: c.category, dexNo: null,
+                  tiers: { SSR: { date: c.date || nowIso, shell: 'goldia' } },
+                })
               const localDex = safeGet(STORAGE_KEYS.ssrCollection, [])
-              const dexNames = new Set(localDex.map(c => c.name))
-              const mergedDex = localDex.concat(payload.ssrCollection.filter(c => c && c.name && !dexNames.has(c.name)))
+              const dexNames = new Set(localDex.map(c => c && c.name))
+              const mergedDex = localDex.concat(importedDex.filter(c => !dexNames.has(c.name)))
               safeSet(STORAGE_KEYS.ssrCollection, mergedDex)
             }
             if (payload.cooldownFamilyPicks && typeof payload.cooldownFamilyPicks === 'object') {
               safeSet(STORAGE_KEYS.cooldownFamilyPicks, { ...payload.cooldownFamilyPicks, ...safeGet(STORAGE_KEYS.cooldownFamilyPicks, {}) })
+            }
+            // ===== v8 扭蛋状态恢复（老备份无这些键 → 整段静默跳过；粗校验防脏数据） =====
+            // 数字进度键取两边较大值：避免导入旧备份把本地倒退（totalDraws 倒退还会重触发新手第 8 抽必 SSR）
+            if (typeof payload.totalDraws === 'number' && isFinite(payload.totalDraws)) {
+              safeSet(STORAGE_KEYS.totalDraws, Math.max(safeGet(STORAGE_KEYS.totalDraws, 0), payload.totalDraws))
+            }
+            if (typeof payload.fortuneTicket === 'number' && isFinite(payload.fortuneTicket)) {
+              safeSet(STORAGE_KEYS.fortuneTicket, Math.max(safeGet(STORAGE_KEYS.fortuneTicket, 0), payload.fortuneTicket))
+            }
+            if (typeof payload.ticketGrantDay === 'string' && payload.ticketGrantDay) {
+              safeSet(STORAGE_KEYS.ticketGrantDay, payload.ticketGrantDay)
+            }
+            if (payload.fortuneCalendar && typeof payload.fortuneCalendar === 'object') {
+              // 活跃天数少的一侧视为旧档，不让旧备份覆盖本地日历进度
+              const localCal = safeGet(STORAGE_KEYS.fortuneCalendar, null)
+              if (!localCal || (payload.fortuneCalendar.activeDays || 0) >= (localCal.activeDays || 0)) {
+                safeSet(STORAGE_KEYS.fortuneCalendar, payload.fortuneCalendar)
+              }
+            }
+            if (payload.lastShell && typeof payload.lastShell === 'object') {
+              safeSet(STORAGE_KEYS.lastShell, { ...payload.lastShell, ...safeGet(STORAGE_KEYS.lastShell, {}) })  // 本地更近，本地优先
+            }
+            if (payload.settings && typeof payload.settings === 'object') {
+              safeSet(STORAGE_KEYS.settings, { ...safeGet(STORAGE_KEYS.settings, {}), ...payload.settings })  // 恢复语义，备份优先
+            }
+            if (payload.drawQuota && typeof payload.drawQuota === 'object' && safeGet(STORAGE_KEYS.drawQuota, null) === null) {
+              safeSet(STORAGE_KEYS.drawQuota, payload.drawQuota)  // 配额是时段性状态：本机已有则不被备份顶替（防导入刷配额）
             }
             this.computeDisplayFoods(false)
             wx.showToast({ title: '导入成功', icon: 'success' })

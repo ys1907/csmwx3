@@ -11,6 +11,7 @@ const {
   TIME_OPTIONS,
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
+  CATEGORY_OPTIONS,
   RARITY_LABEL,
   RARITY_ORDER,
 } = require('../../data/options.js')
@@ -29,6 +30,14 @@ const REVEAL_TIMELINE = {
 const FAST_REVEAL_FACTOR = 0.5      // 同会话第2抽起 / 设置开启「快速揭晓」
 const REDUCED_TOTAL_MS = 900        // 「减少动效」开关下统一压缩总时长
 const SKIP_LOCK_MS = 600            // 演出前 0.6s 不可跳过
+
+// 图鉴里程碑称号（按已点亮菜数，单位=道，与分册「全部」口径一致）
+const DEX_MILESTONES = [
+  { n: 10, title: '初探食客' },
+  { n: 30, title: '资深食客' },
+  { n: 50, title: '美食家' },
+  { n: 100, title: '传说食神' },
+]
 
 Page({
   data: {
@@ -78,6 +87,12 @@ Page({
     mineHistory: [],
     mineFavorites: [],
     mineDex: [],
+    mineDexView: [],            // 按选中分册过滤后的网格数据（mineDex 仍承担「已点亮」计数）
+    dexBooks: [],               // 分册书架：[{ cat, lit, total }]，首项恒为「全部」
+    dexBookIdx: 0,
+    dexMilestone: null,         // { current, next: {n,title}|null, earned: '' }
+    showDexDetail: false,
+    dexDetail: null,            // { name, emoji, dexNo, cards: [{tier,label,shell,dateStr}] }
     showSettingsSheet: false,
     showRulesSheet: false,
     // ===== 分享 =====
@@ -504,6 +519,8 @@ Page({
   },
 
   onTapBox() {
+    // 打烊自愈：跨过刷新点后点机器即重算配额开门（refreshQuotaView 会把 closed 拨回 idle）
+    if (this.data.boxPhase === 'closed') { this.refreshQuotaView(); this.vibrate('light'); return }
     if (this.data.boxPhase !== 'idle') return
     const now = Date.now()
     const q = foodLogic.quotaState(this._drawQuota, now)
@@ -616,7 +633,7 @@ Page({
     wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })   // 先弹；若下方发福签，发签 toast 顶替它展示
     if (!this._eatLogged) {
       this._eatLogged = true
-      this.addToHistory(currentResult, this.data.currentRarity)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
+      this.addToHistory(currentResult, this.data.currentRarity, this.data.currentShell)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
       const grant = foodLogic.evaluateTicketGrant(this._history, { tickets: this._tickets, lastGrantDay: this._ticketGrantDay })
       if (grant.granted) {
         this._tickets = grant.tickets; this._ticketGrantDay = grant.lastGrantDay
@@ -630,11 +647,12 @@ Page({
 
   // ========== 历史 / 收藏 ==========
 
-  // rarity 可选：扭蛋确认吃时携带稀有度（旧记录无此字段，渲染处自然降级不显徽章）
-  addToHistory(food, rarity) {
+  // rarity/shell 可选：扭蛋确认吃时携带稀有度与壳色（spec §9.2；旧记录无此字段，渲染处自然降级不显徽章）
+  addToHistory(food, rarity, shell) {
     if (!food) return
     const entry = { name: food.name, emoji: food.emoji, date: new Date().toISOString() }
     if (rarity) entry.rarity = rarity
+    if (shell) entry.shell = shell
     const history = [entry, ...(this._history || [])]
     if (history.length > 50) history.length = 50
     this._history = history
@@ -753,12 +771,36 @@ Page({
           const tiers = RARITY_ORDER.filter(t => t in (e2.tiers || {}))   // 稳定档位序（R→KOI），不依赖对象键插入序
           const top = ['KOI', 'SSR', 'SR', 'R'].find(t => tiers.includes(t)) || 'R'
           const topShell = ((e2.tiers || {})[top] || {}).shell || 'milk'
-          // 只挑渲染要用的字段，不 spread 整条图鉴记录（tiers 等大字段不过渲染层）
-          return { name: e2.name, emoji: e2.emoji, dexNo: e2.dexNo, topShell, tierDots: tiers, full: tiers.length === 4 }
+          // 只挑渲染要用的字段，不 spread 整条图鉴记录（tiers 等大字段不过渲染层）；
+          // category 仅供分册过滤，不进迷你卡渲染
+          return { name: e2.name, emoji: e2.emoji, dexNo: e2.dexNo, category: e2.category || '', topShell, tierDots: tiers, full: tiers.length === 4 }
         })
+      this._mineDex = dex
+      // 分册书架：只列图鉴里实际出现过的分册；分母 = 全库该分类菜数（this._foods 全量口径，与「/ 517」一致）
+      const totalByCat = {}
+      ;(this._foods || []).forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
+      const litByCat = {}
+      dex.forEach(d => { if (d.category) litByCat[d.category] = (litByCat[d.category] || 0) + 1 })
+      const dexBooks = [{ cat: '全部', lit: dex.length, total: (this._foods || []).length }]
+      const seenCats = new Set()
+      CATEGORY_OPTIONS.forEach(cat => {
+        if (litByCat[cat]) { seenCats.add(cat); dexBooks.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 }) }
+      })
+      // 词表外分类（老备份/自建菜）兜底追加，不丢册
+      Object.keys(litByCat).forEach(cat => {
+        if (!seenCats.has(cat)) dexBooks.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 })
+      })
+      // 里程碑称号：current = 已点亮菜数（去重后的道数）
+      const litCount = dex.length
+      const earnedM = DEX_MILESTONES.filter(m => litCount >= m.n).pop()
+      const nextM = DEX_MILESTONES.find(m => litCount < m.n) || null
       const cal = this._calendar || { activeDays: 0 }
       this.setData({
         activeTab: 'mine',
+        dexBooks,
+        dexBookIdx: 0,           // 每次进「我的」回到「全部」册
+        mineDexView: dex,
+        dexMilestone: { current: litCount, next: nextM, earned: earnedM ? earnedM.title : '' },
         mineProfile: foodLogic.buildTasteProfile(history, this._favorites || [], this._foods || []),
         mineStreak: foodLogic.computeStreak(history, Date.now()),
         // rarityLabel 在此预映射：KOI 等枚举值不直出 WXML（界面显示「锦鲤」）
@@ -776,6 +818,38 @@ Page({
       this.setData({ activeTab: 'home' })
     }
   },
+
+  // 分册书架：切换分册 → 网格只看该 category（首项「全部」不过滤）
+  onSelectDexBook(e) {
+    const idx = Number(e.currentTarget.dataset.index) || 0
+    const books = this.data.dexBooks || []
+    if (idx < 0 || idx >= books.length) return
+    const all = this._mineDex || []
+    this.setData({
+      dexBookIdx: idx,
+      mineDexView: idx === 0 ? all : all.filter(d => d.category === books[idx].cat),
+    })
+  },
+
+  // 单菜详情：点迷你卡查看已收各档卡（按 R→KOI 稳定档位序）
+  openDexDetail(e) {
+    const name = e.currentTarget.dataset.name
+    const entry = (this._ssrCollection || []).find(c => c && typeof c === 'object' && c.name === name)
+    if (!entry) return
+    const tiers = entry.tiers || {}
+    const cards = RARITY_ORDER.filter(t => t in tiers).map(t => ({
+      tier: t,
+      label: RARITY_LABEL[t] || t,
+      shell: (tiers[t] || {}).shell || 'milk',
+      dateStr: (tiers[t] || {}).date ? util.formatDate(new Date(tiers[t].date)) : '',
+    }))
+    this.setData({
+      showDexDetail: true,
+      dexDetail: { name: entry.name, emoji: entry.emoji, dexNo: entry.dexNo, cards },
+    })
+  },
+
+  closeDexDetail() { this.setData({ showDexDetail: false }) },
 
   goToManage() {
     wx.navigateTo({ url: '/pages/manage/manage' })

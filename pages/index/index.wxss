@@ -276,15 +276,15 @@
   opacity: 0; animation: flashPop calc(0.5s * var(--f, 1)) ease-in-out forwards; animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1)); }
 @keyframes flashPop { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.9); } }
 .dark .burst-flash { background: radial-gradient(circle, rgba(255,236,200,0.50) 28%, rgba(255,236,200,0) 70%); }
-/* 墨边半壳：上黄下奶（通用壳色，硬编不随档变） */
+/* 墨边半壳：吃当抽壳色（burst-layer 挂 shell--X 注入 --s1/--s2；无变量时回退通用黄/奶） */
 .burst-half {
   position: absolute; left: 50%; top: 42%; width: 150rpx; height: 84rpx; margin: -84rpx 0 0 -75rpx;
-  box-sizing: border-box; border: var(--ink-border); background: #FFC53D;
+  box-sizing: border-box; border: var(--ink-border); background: var(--s2, #FFC53D);
   opacity: 0; animation: halfFly calc(0.5s * var(--f, 1)) ease-out forwards;
   animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1));
 }
 .burst-half-t { border-radius: 84rpx 84rpx 0 0; }
-.burst-half-b { margin-top: 0; border-radius: 0 0 84rpx 84rpx; background: #FFF3D6; animation-name: halfFlyB; }
+.burst-half-b { margin-top: 0; border-radius: 0 0 84rpx 84rpx; background: var(--s1, #F2F5F8); animation-name: halfFlyB; }
 @keyframes halfFly {
   0%  { transform: translate(0, 0) rotate(0); opacity: 0; }
   14% { transform: translate(-20rpx, -24rpx) rotate(-8deg); opacity: 1; }
@@ -475,6 +475,18 @@
   padding: 4rpx 16rpx;
 }
 
+/* 图鉴分册书架：横滚贴纸药丸（激活红药丸同 .chip-active 语言）+ 右缘渐隐；零 animation */
+.book-wrap { position: relative; margin-top: 18rpx; }
+.book-scroll { white-space: nowrap; }
+.book-chip {
+  display: inline-block; margin-right: 12rpx; padding: 8rpx 22rpx; box-sizing: border-box;
+  font-size: 20rpx; font-weight: 700; color: var(--text-primary);
+  background: var(--shell-white); border: 2rpx solid var(--ink); border-radius: var(--radius-pill);
+}
+.book-chip-on { background: var(--pop-red); color: #fff; font-weight: 800; box-shadow: 2rpx 2rpx 0 var(--ink); }
+/* 渐隐提示条：纯 view 不绑事件（小程序无 pointer-events，60rpx 窄条不碍滚动） */
+.book-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 60rpx; background: linear-gradient(90deg, transparent, var(--card-bg)); }
+
 /* 图鉴迷你卡网格（集齐制；零 animation；无未获得占位） */
 .dex-grid { display: flex; flex-wrap: wrap; gap: 18rpx; margin-top: 18rpx; }
 .mini-card {
@@ -498,6 +510,28 @@
   font-size: 16rpx; font-weight: 800; color: #fff; background: var(--pop-red);
   border: 2rpx solid var(--ink); border-radius: var(--radius-pill); padding: 2rpx 8rpx;
 }
+
+/* 图鉴里程碑称号行：达成徽章（同福签 chip 语言）+ 下一档差距小字 */
+.dex-mile { display: flex; align-items: center; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
+.dex-mile-badge {
+  font-size: 20rpx; font-weight: 800; color: #B3262C;
+  background: #FFE9E6; border: 2rpx solid #B3262C; border-radius: var(--radius-pill); padding: 4rpx 16rpx;
+}
+.dex-mile-next { font-size: 20rpx; font-weight: 700; color: var(--text-tertiary); }
+
+/* 图鉴单菜详情 Sheet：横排已收档位贴纸卡（壳色 --bar/--art 取自宿主 shell--X；零 animation） */
+.dex-detail-cards { display: flex; justify-content: center; gap: 16rpx; margin-top: 24rpx; }
+.dex-dcard {
+  width: 120rpx; flex-shrink: 0; box-sizing: border-box; text-align: center;
+  border: 3rpx solid var(--ink); border-radius: 12rpx; overflow: hidden;
+  background: var(--art, var(--paper)); box-shadow: 3rpx 3rpx 0 var(--ink);
+}
+.dex-dcard-bar { height: 12rpx; border-bottom: 2rpx solid var(--ink); background: linear-gradient(90deg, var(--bar1), var(--bar2)); }
+.dex-dcard-label { display: block; font-size: 24rpx; font-weight: 800; color: var(--text-primary); padding-top: 12rpx; }
+.dex-dcard-date { display: block; font-size: 18rpx; font-weight: 700; color: var(--text-tertiary); padding: 4rpx 6rpx 14rpx; }
+/* KOI 黑钻深底上压回浅色文字（--art 为深色） */
+.dex-dcard.shell--blackdia .dex-dcard-label { color: #F4F2FF; }
+.dex-dcard.shell--blackdia .dex-dcard-date { color: #7E8BB4; }
 
 /* 饭运日历：墨边进度条 + 里程碑节点（14/28/52 → 27%/54%/100% 等比） */
 .cal-track { position: relative; height: 36rpx; margin: 16rpx 6rpx 6rpx; }

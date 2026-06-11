@@ -50,7 +50,7 @@
           <view wx:if="{{revealRarity === 'KOI'}}" class="cap-koi">🎏</view>
           <view wx:if="{{revealRarity === 'KOI'}}" class="cap-leak"></view>
         </view>
-        <view class="burst-layer rarity--{{revealRarity}} {{fastReveal ? 'fast' : ''}}">
+        <view class="burst-layer shell--{{revealShell}} rarity--{{revealRarity}} {{fastReveal ? 'fast' : ''}}">
           <view class="burst-flash"></view>
           <view class="burst-half burst-half-t"></view><view class="burst-half burst-half-b"></view>
           <view class="spark" wx:for="{{[0,1,2,3,4,5,6,7,8,9,10,11]}}" wx:key="*this" style="--i:{{item}}"></view>
@@ -115,17 +115,33 @@
         <text class="mine-sec-small">已点亮 {{mineDex.length}}</text>
       </view>
       <view wx:if="{{mineDex.length === 0}}" class="mine-empty">还没抽到卡，去扭一颗 🎰</view>
-      <view wx:else class="dex-grid">
-        <view wx:for="{{mineDex}}" wx:key="name" class="mini-card">
-          <view class="mini-bar shell--{{item.topShell}}"></view>
-          <view wx:if="{{item.full}}" class="mini-full">全家福</view>
-          <text class="mini-emoji">{{item.emoji}}</text>
-          <text class="mini-name">{{item.name}}</text>
-          <text class="mini-no">No.{{item.dexNo || '???'}}</text>
-          <view class="mini-dots">
-            <view wx:for="{{item.tierDots}}" wx:for-item="td" wx:key="*this" class="tier-dot tier-dot--{{td}}"></view>
+      <block wx:else>
+        <!-- 分册书架：横滚贴纸药丸，右缘渐隐提示还能滚（零动画） -->
+        <view class="book-wrap">
+          <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="book-scroll">
+            <view wx:for="{{dexBooks}}" wx:key="cat"
+                  class="book-chip {{dexBookIdx === index ? 'book-chip-on' : ''}}"
+                  bindtap="onSelectDexBook" data-index="{{index}}">{{item.cat}} {{item.lit}}/{{item.total}}</view>
+          </scroll-view>
+          <view class="book-fade"></view>
+        </view>
+        <view class="dex-grid">
+          <view wx:for="{{mineDexView}}" wx:key="name" class="mini-card" bindtap="openDexDetail" data-name="{{item.name}}">
+            <view class="mini-bar shell--{{item.topShell}}"></view>
+            <view wx:if="{{item.full}}" class="mini-full">全家福</view>
+            <text class="mini-emoji">{{item.emoji}}</text>
+            <text class="mini-name">{{item.name}}</text>
+            <text class="mini-no">No.{{item.dexNo || '???'}}</text>
+            <view class="mini-dots">
+              <view wx:for="{{item.tierDots}}" wx:for-item="td" wx:key="*this" class="tier-dot tier-dot--{{td}}"></view>
+            </view>
           </view>
         </view>
+      </block>
+      <!-- 里程碑称号：已达成的最高称号 + 下一档差距 -->
+      <view class="dex-mile" wx:if="{{dexMilestone}}">
+        <text wx:if="{{dexMilestone.earned}}" class="dex-mile-badge">称号 · {{dexMilestone.earned}}</text>
+        <text wx:if="{{dexMilestone.next}}" class="dex-mile-next">再点亮 {{dexMilestone.next.n - dexMilestone.current}} 道 → {{dexMilestone.next.title}}</text>
       </view>
     </view>
 
@@ -310,6 +326,23 @@
           <text class="rule-p">持有 🎐 福签时，抽到 R 自动升为 SR，并消耗一张福签。</text>
         </view>
       </scroll-view>
+    </view>
+  </view>
+
+  <!-- ===== 图鉴单菜详情 Sheet（已收各档卡，零动画） ===== -->
+  <view class="sheet-overlay" wx:if="{{showDexDetail}}" bindtap="closeDexDetail" catchtouchmove="onModalContentTap">
+    <view class="sheet" catchtap="onModalContentTap">
+      <view class="sheet-handle"></view>
+      <text class="sheet-title">{{dexDetail.emoji}} {{dexDetail.name}}</text>
+      <text class="sheet-sub">No.{{dexDetail.dexNo || '???'}} / 520</text>
+      <view class="dex-detail-cards">
+        <view wx:for="{{dexDetail.cards}}" wx:key="tier" class="dex-dcard shell--{{item.shell}}">
+          <view class="dex-dcard-bar"></view>
+          <text class="dex-dcard-label">{{item.label}}</text>
+          <text class="dex-dcard-date">{{item.dateStr}}</text>
+        </view>
+      </view>
+      <view class="btn-eat sheet-apply" hover-class="btn-eat-hover" hover-stay-time="70" bindtap="closeDexDetail">关闭</view>
     </view>
   </view>
 

@@ -100,3 +100,8 @@ canvas 现画 TCG 分享卡。两个页面：`pages/index`（玩法）、`pages/
   WXSS 颜色收编、pkData 死键回收等——详见会话记录或重新评估。
 - 远程旧分支 `origin/docs/add-readme`、`origin/feat/dish-reasonableness` 可删（破坏性，需用户确认）。
 - 避雷选项「健康/糯」在数据里命中极少、`MEAL_ROLE_OPTIONS` 词表无人引用——留着无害，可顺手清。
+- **老用户升级礼（知情记录，不修）**：升级到 v8 后 `totalDraws` 从 0 起算，老用户会再享一次
+  「新手第 8 抽必 SSR」——视作升级礼。
+- spec §3.2「SSR/KOI 揭晓 0.5s 不可跳过签名节拍」未实现（当前跳过直达卡面），待产品确认是否要补。
+- 老 SSR 图鉴迁移条目 `dexNo` 为 null（再抽到同菜时自动回填）；如需一次性回填，可写脚本按 name
+  反查 v8 种子的 `dexNo`。
