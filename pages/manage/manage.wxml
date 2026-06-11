@@ -140,7 +140,7 @@
   </view>
 
   <!-- ===== 新增 / 编辑 Sheet ===== -->
-  <view class="sheet-overlay" wx:if="{{showFoodSheet}}" bindtap="closeFoodSheet">
+  <view class="sheet-overlay" wx:if="{{showFoodSheet}}" bindtap="closeFoodSheet" catchtouchmove="onModalContentTap">
     <view class="sheet-content" catchtap="onModalContentTap">
       <view class="sheet-solid-bg"></view>
       <view class="sheet-body">
@@ -173,14 +173,14 @@
           <text wx:for="{{foodFormTagsPreview}}" wx:key="*this" class="form-tag-pill">{{item}}</text>
         </view>
         <button class="btn-pop" style="width:100%;margin-top:24rpx;" bindtap="saveFood">{{editingId ? '保存' : '添加'}}</button>
-        <button wx:if="{{editingId}}" class="btn-pop" style="width:100%;margin-top:12rpx;" bindtap="deleteFood" data-id="{{editingId}}">删除菜品</button>
+        <button wx:if="{{editingId}}" class="btn-pop btn-pop-ghost btn-delete-ghost" style="width:100%;margin-top:12rpx;" bindtap="deleteFood" data-id="{{editingId}}">删除菜品</button>
         <button class="btn-pop btn-pop-ghost" style="width:100%;margin-top:8rpx;" bindtap="closeFoodSheet">取消</button>
       </view>
     </view>
   </view>
 
   <!-- ===== 删除确认 Sheet（自绘贴纸风，替代 wx.showModal） ===== -->
-  <view class="sheet-overlay" wx:if="{{confirmDeleteId}}" bindtap="onCancelDelete">
+  <view class="sheet-overlay" wx:if="{{confirmDeleteId}}" bindtap="onCancelDelete" catchtouchmove="onModalContentTap">
     <view class="sheet-content" catchtap="onModalContentTap">
       <view class="sheet-solid-bg"></view>
       <view class="sheet-body">

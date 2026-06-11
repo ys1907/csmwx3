@@ -305,6 +305,8 @@
   color: var(--text-primary);
   margin-bottom: 24rpx;
 }
+/* 编辑 Sheet 内「删除菜品」：红字红边幽灵钮，与保存实心红区分 */
+.btn-delete-ghost { color: var(--pop-red); border-color: var(--pop-red); }
 /* 删除确认 Sheet 的说明文字 */
 .sheet-confirm-desc {
   display: block;

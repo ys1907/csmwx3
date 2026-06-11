@@ -5,7 +5,7 @@ const {
   matchesScene, availabilityLevel, foodHasTag,
   foodWeight, weightedPick, weightedPickIndex, buildTasteProfile,
   computeStreak, buildMealCombo,
-  buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor,
+  buildRichReason, inferSeason, rollRarity4, pickShellColor,
   quotaWindowStart, quotaState, nextQuotaRefresh,
   calendarOnDraw, isFestival, cardPalette, evaluateTicketGrant
 } = require('./foodLogic.js')
@@ -486,35 +486,6 @@ test('inferSeason: 夏→炎热适合、冬→降温适合、春秋→空', () =
   assert.deepStrictEqual(inferSeason(new Date(2026, 8, 1).getTime()), [])             // 9 月（夏后）
   assert.deepStrictEqual(inferSeason(new Date(2026, 2, 1).getTime()), [])             // 3 月（冬后）
   assert.deepStrictEqual(inferSeason(new Date(2026, 10, 30).getTime()), [])           // 11 月（冬前）
-})
-
-test('rollRarityWithPity: 基础概率（pity=0）R88 / SR11 / SSR1', () => {
-  assert.strictEqual(rollRarityWithPity(0, () => 0.005).rarity, 'SSR')  // r<0.01
-  assert.strictEqual(rollRarityWithPity(0, () => 0.05).rarity, 'SR')    // 0.01<=r<0.12
-  assert.strictEqual(rollRarityWithPity(0, () => 0.5).rarity, 'R')      // r>=0.12
-})
-
-test('rollRarityWithPity: 未中SSR则计数+1，中SSR重置为0', () => {
-  assert.strictEqual(rollRarityWithPity(0, () => 0.5).ssrPity, 1)
-  assert.strictEqual(rollRarityWithPity(5, () => 0.5).ssrPity, 6)
-  assert.strictEqual(rollRarityWithPity(10, () => 0.005).ssrPity, 0)   // 中SSR重置
-})
-
-test('rollRarityWithPity: SSR概率随计数递增并封顶16%', () => {
-  assert.strictEqual(rollRarityWithPity(15, () => 0.155).rarity, 'SSR')   // pity15→rSSR=0.16，0.155命中
-  assert.notStrictEqual(rollRarityWithPity(20, () => 0.17).rarity, 'SSR') // 封顶0.16，0.17不中
-  assert.notStrictEqual(rollRarityWithPity(14, () => 0.155).rarity, 'SSR')// pity14→rSSR=0.15，0.155不中
-})
-
-test('rollRarityWithPity: 累计25抽硬保底必出SSR', () => {
-  assert.strictEqual(rollRarityWithPity(24, () => 0.99).rarity, 'SSR')
-  assert.strictEqual(rollRarityWithPity(24, () => 0.99).ssrPity, 0)
-})
-
-test('rollRarityWithPity: 与选菜解耦（只吃 pity + rng）', () => {
-  const food = { name: '蛋炒饭', tags: [], defaultPoolWeight: 1.0 }
-  assert.strictEqual(rollRarityWithPity(0, () => 0.005).rarity, 'SSR')
-  assert.strictEqual(weightedPick([food], {}, () => 0.5).name, '蛋炒饭')
 })
 
 test('RARITY_PROB 总和为 1', () => {

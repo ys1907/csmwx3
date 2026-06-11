@@ -89,7 +89,7 @@
         <view class="dish-actions">
           <view class="btn-pop-ghost btn-retry" hover-class="opacity-60" hover-stay-time="70" catchtap="onRetry">↻ 再扭一颗</view>
           <view class="btn-pop btn-eat" catchtap="onConfirmEat">就吃这个</view>
-          <text class="share-link" catchtap="onShareResult">📤 生成分享卡片</text>
+          <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" catchtap="onShareResult">📤 生成分享卡片</text>
         </view>
       </block>
     </view>
@@ -181,7 +181,7 @@
   </view>
 
   <!-- ===== 筛选 Sheet ===== -->
-  <view class="sheet-overlay" wx:if="{{showFilterSheet}}" bindtap="closeFilterSheet">
+  <view class="sheet-overlay" wx:if="{{showFilterSheet}}" bindtap="closeFilterSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <view class="sheet-head">
@@ -194,13 +194,13 @@
       <view class="filter-row" bindtap="openTimePicker"><text class="filter-label">时间</text><view class="filter-val {{filters.timeIdx > 0 ? 'active' : ''}}"><text>{{timeOptions[filters.timeIdx]}}</text><text class="chev">›</text></view></view>
       <view class="filter-row" bindtap="openTastePicker"><text class="filter-label">口味</text><view class="filter-val {{filters.tasteIdx > 0 ? 'active' : ''}}"><text>{{tasteOptions[filters.tasteIdx]}}</text><text class="chev">›</text></view></view>
       <view class="filter-row" bindtap="openAvoidPicker"><text class="filter-label">避免</text><view class="filter-val {{filters.avoid ? 'active' : ''}}"><text>{{filters.avoid || '未选择'}}</text><text class="chev">›</text></view></view>
-      <view class="toggle-row"><text class="filter-label">排除最近 3 天</text><view class="toggle {{excludeRecent ? 'on' : ''}}" bindtap="onToggleExclude"></view></view>
+      <view class="toggle-row" bindtap="onToggleExclude"><text class="filter-label">排除最近 3 天</text><view class="toggle {{excludeRecent ? 'on' : ''}}"></view></view>
       <view class="btn-eat sheet-apply" bindtap="closeFilterSheet">应用筛选</view>
     </view>
   </view>
 
   <!-- ===== 选择器 Sheet ===== -->
-  <view class="sheet-overlay" wx:if="{{showPickerSheet}}" bindtap="closePickerSheet">
+  <view class="sheet-overlay" wx:if="{{showPickerSheet}}" bindtap="closePickerSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <text class="sheet-title">{{pickerTitle}}</text>
@@ -214,7 +214,7 @@
   </view>
 
   <!-- ===== 凑一桌 Sheet ===== -->
-  <view class="sheet-overlay {{comboClosing ? 'out' : ''}}" wx:if="{{showCombo}}" bindtap="closeCombo">
+  <view class="sheet-overlay {{comboClosing ? 'out' : ''}}" wx:if="{{showCombo}}" bindtap="closeCombo" catchtouchmove="onModalContentTap">
     <view class="sheet {{comboClosing ? 'out' : ''}}" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <text class="sheet-title">🍱 一桌好菜</text>
@@ -234,17 +234,17 @@
   </view>
 
   <!-- ===== 设置 Sheet ===== -->
-  <view class="sheet-overlay" wx:if="{{showSettingsSheet}}" bindtap="closeSettingsSheet">
+  <view class="sheet-overlay" wx:if="{{showSettingsSheet}}" bindtap="closeSettingsSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <text class="sheet-title">设置</text>
-      <view class="toggle-row">
+      <view class="toggle-row" bindtap="onToggleFastReveal">
         <text class="filter-label">快速揭晓</text>
-        <view class="toggle {{settings.fastReveal ? 'on' : ''}}" bindtap="onToggleFastReveal"></view>
+        <view class="toggle {{settings.fastReveal ? 'on' : ''}}"></view>
       </view>
-      <view class="toggle-row">
+      <view class="toggle-row" bindtap="onToggleReduceMotion">
         <text class="filter-label">减少动效</text>
-        <view class="toggle {{settings.reduceMotion ? 'on' : ''}}" bindtap="onToggleReduceMotion"></view>
+        <view class="toggle {{settings.reduceMotion ? 'on' : ''}}"></view>
       </view>
       <view class="filter-row">
         <text class="filter-label">纪念日 1</text>
@@ -271,7 +271,7 @@
   </view>
 
   <!-- ===== 概率与规则 Sheet（全部如实公示） ===== -->
-  <view class="sheet-overlay" wx:if="{{showRulesSheet}}" bindtap="closeRulesSheet">
+  <view class="sheet-overlay" wx:if="{{showRulesSheet}}" bindtap="closeRulesSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <text class="sheet-title">概率与规则</text>

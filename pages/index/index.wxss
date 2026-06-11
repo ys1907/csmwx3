@@ -596,6 +596,7 @@
 .rm .card-sweep { animation: none !important; }
 .rm .dish-card { animation: fadeIn 0.25s ease !important; }
 .rm .machine-dome .dome-cap, .rm .machine, .rm .machine-knob { animation: none !important; }
+.rm .intro-capsule { animation: fadeIn 0.3s ease both !important; }
 /* 系统级「减少动态效果」：同 .rm 内容（app.wxss 全局兜底只压时长，这里补功能性替代帧） */
 @media (prefers-reduced-motion: reduce) {
   .reveal-capsule { animation: rmCapsule 0.5s ease forwards !important; animation-delay: 0.1s !important; }
@@ -604,4 +605,5 @@
   .card-sweep { animation: none !important; }
   .dish-card { animation: fadeIn 0.25s ease !important; }
   .machine-dome .dome-cap, .machine, .machine-knob { animation: none !important; }
+  .intro-capsule { animation: fadeIn 0.3s ease both !important; }
 }

@@ -1054,9 +1054,10 @@ Page({
           ctx.fillText(this.fitText(ctx, this.data.resultReason, 460), 300, 550)
         }
 
-        // 8. 属性章：时间/场景两枚圆角药丸，水平居中于 y=600
+        // 8. 属性章：时间/场景两枚圆角药丸，水平居中于 y=600（time 映射与 wxml 屏显一致）
         ctx.font = '22px sans-serif'
-        const pills = [currentResult.time, currentResult.scene].filter(Boolean)
+        const timeLabel = currentResult.time ? (currentResult.time === '快' ? '约 15 分钟' : '约 30 分钟') : ''
+        const pills = [timeLabel, currentResult.scene].filter(Boolean)
         if (pills.length) {
           const pillH = 44, pillGap = 16, pillPad = 22
           const widths = pills.map((t) => ctx.measureText(t).width + pillPad * 2)
