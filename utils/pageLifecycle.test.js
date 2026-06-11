@@ -58,6 +58,11 @@ function withIndexPage(run) {
   const context = {
     scale() {}, fillRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
     arcTo() {}, closePath() {}, fill() {}, stroke() {}, fillText() {}, arc() {},
+    // T16 TCG 卡面重绘新增依赖的 canvas 2d API
+    save() {}, restore() {}, clip() {}, rect() {}, translate() {}, rotate() {},
+    ellipse() {}, setLineDash() {}, strokeText() {},
+    measureText: text => ({ width: String(text).length * 12 }),
+    createLinearGradient: () => ({ addColorStop() {} }),
   }
   const share = {
     selectorCount: 0, exports: [], saves: [],

@@ -158,7 +158,8 @@ Page({
     }
   },
 
-  // 绘制 5:4 分享封面（500×400）：奶油底 + 白卡 + 大 emoji + 文案。复用按需挂载的 #shareCanvas。
+  // 绘制 5:4 转发封面（500×400）：有结果=多巴胺底 + 白卡 + 稀有度章；无结果=简笔扭蛋机。
+  // 复用按需挂载的 #shareCanvas，保留 3 秒超时回退（见 onShareAppMessage）。
   buildShareCover(food) {
     return new Promise((resolve, reject) => {
       if (this._shareBusy) { reject(new Error('share canvas busy')); return }
@@ -172,32 +173,63 @@ Page({
               const canvas = res[0].node
               this._shareCanvasNode = canvas
               const ctx = canvas.getContext('2d')
-              const dpr = (wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2
+              // dpr 封顶 2：高分屏 3x 下 500×400 也只画 1000×800，内存/耗时减半，肉眼无差
+              const dpr = Math.min((wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2, 2)
               const w = 500, h = 400
               canvas.width = w * dpr
               canvas.height = h * dpr
               ctx.scale(dpr, dpr)
-              ctx.fillStyle = '#FCF7F1'
+              const rarity = food ? this.data.currentRarity : ''
+              const isDark = rarity === 'KOI'
+              const pal = foodLogic.cardPalette(rarity, this.data.currentShell)
+              const ink = isDark ? '#060509' : '#2B2B2B'
+              // 页面底：多巴胺黄 / KOI 深底
+              ctx.fillStyle = isDark ? '#1E1B22' : '#FFD43D'
               ctx.fillRect(0, 0, w, h)
-              // 白色圆角卡
-              const x = 28, y = 28, rw = w - 56, rh = h - 56, r = 28
-              ctx.fillStyle = '#FFFFFF'
-              ctx.beginPath()
-              ctx.moveTo(x + r, y)
-              ctx.lineTo(x + rw - r, y); ctx.arcTo(x + rw, y, x + rw, y + rh, r)
-              ctx.lineTo(x + rw, y + rh - r); ctx.arcTo(x + rw, y + rh, x, y + rh, r)
-              ctx.lineTo(x + r, y + rh); ctx.arcTo(x, y + rh, x, y, r)
-              ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + rw, y, r)
-              ctx.closePath(); ctx.fill()
-              ctx.textAlign = 'center'
-              ctx.font = '130px sans-serif'
-              ctx.fillText(food ? food.emoji : '🎁', w / 2, 195)
-              ctx.fillStyle = '#4A3F3A'
-              ctx.font = 'bold 42px sans-serif'
-              ctx.fillText(food ? food.name : '到底该吃啥', w / 2, 280)
-              ctx.fillStyle = '#FF9466'
-              ctx.font = '24px sans-serif'
-              ctx.fillText(food ? '今天就吃这个！' : '轻触揭晓今天的命运', w / 2, 326)
+              if (food) {
+                // 居中白卡：先偏移 8px 纯黑硬投影，再卡底 + 8px 墨边
+                const cx = 70, cy = 44, cw = 360, ch = 312, cr = 20
+                ctx.fillStyle = '#000000'
+                ctx.beginPath(); this.drawRoundRect(ctx, cx + 8, cy + 8, cw, ch, cr); ctx.fill()
+                ctx.fillStyle = pal.cardBg
+                ctx.beginPath(); this.drawRoundRect(ctx, cx, cy, cw, ch, cr); ctx.fill()
+                ctx.lineWidth = 8
+                ctx.strokeStyle = ink
+                ctx.beginPath(); this.drawRoundRect(ctx, cx, cy, cw, ch, cr); ctx.stroke()
+                ctx.textAlign = 'center'
+                // 顶部小稀有度章：barFrom 圆角条 + RARITY_LABEL 白字
+                const label = RARITY_LABEL[rarity] || ''
+                if (label) {
+                  ctx.font = 'bold 22px sans-serif'
+                  const bw = Math.max(76, ctx.measureText(label).width + 40)
+                  ctx.fillStyle = pal.barFrom
+                  ctx.beginPath(); this.drawRoundRect(ctx, 250 - bw / 2, 66, bw, 36, 18); ctx.fill()
+                  ctx.fillStyle = '#FFFFFF'
+                  ctx.textBaseline = 'middle'
+                  ctx.fillText(label, 250, 84)
+                  ctx.textBaseline = 'alphabetic'
+                }
+                ctx.font = '110px sans-serif'
+                ctx.fillText(food.emoji, 250, 230)
+                ctx.fillStyle = pal.nameColor
+                ctx.font = 'bold 40px sans-serif'
+                ctx.fillText(this.fitText(ctx, food.name, 320), 250, 320)
+              } else {
+                // 无结果（idle 分享）：简笔扭蛋机三笔（白圆顶 + 白方身 + 红圆钮，全部墨边）
+                ctx.lineWidth = 6
+                ctx.strokeStyle = '#2B2B2B'
+                ctx.fillStyle = '#FFFFFF'
+                ctx.beginPath(); ctx.arc(250, 152, 62, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke()
+                ctx.beginPath(); this.drawRoundRect(ctx, 192, 152, 116, 88, 14); ctx.fill(); ctx.stroke()
+                ctx.fillStyle = '#E5484D'
+                ctx.beginPath(); ctx.arc(250, 196, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+                ctx.textAlign = 'center'
+                ctx.fillStyle = '#2B2B2B'
+                ctx.font = 'bold 36px sans-serif'
+                ctx.fillText('到底该吃啥', 250, 308)
+                ctx.font = '22px sans-serif'
+                ctx.fillText('轻触揭晓今天的命运', 250, 348)
+              }
               wx.canvasToTempFilePath({
                 canvas,
                 success: (r2) => { this.releaseShareCanvas(); resolve(r2.tempFilePath) },
@@ -846,6 +878,38 @@ Page({
     })
   },
 
+  // ===== 公共绘制工具（buildShareCover / drawShareCard 两路径共用） =====
+
+  // 圆角矩形 path（只描路径，beginPath/fill/stroke 由调用方控制）
+  drawRoundRect(c, x, y, rw, rh, r) {
+    if (rw < 2 * r) r = rw / 2
+    if (rh < 2 * r) r = rh / 2
+    c.moveTo(x + r, y)
+    c.lineTo(x + rw - r, y); c.arcTo(x + rw, y, x + rw, y + rh, r)
+    c.lineTo(x + rw, y + rh - r); c.arcTo(x + rw, y + rh, x, y + rh, r)
+    c.lineTo(x + r, y + rh); c.arcTo(x, y + rh, x, y, r)
+    c.lineTo(x, y + r); c.arcTo(x, y, x + rw, y, r)
+    c.closePath()
+  },
+
+  // 放射线：不依赖 conic 渐变 API（兼容性参差），单 path 拼扇形（24 楔，交替填充）
+  drawRays(ctx, cx, cy, radius, color) {
+    ctx.save(); ctx.beginPath()
+    for (let i = 0; i < 24; i += 2) {
+      const a0 = (i * 15) * Math.PI / 180, a1 = ((i + 1) * 15) * Math.PI / 180
+      ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, a0, a1)
+    }
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore()
+  },
+
+  // 文本按可用宽度截断（超出补 …）；依赖调用前已设好 ctx.font
+  fitText(ctx, text, maxWidth) {
+    let t = String(text || '')
+    if (ctx.measureText(t).width <= maxWidth) return t
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1)
+    return t + '…'
+  },
+
   drawShareCard(currentResult, requestId) {
     if (!this._isPageVisible || requestId !== this._shareRequestId) return
     const query = wx.createSelectorQuery()
@@ -860,41 +924,189 @@ Page({
         const canvas = res[0].node
         this._shareCanvasNode = canvas
         const ctx = canvas.getContext('2d')
-        const dpr = (wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2
+        // dpr 封顶 2：600×800 在 3x 屏要画 1800×2400，内存压力大且收益肉眼不可见
+        const dpr = Math.min((wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2, 2)
         const w = 600, h = 800
         canvas.width = w * dpr
         canvas.height = h * dpr
         ctx.scale(dpr, dpr)
-        const drawRoundRect = function(c, x, y, rw, rh, r) {
-          if (rw < 2 * r) r = rw / 2
-          if (rh < 2 * r) r = rh / 2
-          c.moveTo(x + r, y)
-          c.lineTo(x + rw - r, y); c.arcTo(x + rw, y, x + rw, y + rh, r)
-          c.lineTo(x + rw, y + rh - r); c.arcTo(x + rw, y + rh, x, y + rh, r)
-          c.lineTo(x + r, y + rh); c.arcTo(x, y + rh, x, y, r)
-          c.lineTo(x, y + r); c.arcTo(x, y, x + rw, y, r)
-          c.closePath()
-        }
-        ctx.fillStyle = '#FCF7F1'
+
+        // ===== TCG 五段式卡面：页面底 / 卡体 / 顶条 / 艺术窗 / 文字区 =====
+        const rarity = this.data.currentRarity || 'R'
+        const shell = this.data.currentShell
+        const pal = foodLogic.cardPalette(rarity, shell)
+        const isDark = rarity === 'KOI'                       // blackdia 暗卡
+        const isSSR = shell === 'ice' || shell === 'goldia'
+        const ink = isDark ? '#060509' : '#2B2B2B'            // 墨边
+        const subColor = isDark ? '#7E8BB4' : '#8A7A6E'       // 次要文字
+        const pillInk = isDark ? '#F4F2FF' : '#2B2B2B'        // 暗卡上墨色不可见，药丸提亮一档
+        const CARD = { x: 40, y: 40, w: 520, h: 720, r: 24 }
+        const BAR_BOTTOM = 124, ART_BOTTOM = 420
+
+        // 1. 页面底：多巴胺黄 / KOI 深底
+        ctx.fillStyle = isDark ? '#1E1B22' : '#FFD43D'
         ctx.fillRect(0, 0, w, h)
-        ctx.fillStyle = '#fff'
-        ctx.beginPath(); drawRoundRect(ctx, 40, 40, w - 80, h - 80, 32); ctx.fill()
-        ctx.strokeStyle = '#FF9466'
-        ctx.lineWidth = 4
-        ctx.beginPath(); ctx.moveTo(w / 2 - 60, 120); ctx.lineTo(w / 2 + 60, 120); ctx.stroke()
-        ctx.font = '120px sans-serif'; ctx.textAlign = 'center'
-        ctx.fillText(currentResult.emoji, w / 2, 280)
-        ctx.fillStyle = '#4A3F3A'; ctx.font = 'bold 48px sans-serif'
-        ctx.fillText(currentResult.name, w / 2, 380)
-        ctx.fillStyle = '#9B8D85'; ctx.font = '28px sans-serif'
-        ctx.fillText(`${currentResult.category} · ${currentResult.scene} · ${currentResult.budget}`, w / 2, 440)
-        ctx.fillStyle = '#B8ADA3'; ctx.font = '24px sans-serif'
-        ctx.fillText('今天这顿，交给运气', w / 2, 520)
-        ctx.fillText('到底该吃啥', w / 2, 560)
-        ctx.fillStyle = '#FBEAF1'
-        ctx.beginPath(); ctx.arc(w / 2, 660, 50, 0, Math.PI * 2); ctx.fill()
-        ctx.fillStyle = '#B8ADA3'; ctx.font = '20px sans-serif'
-        ctx.fillText('扫码一起决定', w / 2, 740)
+
+        // 2. 卡体：先偏移 12px 纯黑硬投影，再卡底（8px 墨边最后压在所有内容上）
+        ctx.fillStyle = '#000000'
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x + 12, CARD.y + 12, CARD.w, CARD.h, CARD.r); ctx.fill()
+        ctx.fillStyle = pal.cardBg
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.fill()
+
+        // 卡内填充统一裁剪进卡体圆角，顶条/艺术窗的方角不外溢
+        ctx.save()
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.clip()
+
+        // 3. 顶条：稀有度渐变 + 底部 3px 墨线；左 RARITY_LABEL，右图鉴编号
+        const barGrad = ctx.createLinearGradient(CARD.x, CARD.y, CARD.x + CARD.w, BAR_BOTTOM)
+        barGrad.addColorStop(0, pal.barFrom); barGrad.addColorStop(1, pal.barTo)
+        ctx.fillStyle = barGrad
+        ctx.fillRect(CARD.x, CARD.y, CARD.w, BAR_BOTTOM - CARD.y)
+        ctx.fillStyle = ink
+        ctx.fillRect(CARD.x, BAR_BOTTOM - 3, CARD.w, 3)
+        ctx.textBaseline = 'middle'
+        ctx.textAlign = 'left'
+        ctx.font = 'bold 40px sans-serif'
+        const rarityText = RARITY_LABEL[rarity] || rarity
+        ctx.fillStyle = '#FFFFFF'
+        ctx.fillText(rarityText, 68, 82)
+        if (!isDark) {           // 亮卡浅色顶条上白字加 1px 深描边保对比
+          ctx.lineWidth = 1
+          ctx.strokeStyle = '#2B2B2B'
+          ctx.strokeText(rarityText, 68, 82)
+        }
+        ctx.textAlign = 'right'
+        ctx.font = '24px sans-serif'
+        ctx.fillStyle = '#FFFFFF'
+        ctx.fillText(`No.${currentResult.dexNo || '???'} / 520`, 532, 84)
+
+        // 4. 艺术窗：artBg + 放射线 + 椭圆投影 + 大 emoji（投影先画）
+        ctx.fillStyle = pal.artBg
+        ctx.fillRect(CARD.x, BAR_BOTTOM, CARD.w, ART_BOTTOM - BAR_BOTTOM)
+        ctx.save()
+        ctx.beginPath(); ctx.rect(CARD.x, BAR_BOTTOM, CARD.w, ART_BOTTOM - BAR_BOTTOM); ctx.clip()
+        this.drawRays(ctx, 300, 290, 280, pal.rayColor)
+        ctx.beginPath()
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(0,0,0,0.16)'
+        ctx.ellipse(300, 380, 90, 16, 0, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'alphabetic'
+        ctx.font = '160px sans-serif'
+        ctx.fillText(currentResult.emoji, 300, 300)
+
+        // 5. SSR（ice/goldia）叠层：45° 虹彩罩 + 固定白高光斜带 + 旋转皇冠
+        if (isSSR) {
+          const iri = ctx.createLinearGradient(CARD.x, BAR_BOTTOM, CARD.x + CARD.w, ART_BOTTOM)
+          iri.addColorStop(0, 'rgba(96,216,255,0.18)')
+          iri.addColorStop(0.5, 'rgba(255,128,190,0.18)')
+          iri.addColorStop(1, 'rgba(255,214,82,0.18)')
+          ctx.fillStyle = iri
+          ctx.fillRect(CARD.x, BAR_BOTTOM, CARD.w, ART_BOTTOM - BAR_BOTTOM)
+          ctx.save()
+          ctx.translate(300, 272); ctx.rotate(-Math.PI / 4)
+          ctx.fillStyle = 'rgba(255,255,255,0.5)'
+          ctx.fillRect(-320, -14, 640, 28)
+          ctx.restore()
+          ctx.save()
+          ctx.translate(430, 180); ctx.rotate(12 * Math.PI / 180)
+          ctx.font = '36px sans-serif'
+          ctx.fillText('👑', 0, 0)
+          ctx.restore()
+        }
+
+        // 6. KOI 叠层：四道火彩斜带 + 🎏（棱镜双层边在卡边最后画）
+        if (isDark) {
+          const flames = [
+            { x: 210, y: 230, rot: -38, c: '255,60,110' },   // #FF3C6E
+            { x: 330, y: 200, rot: -52, c: '255,210,60' },   // #FFD23C
+            { x: 270, y: 330, rot: -30, c: '90,255,190' },   // #5AFFBE
+            { x: 400, y: 290, rot: -58, c: '110,170,255' },  // #6EAAFF
+          ]
+          flames.forEach((f) => {
+            ctx.save()
+            ctx.translate(f.x, f.y); ctx.rotate(f.rot * Math.PI / 180)
+            const g = ctx.createLinearGradient(-170, 0, 170, 0)
+            g.addColorStop(0, `rgba(${f.c},0)`)
+            g.addColorStop(0.5, `rgba(${f.c},0.5)`)
+            g.addColorStop(1, `rgba(${f.c},0)`)
+            ctx.fillStyle = g
+            ctx.fillRect(-170, -10, 340, 20)
+            ctx.restore()
+          })
+          ctx.font = '32px sans-serif'
+          ctx.fillText('🎏', 470, 170)
+        }
+        ctx.restore()   // 退出艺术窗 clip
+        ctx.fillStyle = ink
+        ctx.fillRect(CARD.x, ART_BOTTOM - 3, CARD.w, 3)
+        ctx.restore()   // 退出卡体 clip
+
+        // 7. 菜名 + 推荐理由
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'alphabetic'
+        ctx.fillStyle = pal.nameColor
+        ctx.font = 'bold 52px sans-serif'
+        ctx.fillText(this.fitText(ctx, currentResult.name, 460), 300, 500)
+        if (this.data.resultReason) {
+          ctx.fillStyle = subColor
+          ctx.font = '24px sans-serif'
+          ctx.fillText(this.fitText(ctx, this.data.resultReason, 460), 300, 550)
+        }
+
+        // 8. 属性章：时间/场景两枚圆角药丸，水平居中于 y=600
+        ctx.font = '22px sans-serif'
+        const pills = [currentResult.time, currentResult.scene].filter(Boolean)
+        if (pills.length) {
+          const pillH = 44, pillGap = 16, pillPad = 22
+          const widths = pills.map((t) => ctx.measureText(t).width + pillPad * 2)
+          let px = 300 - (widths.reduce((a, b) => a + b, 0) + pillGap * (pills.length - 1)) / 2
+          pills.forEach((t, i) => {
+            ctx.beginPath(); this.drawRoundRect(ctx, px, 600 - pillH / 2, widths[i], pillH, pillH / 2)
+            ctx.lineWidth = 2
+            ctx.strokeStyle = isDark ? 'rgba(244,242,255,0.55)' : '#2B2B2B'
+            ctx.stroke()
+            ctx.fillStyle = pillInk
+            ctx.textBaseline = 'middle'
+            ctx.fillText(t, px + widths[i] / 2, 600)
+            px += widths[i] + pillGap
+          })
+        }
+
+        // 9. 卡脚：左「今日饭运」右日期 + 二维码占位圆 + 扫码文案（配色 token 化）
+        ctx.font = '20px sans-serif'
+        ctx.textBaseline = 'alphabetic'
+        ctx.fillStyle = subColor
+        ctx.textAlign = 'left'
+        ctx.fillText('今日饭运', 76, 700)
+        ctx.textAlign = 'right'
+        ctx.fillText(util.formatDate(new Date()), 524, 700)
+        ctx.textAlign = 'center'
+        ctx.beginPath()
+        ctx.fillStyle = isDark ? 'rgba(126,139,180,0.35)' : 'rgba(138,122,110,0.25)'
+        ctx.arc(216, 733, 14, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.fillStyle = subColor
+        ctx.fillText('扫码一起决定', 320, 740)
+
+        // 卡体 8px 墨边压顶；KOI 再叠棱镜双层边
+        ctx.lineWidth = 8
+        ctx.strokeStyle = ink
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.stroke()
+        if (isDark) {
+          const prism = ctx.createLinearGradient(CARD.x, CARD.y, CARD.x + CARD.w, CARD.y + CARD.h)
+          prism.addColorStop(0, '#FF4D6D'); prism.addColorStop(0.34, '#FFD23D')
+          prism.addColorStop(0.67, '#4DC9FF'); prism.addColorStop(1, '#B86BFF')
+          ctx.lineWidth = 6
+          ctx.strokeStyle = prism
+          ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.stroke()
+          ctx.save()
+          ctx.lineWidth = 2
+          ctx.strokeStyle = '#E5484D'
+          ctx.setLineDash([18, 10])
+          ctx.beginPath(); this.drawRoundRect(ctx, CARD.x + 12, CARD.y + 12, CARD.w - 24, CARD.h - 24, CARD.r - 8); ctx.stroke()
+          ctx.restore()
+        }
         wx.canvasToTempFilePath({
           canvas: canvas,
           success: (res) => {
