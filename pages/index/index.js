@@ -776,12 +776,14 @@ Page({
           return { name: e2.name, emoji: e2.emoji, dexNo: e2.dexNo, category: e2.category || '', topShell, tierDots: tiers, full: tiers.length === 4 }
         })
       this._mineDex = dex
-      // 分册书架：只列图鉴里实际出现过的分册；分母 = 全库该分类菜数（this._foods 全量口径，与「/ 517」一致）
+      // 分册书架：只列图鉴里实际出现过的分册；分母只计 enabled !== false 的菜——
+      // 出池菜（enabled===false）永不可被抽到，计入分母会使进度永远无法达成（负激励），故排除。
+      const enabledFoods = (this._foods || []).filter(f => f.enabled !== false)
       const totalByCat = {}
-      ;(this._foods || []).forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
+      enabledFoods.forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
       const litByCat = {}
       dex.forEach(d => { if (d.category) litByCat[d.category] = (litByCat[d.category] || 0) + 1 })
-      const dexBooks = [{ cat: '全部', lit: dex.length, total: (this._foods || []).length }]
+      const dexBooks = [{ cat: '全部', lit: dex.length, total: enabledFoods.length }]
       const seenCats = new Set()
       CATEGORY_OPTIONS.forEach(cat => {
         if (litByCat[cat]) { seenCats.add(cat); dexBooks.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 }) }
