@@ -5,9 +5,9 @@ const {
   matchesScene, availabilityLevel, foodHasTag,
   foodWeight, weightedPick, weightedPickIndex, buildTasteProfile,
   computeStreak, buildMealCombo,
-  buildRichReason, inferSeason, rollRarityWithPity, rollRarity4
+  buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor
 } = require('./foodLogic.js')
-const { RARITY_PROB } = require('../data/options.js')
+const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
 
 const FOODS = [
   { name: '红烧肉', category: '家常菜', scene: '自己做', budget: '💰💰', time: '快', tags: ['肉', '甜'] },
@@ -547,4 +547,20 @@ test('rollRarity4: 新手第8抽必SSR；日历强制覆盖一切；节日 KOI×
   assert.equal(up.rarity, 'SR'); assert.equal(up.usedTicket, true)
   const noUp = rollRarity4({ ssrPity: 10, totalDraws: 100 }, { hasTicket: true }, () => 0.15)
   assert.equal(noUp.rarity, 'SSR'); assert.equal(noUp.usedTicket, false)
+})
+
+test('pickShellColor: 只出本档色；rng 边界落首/尾', () => {
+  assert.equal(pickShellColor('R', null, () => 0), 'milk')
+  assert.equal(pickShellColor('R', null, () => 0.999), 'mando')
+  assert.equal(pickShellColor('KOI', null, () => 0.5), 'blackdia')
+  for (const tier of Object.keys(SHELL_COLORS)) {
+    const c = pickShellColor(tier, null, Math.random)
+    assert.ok(SHELL_COLORS[tier].includes(c))
+  }
+})
+
+test('pickShellColor: 不立即重复（命中上次则顺移一位；单色档除外）', () => {
+  assert.equal(pickShellColor('R', 'milk', () => 0), 'sky')
+  assert.equal(pickShellColor('SR', 'mint', () => 0.999), 'pink')
+  assert.equal(pickShellColor('KOI', 'blackdia', () => 0), 'blackdia')
 })

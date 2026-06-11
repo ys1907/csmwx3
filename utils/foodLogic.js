@@ -1,5 +1,5 @@
 // 纯业务逻辑：不依赖 wx / Page 实例，便于单元测试与复用
-const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW } = require('../data/options.js')
+const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS } = require('../data/options.js')
 const { shuffleArray } = require('./util.js')
 
 const THREE_DAYS = 3 * 24 * 60 * 60 * 1000
@@ -386,6 +386,16 @@ function rollRarity4(state, ctx, rng) {
   return { rarity, ssrPity: clearPity ? 0 : pity + 1, usedTicket }
 }
 
+// 档内壳色随机：命中上一次壳色则顺移一位（伪随机更像随机）；单色档直接返回。
+function pickShellColor(rarity, lastShell, rng) {
+  const colors = SHELL_COLORS[rarity] || SHELL_COLORS.R
+  if (colors.length === 1) return colors[0]
+  const random = rng || Math.random
+  let idx = Math.min(Math.floor(random() * colors.length), colors.length - 1)
+  if (colors[idx] === lastShell) idx = (idx + 1) % colors.length
+  return colors[idx]
+}
+
 module.exports = {
   filterFoods,
   filterFoodsWithFallback,
@@ -403,5 +413,6 @@ module.exports = {
   buildMealCombo,
   inferSeason,
   rollRarityWithPity,
-  rollRarity4
+  rollRarity4,
+  pickShellColor
 }
