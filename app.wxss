@@ -1,137 +1,67 @@
-/**app.wxss — Design Tokens（Apple HIG 启发，适配微信小程序）**/
-/* 说明：保留历史变量名（--glass-* 等）作为别名映射到干净值，
-   这样旧页面的 var(--xxx) 引用无需逐行改写即可获得新外观。 */
-
+/**app.wxss — 多巴胺食堂 Design Tokens（v8 全量重构）**/
 page {
-  /* ===== 背景 / 卡片 / 填充 ===== */
-  --page-bg: #FCF7F1;
-  --card-bg: #FFFFFF;
-  --fill-subtle: rgba(74, 63, 58, 0.06);   /* 标签、输入框等次级填充 */
-  --fill-hover: rgba(74, 63, 58, 0.12);
-  --separator: #EFE7DD;
-
-  /* ===== 语义色 ===== */
-  --primary: #FF9466;                          /* 行动与食物：暖橙 */
-  --primary-soft: rgba(255, 148, 102, 0.12);
-  --primary-glow: rgba(255, 148, 102, 0.25);
-  --primary-deep: #FF7A45;
-  --secondary: #9FD8C8;                        /* 薄荷：清新标签 */
-  --secondary-soft: #E6F4EF;
-  --food-accent: #FF9466;                      /* 食物高亮 = 行动色 */
-  --food-soft: rgba(255, 148, 102, 0.14);
-  --pink: #EBA9C4;                             /* 柔粉：收藏 / 情侣 */
-  --pink-soft: #FBEAF1;
-  --mint: #9FD8C8;
-  --mint-soft: #E6F4EF;
-  --gold: #FFC36B;                             /* SSR 专用 */
-  --gold-deep: #F5A623;
-  --gold-light: #FFE7BE;
-  --success: #34C759;
-  --danger: #FF3B30;
-  --blue-accent: #9FD8C8;
-  --blue-soft: #E6F4EF;
-  --orange-accent: #FF9466;
-  --orange-soft: rgba(255, 148, 102, 0.14);
-
-  /* ===== 文字 ===== */
-  --text-primary: #4A3F3A;
-  --text-secondary: #9B8D85;
-  --text-tertiary: #B8ADA3;
-  --text-inverse: #FFFFFF;
-
-  /* ===== 阴影（克制、轻） ===== */
-  --shadow-card: 0 4rpx 18rpx rgba(255, 148, 102, 0.10);
-  --shadow-soft: 0 16rpx 44rpx rgba(255, 148, 102, 0.14);
-  --shadow-float: 0 10rpx 22rpx rgba(255, 148, 102, 0.12);
-  --shadow-sheet: 0 -8rpx 40rpx rgba(0, 0, 0, 0.12);
-  --shadow-inner: inset 0 1rpx 2rpx rgba(0, 0, 0, 0.04);
-  /* 阴影层级（精简为三级语义） */
-  --shadow-none: 0 0 0 0 rgba(0, 0, 0, 0);
-
-  /* ===== 圆角（差异化档位，不让所有元素同圆角） ===== */
-  --radius-xl: 36rpx;   /* 主卡片 */
-  --radius-lg: 28rpx;   /* 区块 / Sheet */
-  --radius-md: 20rpx;   /* 按钮 / 输入 */
-  --radius-sm: 14rpx;   /* 小元素 */
-  --radius-pill: 999rpx;/* 标签 / 分段 */
-
-  /* ===== 动效 ===== */
-  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-spring: 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
-
-  /* ===== 字体（系统字体栈，不嵌入 SF 字体文件） ===== */
-  --font-stack: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
-
-  /* ===== 字号阶梯（type scale） ===== */
-  --text-xs: 22rpx;
-  --text-sm: 24rpx;
-  --text-base: 28rpx;
-  --text-lg: 32rpx;
-  --text-xl: 36rpx;
-  --text-2xl: 40rpx;
-  --text-3xl: 48rpx;
-  --text-4xl: 56rpx;
-
-  /* ===== 历史「玻璃」别名 → 映射为干净值（旧引用自动生效） ===== */
-  --glass-bg: #FFFFFF;
-  --glass-bg-strong: #FFFFFF;
-  --glass-bg-hover: #FCF7F1;
-  --glass-border: #EFE7DD;
-  --glass-stroke: #EFE7DD;
-  --glass-stroke-strong: rgba(74, 63, 58, 0.16);
-  --glass-highlight: 0 0 0 0 rgba(0, 0, 0, 0);
-  --shadow-glass: 0 8rpx 28rpx rgba(255, 148, 102, 0.10); /* 已废弃，请使用 --shadow-card */
-
-  /* Sheet 材质：默认纯色（低端降级），支持时叠加轻微半透明 */
-  --sheet-bg: #FFFFFF;
+  /* ===== 多巴胺亮色 ===== */
+  --pop-yellow: #FFD43D; --pop-red: #FF5A4E; --pop-mint: #3EC9A7; --pop-grape: #8C7BFF;
+  --ink: #2B2B2B; --paper: #FFFDF6; --shell-white: #FFF6E5;
+  --page-bg: var(--pop-yellow); --card-bg: var(--paper);
+  --text-primary: var(--ink); --text-secondary: #5C5240; --text-tertiary: #8A7A66; --text-inverse: #FFFFFF;
+  /* 贴纸语言（两档：标准/密集） */
+  --ink-border-w: 6rpx; --ink-border: 6rpx solid var(--ink);
+  --shadow-sticker: 8rpx 8rpx 0 var(--ink);
+  --ink-border-dense: 4rpx solid var(--ink); --shadow-sticker-dense: 4rpx 4rpx 0 var(--ink);
+  --separator: #EBDFC8;
+  --radius-xl: 36rpx; --radius-lg: 28rpx; --radius-md: 20rpx; --radius-sm: 14rpx; --radius-pill: 999rpx;
+  --transition-fast: 0.15s cubic-bezier(0.4,0,0.2,1); --transition-base: 0.25s cubic-bezier(0.4,0,0.2,1);
+  --transition-spring: 0.45s cubic-bezier(0.34,1.4,0.64,1);
+  --font-stack: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  --text-xs: 22rpx; --text-sm: 24rpx; --text-base: 28rpx; --text-lg: 32rpx;
+  --text-xl: 36rpx; --text-2xl: 40rpx; --text-3xl: 48rpx; --text-4xl: 56rpx;
+  --sheet-bg: var(--paper);
+  /* 对比度红线：黄底次要文字 ≥#5C5240；红钮上墨字或大号白粗体；紫底不放小号白字；薄荷上墨字安全 */
 }
-
-/* ===== 暗黑模式：同名变量覆盖 ===== */
+/* 宽屏钳制贴纸尺寸（rpx 在 iPad/折叠屏膨胀） */
+@media (min-width: 600px) {
+  page { --ink-border-w: 4rpx; --ink-border: 4rpx solid var(--ink); --shadow-sticker: 6rpx 6rpx 0 var(--ink); }
+}
+/* ===== 暗色多巴胺：媒体查询主通道 + .dark 类手动覆盖（两份内容一致） ===== */
+@media (prefers-color-scheme: dark) {
+  page {
+    --pop-yellow: #2A2630; --pop-red: #FF6B5E; --pop-mint: #4ADBB5; --pop-grape: #A78BFF;
+    --ink: #F2EDE4; --paper: #2A2630; --shell-white: #232027;
+    --page-bg: #1E1B22; --card-bg: #2A2630;
+    --text-primary: #F5F1E8; --text-secondary: #B5AC9E; --text-tertiary: #847B70; --text-inverse: #1E1B22;
+    --shadow-sticker: 0 0 18rpx rgba(255,107,94,0.25); --shadow-sticker-dense: 0 0 10rpx rgba(255,107,94,0.2);
+    --separator: #3A3542; --sheet-bg: #2A2630;
+  }
+}
 .dark {
-  --page-bg: #000000;
-  --card-bg: #1C1C1E;
-  --fill-subtle: rgba(120, 120, 128, 0.24);
-  --fill-hover: rgba(120, 120, 128, 0.36);
-  --separator: rgba(84, 84, 88, 0.40);
-
-  --primary: #FF9F0A;
-  --primary-soft: rgba(255, 159, 10, 0.20);
-  --primary-glow: rgba(255, 159, 10, 0.35);
-  --secondary: #5AC8FA;
-  --secondary-soft: rgba(90, 200, 250, 0.18);
-  --food-accent: #FFD60A;
-  --food-soft: rgba(255, 214, 10, 0.18);
-  --success: #30D158;
-  --danger: #FF453A;
-
-  --text-primary: #FFFFFF;
-  --text-secondary: #98989D;
-  --text-tertiary: #636366;
-  --text-inverse: #1C1C1E;
-
-  --shadow-card: 0 2rpx 12rpx rgba(0, 0, 0, 0.4);
-  --shadow-soft: 0 8rpx 28rpx rgba(0, 0, 0, 0.5);
-  --shadow-float: 0 4rpx 16rpx rgba(0, 0, 0, 0.4);
-  --shadow-sheet: 0 -8rpx 40rpx rgba(0, 0, 0, 0.6);
-
-  --glass-bg: #1C1C1E;
-  --glass-bg-strong: #2C2C2E;
-  --glass-bg-hover: #2C2C2E;
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-stroke: rgba(255, 255, 255, 0.10);
-  --glass-stroke-strong: rgba(255, 255, 255, 0.16);
-  --shadow-glass: 0 8rpx 28rpx rgba(0, 0, 0, 0.5);
-  --sheet-bg: #1C1C1E;
+  --pop-yellow: #2A2630; --pop-red: #FF6B5E; --pop-mint: #4ADBB5; --pop-grape: #A78BFF;
+  --ink: #F2EDE4; --paper: #2A2630; --shell-white: #232027;
+  --page-bg: #1E1B22; --card-bg: #2A2630;
+  --text-primary: #F5F1E8; --text-secondary: #B5AC9E; --text-tertiary: #847B70; --text-inverse: #1E1B22;
+  --shadow-sticker: 0 0 18rpx rgba(255,107,94,0.25); --shadow-sticker-dense: 0 0 10rpx rgba(255,107,94,0.2);
+  --separator: #3A3542; --sheet-bg: #2A2630;
 }
-
-.container {
-  min-height: 100vh;
-  background: var(--page-bg);
-  font-family: var(--font-stack);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
+.container { min-height: 100vh; background: var(--page-bg); font-family: var(--font-stack); color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+/* ===== 贴纸基元（两页共用） ===== */
+.sticker { background: var(--card-bg); border: var(--ink-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sticker); }
+.sticker-dense { background: var(--card-bg); border: var(--ink-border-dense); border-radius: var(--radius-md); box-shadow: var(--shadow-sticker-dense); }
+.title-heavy { font-weight: 700; -webkit-text-stroke: 0.5px currentColor; letter-spacing: -0.5rpx; }
+.btn-pop {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12rpx;
+  min-height: 88rpx; padding: 0 48rpx; border-radius: var(--radius-pill);
+  font-size: 30rpx; font-weight: 700; -webkit-text-stroke: 0.3px currentColor;
+  background: var(--pop-red); color: #fff; border: var(--ink-border); box-shadow: var(--shadow-sticker);
+  transition: transform var(--transition-fast); line-height: 1.2;
 }
+.btn-pop::after { border: none; }
+.btn-pop:active { transform: translate(4rpx, 4rpx); box-shadow: 2rpx 2rpx 0 var(--ink); }
+.btn-pop-ghost { background: transparent; color: var(--text-primary); box-shadow: none; }
+.btn-pop-ghost:active { transform: scale(0.97); }
+.tag-pill { font-size: 22rpx; font-weight: 700; color: var(--text-primary); background: var(--shell-white); padding: 6rpx 18rpx; border-radius: var(--radius-pill); border: 2rpx solid var(--ink); }
+.hairline { height: 2rpx; background: var(--separator); }
+.tap-target { min-width: 88rpx; min-height: 88rpx; display: flex; align-items: center; justify-content: center; }
+.sr-only { position: absolute; width: 1rpx; height: 1rpx; overflow: hidden; }
 
 /* ===== 全局动画（克制、可中断；时长符合规范） ===== */
 @keyframes fadeIn {
@@ -167,83 +97,6 @@ page {
   10%, 30%, 50%, 70%, 90% { transform: translateX(-5rpx); }
   20%, 40%, 60%, 80% { transform: translateX(5rpx); }
 }
-
-/* ===== 全局组件类（两页共用，集中在此避免重复定义） ===== */
-
-/* 卡片 */
-.card {
-  background: var(--card-bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-
-/* 主按钮（HIG 填充蓝）—— 保留 .btn-glass 类名以兼容现有 WXML */
-.btn-glass {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12rpx;
-  min-height: 88rpx;                 /* 点击区 ≥ 88rpx */
-  padding: 0 48rpx;
-  border-radius: var(--radius-md);
-  font-size: 30rpx;
-  font-weight: 600;
-  border: none;
-  background: var(--primary);
-  color: var(--text-inverse);
-  box-shadow: var(--shadow-float);
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
-  line-height: 1.2;
-}
-.btn-glass::after { border: none; }      /* 去掉小程序 button 默认边框 */
-.btn-glass:active { transform: scale(0.98); box-shadow: 0 0 24rpx var(--primary-glow); }
-.btn-glass:focus { outline: 3rpx solid var(--primary); outline-offset: 2rpx; }
-
-/* 次按钮（描边/中性填充） */
-.btn-glass-secondary {
-  background: var(--fill-subtle);
-  color: var(--text-primary);
-  box-shadow: none;
-}
-.btn-glass-secondary:active { background: var(--fill-hover); transform: scale(0.98); }
-.btn-glass-secondary:focus { outline: 3rpx solid var(--primary); outline-offset: 2rpx; }
-
-/* 文字按钮 */
-.btn-glass-ghost {
-  background: transparent;
-  color: var(--primary);
-  box-shadow: none;
-}
-.btn-glass-ghost:active { opacity: 0.6; }
-.btn-glass-ghost:focus { outline: 3rpx solid var(--primary); outline-offset: 2rpx; }
-
-/* 破坏性按钮 */
-.btn-danger {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 88rpx; padding: 0 48rpx;
-  border-radius: var(--radius-md);
-  font-size: 30rpx; font-weight: 600; border: none;
-  background: var(--danger); color: #fff;
-}
-.btn-danger::after { border: none; }
-.btn-danger:active { opacity: 0.9; transform: scale(0.98); }
-.btn-danger:focus { outline: 3rpx solid var(--danger); outline-offset: 2rpx; }
-
-/* 胶囊标签 */
-.tag {
-  font-size: 22rpx;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--fill-subtle);
-  padding: 6rpx 18rpx;
-  border-radius: var(--radius-pill);
-}
-
-/* 细分隔线 */
-.hairline { height: 1rpx; background: var(--separator); }
-
-/* ===== 焦点环（无障碍） ===== */
-.focus-ring:focus { outline: 3rpx solid var(--primary); outline-offset: 2rpx; }
 
 /* ===== CSS 几何图标系统 ===== */
 .icon-settings {
@@ -306,7 +159,6 @@ page {
 
 /* ===== 工具类 ===== */
 .text-center { text-align: center; }
-.sr-only { position: absolute; width: 1rpx; height: 1rpx; overflow: hidden; }
 
 /* ===== 减少动态效果支持（无障碍） ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -316,4 +168,3 @@ page {
     transition-duration: 0.01ms !important;
   }
 }
-.tap-target { min-width: 88rpx; min-height: 88rpx; display: flex; align-items: center; justify-content: center; }
