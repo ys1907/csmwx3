@@ -7,7 +7,7 @@ const {
   computeStreak, buildMealCombo,
   buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor,
   quotaWindowStart, quotaState, nextQuotaRefresh,
-  calendarOnDraw, isFestival
+  calendarOnDraw, isFestival, cardPalette
 } = require('./foodLogic.js')
 const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
 
@@ -631,4 +631,15 @@ test('节日: 固定节日/七夕表/自定义纪念日命中，平日不命中'
   assert.ok(isFestival(new Date(2026, 7, 19), []))                       // 七夕2026
   assert.ok(isFestival(new Date(2026, 2, 3), ['03-03']))                 // 自定义生日
   assert.equal(isFestival(new Date(2026, 2, 3), []), false)
+})
+
+test('cardPalette: 10 壳全覆盖且字段齐整；未知壳回退 milk', () => {
+  for (const tier of Object.keys(SHELL_COLORS)) for (const shell of SHELL_COLORS[tier]) {
+    const p = cardPalette(tier, shell)
+    for (const k of ['barFrom', 'barTo', 'artBg', 'nameColor', 'cardBg', 'rayColor']) {
+      assert.equal(typeof p[k], 'string', `${shell}.${k}`)
+      assert.ok(p[k].startsWith('#') || p[k].startsWith('rgba'), `${shell}.${k}`)
+    }
+  }
+  assert.equal(cardPalette('R', 'nonsense').barFrom, cardPalette('R', 'milk').barFrom)
 })

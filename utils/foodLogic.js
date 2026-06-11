@@ -444,6 +444,23 @@ function calendarOnDraw(record, now = Date.now()) {
   return { record: rec, forcedRarity: m.rarity }
 }
 
+// ===== 卡面配色表：WXSS 壳色变量与 canvas 分享卡的单一数据源 =====
+const CARD_PALETTES = {
+  milk:     { barFrom: '#C9BCAE', barTo: '#B5A793', artBg: '#FBF6EC', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  sky:      { barFrom: '#9FD8F7', barTo: '#6FB5DE', artBg: '#F0F9FF', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  leaf:     { barFrom: '#AEE49E', barTo: '#7FC56C', artBg: '#F2FBEE', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  mando:    { barFrom: '#FFBE7E', barTo: '#EE9445', artBg: '#FFF6EB', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  pink:     { barFrom: '#FF8FA3', barTo: '#F76D88', artBg: '#FFF0F3', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(255,120,150,0.20)' },
+  grape:    { barFrom: '#A78BFF', barTo: '#7E62DE', artBg: '#F5F1FF', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(167,139,255,0.22)' },
+  mint:     { barFrom: '#5ED8B5', barTo: '#34AE8C', artBg: '#EFFBF6', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(62,201,167,0.20)' },
+  ice:      { barFrom: '#DCE9F8', barTo: '#B9D0EC', artBg: '#E8F1FB', nameColor: '#2B2B2B', cardBg: '#FBFDFF', rayColor: 'rgba(170,205,242,0.13)' },
+  goldia:   { barFrom: '#F6E7B8', barTo: '#E5C878', artBg: '#FAF0D2', nameColor: '#2B2B2B', cardBg: '#FFFEF8', rayColor: 'rgba(226,196,116,0.16)' },
+  blackdia: { barFrom: '#211C33', barTo: '#4A4170', artBg: '#15121F', nameColor: '#FFFFFF', cardBg: '#100D17', rayColor: 'rgba(200,220,255,0.20)' },
+}
+function cardPalette(rarity, shell) {
+  return CARD_PALETTES[shell] || CARD_PALETTES.milk
+}
+
 // ===== 节日判定（锦鲤 ×5 彩头）=====
 // 固定公历节 + 七夕公历对照表（农历换算无依赖不可行，硬编码十年；⚠️ 发布前用万年历逐年核对）
 const FESTIVAL_FIXED = ['02-14', '05-20', '05-21']
@@ -482,5 +499,6 @@ module.exports = {
   quotaState,
   nextQuotaRefresh,
   calendarOnDraw,
-  isFestival
+  isFestival,
+  cardPalette
 }
