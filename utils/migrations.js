@@ -4,7 +4,7 @@
 // store 可注入（默认走 storage.js），便于单测。
 const { safeGet, safeSet, safeRemove } = require('./storage.js')
 
-const SCHEMA_VERSION = 2
+const SCHEMA_VERSION = 3
 const SCHEMA_KEY = 'wtec_schema_version'
 
 const MIGRATIONS = [
@@ -32,6 +32,22 @@ const MIGRATIONS = [
     run: (s) => {
       s.remove('wtec_week_food')
       s.remove('wtec_week_food_date')
+    },
+  },
+  {
+    v: 3, // v2→v3：图鉴改集齐制——条目从 {name,emoji,category,date} 升为 {…, dexNo, tiers:{SSR:{date,shell}}}
+    run: (s) => {
+      const dex = s.get('wtec_ssr_dex', [])
+      if (!Array.isArray(dex)) return
+      const out = dex.map(e => {
+        if (!e || typeof e !== 'object') return e // 非对象条目（如裸字符串）原样保留
+        if (e.tiers) return e // 已是新结构（幂等）
+        return {
+          name: e.name, emoji: e.emoji, category: e.category, dexNo: null,
+          tiers: { SSR: { date: e.date || new Date().toISOString(), shell: 'goldia' } },
+        }
+      })
+      s.set('wtec_ssr_dex', out)
     },
   },
 ]

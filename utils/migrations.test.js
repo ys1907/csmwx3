@@ -68,3 +68,19 @@ test('新 key 已有数据：不覆盖，但旧 key 仍删', () => {
   assert.deepStrictEqual(s.get('wtec_fav', null), [{ name: '新' }]) // 不覆盖
   assert.strictEqual(s.get('wtec_fav_v3', null), null) // 旧 key 删
 })
+
+test('v3: 老 SSR 图鉴条目迁入 tiers.SSR（默认壳 goldia），新结构幂等', () => {
+  const s = memStore({
+    wtec_schema_version: 2,
+    wtec_ssr_dex: [{ name: '红烧牛肉面', emoji: '🍜', category: '面食粉类', date: '2026-01-01T00:00:00.000Z' }],
+  })
+  const r = runMigrations(s)
+  assert.equal(r.to, SCHEMA_VERSION)
+  const dex = s.get('wtec_ssr_dex')
+  assert.equal(dex[0].name, '红烧牛肉面')
+  assert.deepEqual(Object.keys(dex[0].tiers), ['SSR'])
+  assert.equal(dex[0].tiers.SSR.shell, 'goldia')
+  assert.equal(dex[0].tiers.SSR.date, '2026-01-01T00:00:00.000Z')
+  runMigrations(s)
+  assert.deepEqual(Object.keys(s.get('wtec_ssr_dex')[0].tiers), ['SSR'])
+})
