@@ -15,7 +15,21 @@ canvas 现画 TCG 分享卡。两个页面：`pages/index`（玩法）、`pages/
 - 关键帧红线检查：`node scripts/checkKeyframes.js`（@keyframes 只许动 transform/opacity）。
 - 预览：微信开发者工具导入仓库根目录；CLI `cli preview --project <根>` 可编译并报包体。
 
-## 二、现状速览（2026-06-11 收工时点）
+## 二、现状速览（2026-06-11 第二次收工时点）
+
+> ⚠️ **最新进展（R2，本节优先读）**：用户实测 v8 后给出 7 条体验反馈，已完成六视角 UX 体检
+> （根因全部定位到 file:line）+ 13 版 mockup 迭代，**R2 设计已获用户逐项确认**：
+> `docs/superpowers/specs/2026-06-11-r2-ux-fixes-machine-physics-design.md`（含已锁定产品决策
+> A1-A6、UX 修复清单 B1-B19、扭蛋机 v13b 最终规格 C、明确不做 E）。
+> **下一步 = 对该 spec 跑 writing-plans 写实施计划 → 子代理逐任务执行（流程同 R1）。**
+> 机器视觉权威稿：`.superpowers/brainstorm/2366-1781184051/content/machine-v13b.html`（可玩 demo，
+> 浏览器打开即可；若服务器没开，直接双击 HTML 文件也能跑）。
+> 体检完整报告（20+ 发现带修法）：`%TEMP%\claude\E--vscode-csmwx3\...\tasks\wqvjox7ab.output`
+> （临时目录可能被清，B 清单已是其浓缩权威版）。
+> 关键教训（mockup 13 版换来的）：用户审美 = **简洁可爱 > 复杂炫技**（伪3D/50球/投蛋洞全被否），
+> 物理直觉逐项校对（蛋从出蛋口出、两把棘轮、搅动两段脉冲与拧动同步、蛋壳分开卡片由小变大）。
+
+## 二之一、R1 现状速览（2026-06-11 第一次收工时点）
 
 - **v8「多巴胺扭蛋机」UI 重构完成**：17 任务全清单见下节，分支 **`feat/dopamine-gashapon`**
   （设计文档 `docs/superpowers/specs/2026-06-11-ui-overhaul-dopamine-gashapon-design.md`，
