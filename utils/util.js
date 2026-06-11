@@ -114,6 +114,7 @@ function migrateFood(food) {
   const availability = normalizeAvailability(food.availability)
   return {
     _id: food._id || uid(),
+    dexNo: typeof food.dexNo === 'number' ? food.dexNo : null, // 持久图鉴编号；自建菜为 null（UI 显示 No.???）
     name: food.name || '未知食物',
     emoji: food.emoji || '🍽️',
     category,

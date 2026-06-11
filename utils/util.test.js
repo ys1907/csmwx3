@@ -134,6 +134,11 @@ test('migrateFood: 旧分类归一到新分类', () => {
   assert.strictEqual(migrateFood({ name: '无分类' }).category, '家常菜')
 })
 
+test('migrateFood: dexNo 透传，缺省 null', () => {
+  assert.equal(migrateFood({ name: 'x', dexNo: 42 }).dexNo, 42)
+  assert.equal(migrateFood({ name: 'x' }).dexNo, null)
+})
+
 test('migrateFood: weatherTags 为空时按 category/tags 推断填充', () => {
   // 辣/火锅冒菜 → 降温适合
   assert.ok(migrateFood({ name: '麻辣香锅', category: '火锅冒菜', tags: ['辣'] }).weatherTags.includes('降温适合'))

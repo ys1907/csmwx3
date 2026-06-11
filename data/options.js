@@ -9,7 +9,8 @@ const APP_VERSION = 'v3'
 // v5: 同名菜去重 524→519（scripts/dedupeFoods.js）
 // v6: 词表归一——scenes/availability/tags 对齐 UI 措辞（scripts/normalizeVocab.js）
 // v7: 全库重审 519→517——删 42 道猎奇/异国/重复、出池 56、校正 453 道的价格/辣度/场景、新增 40 道国民菜（scripts/applyRebuild.js）
-const FOODS_SEED_VERSION = 'v7'
+// v8: 全量分配持久图鉴编号 dexNo（scripts/assignDexNo.js）
+const FOODS_SEED_VERSION = 'v8'
 
 // 所有 key 稳定、与版本号解耦：版本变更永不误删用户数据。数据结构变更走 utils/migrations.js。
 const STORAGE_KEYS = {
