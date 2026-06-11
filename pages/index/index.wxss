@@ -278,7 +278,7 @@
 
 /* .tap-target 触控目标统一走 app.wxss 的 88rpx 标准，页面不再降级 */
 
-/* 减少动态效果时，揭晓动画承担功能性时序（JS 按 REVEAL_DURATION 等待），
+/* 减少动态效果时，揭晓动画承担功能性时序（JS 按 REVEAL_TIMELINE 等待），
    不能被全局规则压到 0.01ms——否则盒子秒消失后空场最长 2.6s。
    这里用同时长的纯透明度过渡替代抖动/爆缩，既保时序又去位移。 */
 @media (prefers-reduced-motion: reduce) {

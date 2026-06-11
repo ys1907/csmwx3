@@ -28,6 +28,8 @@ const STORAGE_KEYS = {
   fortuneCalendar: 'wtec_fortune_calendar', // { activeDays, lastDay, claimed:[], cycle }
   fortuneTicket: 'wtec_fortune_ticket',     // 持有福签数 n
   settings: 'wtec_settings',                // { fastReveal, reduceMotion, anniversaries:[ 'MM-DD' ] }
+  totalDraws: 'wtec_total_draws',   // 终生抽取计数（新手第8抽判定）
+  lastShell: 'wtec_last_shell',     // { R:'milk', ... } 档内壳色防重复
 }
 
 const SCENE_OPTIONS = ['全部场景', '外卖', '堂食', '自己做', '公司食堂']

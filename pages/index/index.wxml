@@ -18,7 +18,7 @@
       </view>
     </view>
 
-    <view class="stage {{auraClass}}">
+    <view class="stage">
       <!-- 盲盒态（待揭晓 / 揭晓动画中） -->
       <view wx:if="{{boxPhase !== 'revealed'}}"
             class="boxcard {{boxPhase === 'revealing' ? 'reveal-' + revealRarity : ''}}"

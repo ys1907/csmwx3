@@ -11,21 +11,37 @@ const {
   TIME_OPTIONS,
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
+  RARITY_LABEL,
 } = require('../../data/options.js')
 
 const STORAGE_FLUSH_DELAY_MS = 250
 
-// 三档揭晓动画时长（与 index.wxss 的 keyframes 总时长保持一致）
-const REVEAL_DURATION = { R: 900, SR: 1600, SSR: 2600 }
+// 四档揭晓时序权威表（ms）。WXSS 各 keyframes 的 animation-duration/delay 注释必须回指此表。
+// 结构：cranking 固定 800；drop 600；dim 300；wobble = 次数×550；burst 500。
+// KOI 的 pause(假结束停顿)=700、leak(缝漏金光)=500、第4摇 550 已计入 total。
+const REVEAL_TIMELINE = {
+  R:   { cranking: 800, total: 800 + 600 + 300 + 2 * 550 + 500 },          // 3300
+  SR:  { cranking: 800, total: 800 + 600 + 300 + 3 * 550 + 500 },          // 3850
+  SSR: { cranking: 800, total: 800 + 600 + 300 + 3 * 550 + 250 + 500 },    // 4100（+250 顿挫）
+  KOI: { cranking: 800, total: 800 + 600 + 300 + 3 * 550 + 700 + 500 + 550 + 500 }, // 5600
+}
+const FAST_REVEAL_FACTOR = 0.5      // 同会话第2抽起 / 设置开启「快速揭晓」
+const REDUCED_TOTAL_MS = 900        // 「减少动效」开关下统一压缩总时长
+const SKIP_LOCK_MS = 600            // 演出前 0.6s 不可跳过
 
 Page({
   data: {
     // ===== 顶层导航 =====
     activeTab: 'home',          // home=推荐(盲盒) | mine=我的
-    // ===== 盲盒状态机 =====
-    boxPhase: 'idle',           // idle=待揭晓 | revealing=动画中 | revealed=已出菜
-    revealRarity: '',           // '' | R | SR | SSR
-    auraClass: '',              // SSR 暖色光氛
+    // ===== 扭蛋状态机 =====
+    boxPhase: 'idle',            // idle | cranking | revealing | revealed | closed(打烊)
+    revealRarity: '', revealShell: '',
+    currentRarity: '', currentShell: '',     // 揭晓后定格，供卡面/分享使用
+    rarityLabel: '',
+    fastReveal: false,
+    quotaRemaining: 15, quotaRefreshText: '',
+    calendarDays: 0, fortuneTickets: 0,
+    settings: { fastReveal: false, reduceMotion: false, anniversaries: [] },
     currentResult: null,
     currentResultIsFav: false,
     resultReason: '',
@@ -92,6 +108,7 @@ Page({
       this._pendingDarkMode = null
     }
     this.resumePausedTasks()
+    this.refreshQuotaView()
   },
 
   onHide() {
@@ -106,6 +123,7 @@ Page({
   onUnload() {
     this._isPageVisible = false
     this.flushPendingWrites()
+    this.clearTimer('_crankTimer')
     this.clearTimer('_revealTimer')
     this.clearTimer('_hapticTimer')
     this.clearTimer('_introDelayTimer')
@@ -213,8 +231,9 @@ Page({
   // 揭晓动画途中切后台：记住待揭晓内容并暂停定时器，回前台直接揭晓
   pauseActiveTasks() {
     this.stopRevealHaptics()
-    if (this.data.boxPhase === 'revealing' && this._pendingReveal) {
+    if ((this.data.boxPhase === 'cranking' || this.data.boxPhase === 'revealing') && this._pendingReveal) {
       this._pausedReveal = this._pendingReveal
+      this.clearTimer('_crankTimer')
       this.clearTimer('_revealTimer')
     }
   },
@@ -237,23 +256,28 @@ Page({
     })
   },
 
-  // 摇晃蓄力期间的连续震动脉冲（与 charge/charge2 动画时长对齐）；R 档动画太快不脉冲。
-  // 用 setTimeout 链而非 setInterval，统一走 _xxxTimer + clearTimer 约定，便于暂停/卸载清理。
+  // 分段震动计划（与 REVEAL_TIMELINE 对齐，乘以当次演出时间系数）；KOI 含假结束静默段。
   startRevealHaptics(rarity) {
     this.stopRevealHaptics()
     if (!wx.vibrateShort) return
-    const plan = rarity === 'SSR' ? { interval: 260, until: 2000 }
-      : rarity === 'SR' ? { interval: 280, until: 1100 }
-      : null
-    if (!plan) return
+    const T = REVEAL_TIMELINE[rarity]
+    if (!T) return
+    const f = this._revealFactor || 1
+    const wobbleStart = T.cranking + 600 + 300
+    const plan = []
+    const wobbles = rarity === 'R' ? 2 : 3
+    for (let i = 0; i < wobbles; i++) plan.push({ at: wobbleStart + i * 550, type: 'light' })
+    if (rarity === 'SSR') plan.push({ at: wobbleStart + 3 * 550 + 250, type: 'medium' })       // 顿挫
+    if (rarity === 'KOI') plan.push({ at: wobbleStart + 3 * 550 + 700 + 500, type: 'medium' }) // 漏光后第4摇
     const startTs = Date.now()
-    const tick = () => {
+    const next = () => {
       this._hapticTimer = null
-      if (Date.now() - startTs >= plan.until) return
-      this.vibrate('light', true)
-      this._hapticTimer = setTimeout(tick, plan.interval)
+      const elapsed = Date.now() - startTs
+      const upcoming = plan.find(s => s.at * f > elapsed)
+      if (!upcoming) return
+      this._hapticTimer = setTimeout(() => { this.vibrate(upcoming.type, true); next() }, upcoming.at * f - elapsed)
     }
-    this._hapticTimer = setTimeout(tick, plan.interval)
+    next()
   },
 
   stopRevealHaptics() {
@@ -282,9 +306,16 @@ Page({
     this._cooldownFamilyPicks = safeGet(STORAGE_KEYS.cooldownFamilyPicks, {})
     this._ssrPity = safeGet(STORAGE_KEYS.ssrPity, 0)
     this._ssrCollection = safeGet(STORAGE_KEYS.ssrCollection, [])
+    this._drawQuota = safeGet(STORAGE_KEYS.drawQuota, null)
+    this._calendar = safeGet(STORAGE_KEYS.fortuneCalendar, null)
+    this._tickets = safeGet(STORAGE_KEYS.fortuneTicket, 0)
+    this._settings = safeGet(STORAGE_KEYS.settings, { fastReveal: false, reduceMotion: false, anniversaries: [] })
+    this._totalDraws = safeGet(STORAGE_KEYS.totalDraws, 0)
+    this._lastShell = safeGet(STORAGE_KEYS.lastShell, {})
 
-    this.setData({ headerDate: util.formatDate(new Date(), true) }, () => {
+    this.setData({ headerDate: util.formatDate(new Date(), true), settings: this._settings }, () => {
       this.updateFilterSummary()
+      this.refreshQuotaView()
       this.finishIntro()
     })
   },
@@ -415,26 +446,75 @@ Page({
     return foodLogic.weightedPick(pool, this.buildPrefs(), null, this.buildCtx())
   },
 
-  // ========== 盲盒揭晓（核心） ==========
+  // ========== 扭蛋揭晓（核心） ==========
+
+  refreshQuotaView() {
+    const now = Date.now()
+    const q = foodLogic.quotaState(this._drawQuota, now)
+    this._drawQuota = { windowStart: q.windowStart, used: q.used }
+    const refresh = new Date(foodLogic.nextQuotaRefresh(now))
+    this.setData({
+      quotaRemaining: q.remaining,
+      quotaRefreshText: `${refresh.getHours()}:00 补货`,
+      boxPhase: q.remaining === 0 && this.data.boxPhase === 'idle' ? 'closed' : (this.data.boxPhase === 'closed' && q.remaining > 0 ? 'idle' : this.data.boxPhase),
+    })
+  },
 
   onTapBox() {
     if (this.data.boxPhase !== 'idle') return
+    const now = Date.now()
+    const q = foodLogic.quotaState(this._drawQuota, now)
+    if (q.remaining <= 0) { this.refreshQuotaView(); this.vibrate('light'); return }
     const food = this.pickRandom()
     if (!food) { wx.showToast({ title: '没有符合条件的食物', icon: 'none' }); return }
-    const roll = foodLogic.rollRarityWithPity(this._ssrPity)   // 伪概率保底，与 food 无关
-    const rarity = roll.rarity
-    // 保底计数到 finishReveal 才提交：动画途中进程被杀不白扣保底
+    // 日历推进（当日首抽可能触发里程碑强制）→ 四档抽取 → 壳色
+    const cal = foodLogic.calendarOnDraw(this._calendar, now)
+    const roll = foodLogic.rollRarity4(
+      { ssrPity: this._ssrPity, totalDraws: this._totalDraws },
+      {
+        forcedRarity: cal.forcedRarity,
+        festivalKoiBoost: foodLogic.isFestival(new Date(now), (this._settings.anniversaries || [])),
+        hasTicket: (this._tickets || 0) > 0,
+      })
+    const shell = foodLogic.pickShellColor(roll.rarity, (this._lastShell || {})[roll.rarity], null)
     const isFav = (this._favorites || []).some(f => f.name === food.name)
     const resultReason = foodLogic.buildRichReason(food, this.buildCtx())
-    this._pendingReveal = { food, rarity, isFav, resultReason, pityAfter: roll.ssrPity }
-    this.setData({ boxPhase: 'revealing', revealRarity: rarity, auraClass: rarity === 'SSR' ? 'aura-SSR' : '' })
+    // 全部副作用暂存，finishReveal 才提交（动画中杀进程不丢不重）
+    this._pendingReveal = {
+      food, rarity: roll.rarity, shell, isFav, resultReason,
+      pityAfter: roll.ssrPity, usedTicket: roll.usedTicket,
+      calendarAfter: cal.record, quotaAfter: { windowStart: q.windowStart, used: q.used + 1 },
+      totalDrawsAfter: this._totalDraws + 1,
+    }
+    this._revealStartTs = now
+    const fast = this._settings.fastReveal || (this._sessionDrawCount || 0) > 0
+    this._sessionDrawCount = (this._sessionDrawCount || 0) + 1
+    const factor = this._settings.reduceMotion
+      ? REDUCED_TOTAL_MS / REVEAL_TIMELINE[roll.rarity].total
+      : (fast ? FAST_REVEAL_FACTOR : 1)
+    this._revealFactor = factor
+    this.setData({
+      boxPhase: 'cranking', revealRarity: roll.rarity, revealShell: shell,
+      rarityLabel: RARITY_LABEL[roll.rarity], fastReveal: fast,
+    })
     this.vibrate('medium')
-    this.startRevealHaptics(rarity)
+    this.startRevealHaptics(roll.rarity)
+    this.clearTimer('_crankTimer')
+    this._crankTimer = setTimeout(() => {
+      this._crankTimer = null
+      if (this.data.boxPhase === 'cranking') this.setData({ boxPhase: 'revealing' })
+    }, REVEAL_TIMELINE[roll.rarity].cranking * factor)
     this.clearTimer('_revealTimer')
-    this._revealTimer = setTimeout(() => {
-      this._revealTimer = null
-      this.finishReveal()
-    }, REVEAL_DURATION[rarity] || 900)
+    this._revealTimer = setTimeout(() => { this._revealTimer = null; this.finishReveal() },
+      (REVEAL_TIMELINE[roll.rarity].total || 3300) * factor)
+  },
+
+  // 演出期间任意点击=快进到结果（绝不取消抽取）；前 0.6s 锁定防误触
+  onSkipReveal() {
+    if (this.data.boxPhase !== 'cranking' && this.data.boxPhase !== 'revealing') return
+    if (Date.now() - (this._revealStartTs || 0) < SKIP_LOCK_MS) return
+    this.clearTimer('_crankTimer'); this.clearTimer('_revealTimer')
+    this.finishReveal()
   },
 
   finishReveal() {
@@ -443,28 +523,37 @@ Page({
     this._pendingReveal = null
     this.stopRevealHaptics()
     this._ssrPity = p.pityAfter
+    this._calendar = p.calendarAfter
+    this._drawQuota = p.quotaAfter
+    this._totalDraws = p.totalDrawsAfter
+    if (!this._lastShell) this._lastShell = {}
+    this._lastShell[p.rarity] = p.shell
+    if (p.usedTicket) { this._tickets = Math.max(0, (this._tickets || 0) - 1); this.queueStorageWrite(STORAGE_KEYS.fortuneTicket, this._tickets) }
     this.queueStorageWrite(STORAGE_KEYS.ssrPity, p.pityAfter)
+    this.queueStorageWrite(STORAGE_KEYS.fortuneCalendar, p.calendarAfter)
+    this.queueStorageWrite(STORAGE_KEYS.drawQuota, p.quotaAfter)
+    this.queueStorageWrite(STORAGE_KEYS.totalDraws, p.totalDrawsAfter)
+    this.queueStorageWrite(STORAGE_KEYS.lastShell, this._lastShell)
     this.playDing()
-    // 揭晓瞬间按稀有度给力度：SSR 重击 / SR 中击 / R 不加（点盒时已有反馈）
-    if (p.rarity === 'SSR') this.vibrate('heavy')
+    if (p.rarity === 'KOI') { this.playDing(); this.vibrate('heavy') } // 双叮（同源音连发）
+    else if (p.rarity === 'SSR') this.vibrate('heavy')
     else if (p.rarity === 'SR') this.vibrate('medium')
     this.setData({
       boxPhase: 'revealed',
-      currentResult: p.food,
-      currentResultIsFav: p.isFav,
-      resultReason: p.resultReason,
-      auraClass: '',
+      currentResult: p.food, currentResultIsFav: p.isFav, resultReason: p.resultReason,
+      currentRarity: p.rarity, currentShell: p.shell, rarityLabel: RARITY_LABEL[p.rarity],
     })
-    this.addToHistory(p.food)
-    if (p.rarity === 'SSR') this.addToSsrCollection(p.food)
+    this.addToDex(p.food, p.rarity, p.shell)   // 抽中即入册（集齐制）
+    this.refreshQuotaView()
   },
 
   onRetry() {
     this.noteRejected(this.data.currentResult)
+    this.clearTimer('_crankTimer')
     this.clearTimer('_revealTimer')
     this.stopRevealHaptics()
     this._pendingReveal = null
-    this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', auraClass: '' })
+    this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', revealShell: '', currentRarity: '', currentShell: '', rarityLabel: '' })
     const restart = () => this.onTapBox()
     if (wx.nextTick) wx.nextTick(restart)
     else setTimeout(restart, 0)
@@ -472,7 +561,9 @@ Page({
 
   onConfirmEat() {
     const { currentResult } = this.data
-    if (currentResult) wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })
+    if (!currentResult) return
+    this.addToHistory(currentResult)          // 历史与口味画像以确认吃为准
+    wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })
   },
 
   // ========== 历史 / 收藏 ==========
@@ -491,13 +582,22 @@ Page({
     this.queueStorageWrite(STORAGE_KEYS.history, history)
   },
 
-  // 抽到 SSR 记入图鉴（同名去重，存本地缓存）
-  addToSsrCollection(food) {
+  // 集齐制图鉴：抽中即入册；单位=菜×稀有度；同档重复不覆盖（首得壳色有纪念性）
+  addToDex(food, rarity, shell) {
     if (!food) return
-    const col = this._ssrCollection || []
-    if (col.some(c => c.name === food.name)) return
-    this._ssrCollection = [{ name: food.name, emoji: food.emoji, category: food.category, date: new Date().toISOString() }, ...col]
-    this.queueStorageWrite(STORAGE_KEYS.ssrCollection, this._ssrCollection)
+    const col = (this._ssrCollection || []).slice()
+    let entry = col.find(c => c && c.name === food.name)
+    if (!entry) {
+      entry = { name: food.name, emoji: food.emoji, category: food.category, dexNo: food.dexNo ?? null, tiers: {} }
+      col.unshift(entry)
+    }
+    if (entry.dexNo == null && food.dexNo != null) entry.dexNo = food.dexNo
+    if (!entry.tiers) entry.tiers = {}
+    if (!entry.tiers[rarity]) {
+      entry.tiers = { ...entry.tiers, [rarity]: { date: new Date().toISOString(), shell } }
+      this._ssrCollection = col
+      this.queueStorageWrite(STORAGE_KEYS.ssrCollection, col)
+    }
   },
 
   onToggleFav() {
@@ -511,6 +611,14 @@ Page({
     this._favorites = newFavorites
     this.setData({ currentResultIsFav: idx < 0 })
     safeSet(STORAGE_KEYS.favorites, newFavorites)
+  },
+
+  // ========== 设置 ==========
+
+  saveSettings(patch) {
+    this._settings = { ...this._settings, ...patch }
+    safeSet(STORAGE_KEYS.settings, this._settings)
+    this.setData({ settings: this._settings })
   },
 
   // ========== 凑一桌 ==========
@@ -581,12 +689,13 @@ Page({
   applyFilterChange() {
     if (this._rejected) this._rejected.clear()
     this.invalidateCache()
-    // 换筛选 = 新语境，回到盲盒待揭晓
+    // 换筛选 = 新语境，回到扭蛋待揭晓
     if (this.data.boxPhase !== 'idle') {
+      this.clearTimer('_crankTimer')
       this.clearTimer('_revealTimer')
       this.stopRevealHaptics()
       this._pendingReveal = null
-      this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', auraClass: '' })
+      this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', revealShell: '', currentRarity: '', currentShell: '', rarityLabel: '' })
     }
     this.updateFilterSummary()
   },
