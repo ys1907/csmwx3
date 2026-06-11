@@ -579,6 +579,7 @@ test('quota: 同窗累计、跨窗重置、剩余不为负；下次刷新点正�
   const ws = quotaWindowStart(now)
   assert.deepEqual(quotaState(null, now), { windowStart: ws, used: 0, remaining: 15 })
   assert.equal(quotaState({ windowStart: ws, used: 15 }, now).remaining, 0)
+  assert.equal(quotaState({ windowStart: ws, used: 20 }, now).remaining, 0)
   assert.equal(quotaState({ windowStart: ws - 1, used: 15 }, now).remaining, 15)
   assert.equal(nextQuotaRefresh(now), new Date(2026, 5, 11, 15, 0, 0, 0).getTime())
   assert.equal(nextQuotaRefresh(new Date(2026, 5, 11, 22, 0).getTime()), new Date(2026, 5, 12, 3, 0, 0, 0).getTime())

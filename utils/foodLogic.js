@@ -397,7 +397,7 @@ function pickShellColor(rarity, lastShell, rng) {
 }
 
 // ===== 时段配额：每窗 15 次，3/9/15/21 点刷新（本地时间）=====
-function quotaWindowStart(now) {
+function quotaWindowStart(now = Date.now()) {
   const d = new Date(now)
   const h = d.getHours()
   const s = new Date(d)
@@ -409,13 +409,13 @@ function quotaWindowStart(now) {
 }
 
 // record: { windowStart, used } | null → 归一化为含 remaining 的当前窗状态（旧窗自动重置）
-function quotaState(record, now) {
+function quotaState(record, now = Date.now()) {
   const ws = quotaWindowStart(now)
   if (!record || record.windowStart !== ws) return { windowStart: ws, used: 0, remaining: QUOTA_PER_WINDOW }
   return { windowStart: ws, used: record.used, remaining: Math.max(0, QUOTA_PER_WINDOW - record.used) }
 }
 
-function nextQuotaRefresh(now) {
+function nextQuotaRefresh(now = Date.now()) {
   const d = new Date(now)
   const h = d.getHours()
   const s = new Date(d)
