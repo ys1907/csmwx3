@@ -7,7 +7,7 @@ const {
   computeStreak, buildMealCombo,
   buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor,
   quotaWindowStart, quotaState, nextQuotaRefresh,
-  calendarOnDraw
+  calendarOnDraw, isFestival
 } = require('./foodLogic.js')
 const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
 
@@ -623,4 +623,12 @@ test('日历: 第14/28天首抽强制SSR、第52天强制KOI并重置开新一�
   let day2 = day + 1
   while (rec2.activeDays < 13) { rec2 = calendarOnDraw(rec2, dayN(day2++)).record }
   assert.equal(calendarOnDraw(rec2, dayN(day2)).forcedRarity, 'SSR')
+})
+
+test('节日: 固定节日/七夕表/自定义纪念日命中，平日不命中', () => {
+  assert.ok(isFestival(new Date(2026, 4, 20), []))                       // 5-20
+  assert.ok(isFestival(new Date(2026, 1, 14), []))                       // 2-14
+  assert.ok(isFestival(new Date(2026, 7, 19), []))                       // 七夕2026
+  assert.ok(isFestival(new Date(2026, 2, 3), ['03-03']))                 // 自定义生日
+  assert.equal(isFestival(new Date(2026, 2, 3), []), false)
 })

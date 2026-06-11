@@ -444,6 +444,21 @@ function calendarOnDraw(record, now = Date.now()) {
   return { record: rec, forcedRarity: m.rarity }
 }
 
+// ===== 节日判定（锦鲤 ×5 彩头）=====
+// 固定公历节 + 七夕公历对照表（农历换算无依赖不可行，硬编码十年；⚠️ 发布前用万年历逐年核对）
+const FESTIVAL_FIXED = ['02-14', '05-20', '05-21']
+const QIXI_DATES = {
+  2026: '08-19', 2027: '08-08', 2028: '08-26', 2029: '08-16', 2030: '08-05',
+  2031: '08-24', 2032: '08-12', 2033: '08-01', 2034: '08-20', 2035: '08-09',
+}
+function isFestival(date, anniversaries) {
+  const d = date instanceof Date ? date : new Date(date)
+  const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  if (FESTIVAL_FIXED.includes(mmdd)) return true
+  if (QIXI_DATES[d.getFullYear()] === mmdd) return true
+  return (anniversaries || []).includes(mmdd)
+}
+
 module.exports = {
   filterFoods,
   filterFoodsWithFallback,
@@ -466,5 +481,6 @@ module.exports = {
   quotaWindowStart,
   quotaState,
   nextQuotaRefresh,
-  calendarOnDraw
+  calendarOnDraw,
+  isFestival
 }
