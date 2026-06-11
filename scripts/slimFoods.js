@@ -21,6 +21,7 @@ const KEEP = new Set([
   // migrateFood 白名单之外但有消费方
   'cuisine',  // foods.integrity.test.js / samplePool 的异国占比
   'foodType', // normalizeCategory 火锅烧烤二分、inferWeatherTags 推断输入
+  'dexNo',    // migrateFood 白名单同步：integrity 测试焊死唯一正整数不变量
 ])
 
 const foods = require(FOODS_PATH)

@@ -45,6 +45,13 @@ test('池量充足（防误删空池）', () => {
   assert.ok(pool.length >= 80, `池量仅 ${pool.length}`)
 })
 
+test('dexNo: 全员持有、正整数、全库唯一', () => {
+  for (const f of foods) {
+    assert.ok(Number.isInteger(f.dexNo) && f.dexNo >= 1, `${f.name} dexNo 非法: ${f.dexNo}`)
+  }
+  assert.equal(new Set(foods.map(f => f.dexNo)).size, foods.length)
+})
+
 test('每个心情 chip 池内候选 ≥ 15', () => {
   const has = (f, t) => (f.tags || []).includes(t)
   const chip = {
