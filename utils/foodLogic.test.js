@@ -6,7 +6,8 @@ const {
   foodWeight, weightedPick, weightedPickIndex, buildTasteProfile,
   computeStreak, buildMealCombo,
   buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor,
-  quotaWindowStart, quotaState, nextQuotaRefresh
+  quotaWindowStart, quotaState, nextQuotaRefresh,
+  calendarOnDraw
 } = require('./foodLogic.js')
 const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
 
@@ -583,4 +584,37 @@ test('quota: 同窗累计、跨窗重置、剩余不为负；下次刷新点正�
   assert.equal(quotaState({ windowStart: ws - 1, used: 15 }, now).remaining, 15)
   assert.equal(nextQuotaRefresh(now), new Date(2026, 5, 11, 15, 0, 0, 0).getTime())
   assert.equal(nextQuotaRefresh(new Date(2026, 5, 11, 22, 0).getTime()), new Date(2026, 5, 12, 3, 0, 0, 0).getTime())
+})
+
+// ===== 饭运日历 =====
+
+function dayN(n) { return new Date(2026, 0, n, 12, 0).getTime() } // 2026-01-n 中午
+
+test('日历: 新一天活跃天数+1，同日再抽不重复计数也不再强制', () => {
+  let r = calendarOnDraw(null, dayN(1))
+  assert.equal(r.record.activeDays, 1); assert.equal(r.forcedRarity, null)
+  const again = calendarOnDraw(r.record, dayN(1))
+  assert.equal(again.record.activeDays, 1); assert.equal(again.forcedRarity, null)
+})
+
+test('日历: 第14/28天首抽强制SSR、第52天强制KOI并重置开新一轮；断签不清零', () => {
+  let rec = null
+  for (let n = 1; n <= 13; n++) rec = calendarOnDraw(rec, dayN(n)).record
+  const d14 = calendarOnDraw(rec, dayN(14))
+  assert.equal(d14.forcedRarity, 'SSR')
+  rec = d14.record
+  const d21 = calendarOnDraw(rec, dayN(21))
+  assert.equal(d21.record.activeDays, 15); assert.equal(d21.forcedRarity, null)
+  rec = d21.record
+  let day = 22
+  while (rec.activeDays < 27) { rec = calendarOnDraw(rec, dayN(day++)).record }
+  const d28 = calendarOnDraw(rec, dayN(day++))
+  assert.equal(d28.forcedRarity, 'SSR'); rec = d28.record
+  while (rec.activeDays < 51) { rec = calendarOnDraw(rec, dayN(day++)).record }
+  const d52 = calendarOnDraw(rec, dayN(day++))
+  assert.equal(d52.forcedRarity, 'KOI')
+  assert.equal(d52.record.activeDays, 0)
+  assert.equal(d52.record.cycle, 1)
+  const next = calendarOnDraw(d52.record, dayN(day))
+  assert.equal(next.record.activeDays, 1)
 })

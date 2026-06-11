@@ -1,5 +1,5 @@
 // 纯业务逻辑：不依赖 wx / Page 实例，便于单元测试与复用
-const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS, QUOTA_PER_WINDOW, QUOTA_ANCHORS } = require('../data/options.js')
+const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS, QUOTA_PER_WINDOW, QUOTA_ANCHORS, CALENDAR_MILESTONES, CALENDAR_CYCLE_DAYS } = require('../data/options.js')
 const { shuffleArray } = require('./util.js')
 
 const THREE_DAYS = 3 * 24 * 60 * 60 * 1000
@@ -425,6 +425,24 @@ function nextQuotaRefresh(now = Date.now()) {
   return s.getTime()
 }
 
+// ===== 饭运日历：累计活跃天数（断签不清零），每轮 52 天 =====
+// record: { activeDays, lastDay, claimed:[], cycle } | null
+// 当日首抽推进天数并检查里程碑；第 52 天里程碑领取即重置开新一轮。
+function calendarOnDraw(record, now) {
+  const today = dayKey(new Date(now))
+  const rec = record ? { ...record, claimed: (record.claimed || []).slice() } : { activeDays: 0, lastDay: '', claimed: [], cycle: 0 }
+  if (rec.lastDay === today) return { record: rec, forcedRarity: null } // 同日再抽：无事发生
+  rec.lastDay = today
+  rec.activeDays += 1
+  const m = CALENDAR_MILESTONES.find(x => x.day === rec.activeDays && !rec.claimed.includes(x.day))
+  if (!m) return { record: rec, forcedRarity: null }
+  rec.claimed.push(m.day)
+  if (m.day === CALENDAR_CYCLE_DAYS) {
+    return { record: { activeDays: 0, lastDay: today, claimed: [], cycle: rec.cycle + 1 }, forcedRarity: m.rarity }
+  }
+  return { record: rec, forcedRarity: m.rarity }
+}
+
 module.exports = {
   filterFoods,
   filterFoodsWithFallback,
@@ -446,5 +464,6 @@ module.exports = {
   pickShellColor,
   quotaWindowStart,
   quotaState,
-  nextQuotaRefresh
+  nextQuotaRefresh,
+  calendarOnDraw
 }
