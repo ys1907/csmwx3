@@ -9,6 +9,8 @@
  *   --t-dim / --t-burst 变量本身保持「绝对时刻」语义，便于与 JS 总表对账。
  * 性能红线：所有 @keyframes 只动 transform/opacity；idle 态 infinite ≤3 组；
  *   revealed 态 infinite = 0（流光扫 2 次 forwards 定格）；conic 前必有降级 background。
+ * 机器侧 cranking 动画（machineShake/knob transition）有意不乘 --f，fast/rm 档被提前切相位截断属设计内。
+ * 新增演出子元素必须同时登记 .rm 块与 @media (prefers-reduced-motion) 镜像块，改一处必同步另一处。
  */
 
 /* ===== 启动页（旧样式暂保留，Task 14 重做） ===== */
@@ -185,13 +187,13 @@
 .shell--blackdia .cap-seam { background: linear-gradient(180deg, #B9C4D2, #F4F8FC 45%, #9AA8B8); }
 .shell--blackdia .cap-latch { background: radial-gradient(circle at 38% 32%, #FFF3C9, #F0B53C 70%); }
 .cap-koi { position: absolute; left: 50%; top: 22%; transform: translateX(-50%) rotate(-14deg); font-size: 56rpx; line-height: 1; z-index: 1; }
-/* 假结束漏光：静态金光 radial，只动 opacity；绝对 3350ms = 挂载后 2550ms */
+/* 假结束漏光：静态金光 radial，只动 opacity；绝对 4050ms（摇3毕3350+停700）= 挂载后 3250ms */
 .cap-leak {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 50%; z-index: 3;
   background: radial-gradient(circle at 50% 46%, rgba(255,224,130,0.92), rgba(255,202,92,0.42) 42%, rgba(255,202,92,0) 72%);
   opacity: 0;
   animation: leakIn 0.5s ease forwards;
-  animation-delay: calc(2550ms * var(--f, 1));
+  animation-delay: calc((4050ms - 800ms) * var(--f, 1)); /* 绝对4050（摇3毕3350+停700）−挂载800 */
 }
 @keyframes leakIn { from { opacity: 0; } to { opacity: 1; } }
 /* 光晕按档位：静态 box-shadow（不进 keyframes） */
@@ -261,14 +263,14 @@
 .burst-layer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 115; pointer-events: none; }
 .burst-flash { position: absolute; left: 50%; top: 42%; width: 60vw; height: 60vw; margin: -30vw 0 0 -30vw; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,255,255,0.70) 28%, rgba(255,255,255,0) 70%);
-  opacity: 0; animation: flashPop 0.5s ease-in-out forwards; animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1)); }
+  opacity: 0; animation: flashPop calc(0.5s * var(--f, 1)) ease-in-out forwards; animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1)); }
 @keyframes flashPop { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.9); } }
 .dark .burst-flash { background: radial-gradient(circle, rgba(255,236,200,0.50) 28%, rgba(255,236,200,0) 70%); }
 /* 墨边半壳：上黄下奶（通用壳色，硬编不随档变） */
 .burst-half {
   position: absolute; left: 50%; top: 42%; width: 150rpx; height: 84rpx; margin: -84rpx 0 0 -75rpx;
   box-sizing: border-box; border: var(--ink-border); background: #FFC53D;
-  opacity: 0; animation: halfFly 0.5s ease-out forwards;
+  opacity: 0; animation: halfFly calc(0.5s * var(--f, 1)) ease-out forwards;
   animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1));
 }
 .burst-half-t { border-radius: 84rpx 84rpx 0 0; }
@@ -288,8 +290,8 @@
   position: absolute; left: 50%; top: 42%; width: 16rpx; height: 16rpx; margin: -8rpx 0 0 -8rpx;
   border-radius: 50%; background: radial-gradient(circle, #FFFFFF 30%, #FFD43D 75%);
   --ang: calc(var(--i, 0) * 30deg);
-  opacity: 0; animation: sparkFly 0.4s ease-out forwards;
-  animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1) + var(--i, 0) * 30ms);
+  opacity: 0; animation: sparkFly calc(0.4s * var(--f, 1)) ease-out forwards;
+  animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1) + var(--i, 0) * 30ms * var(--f, 1));
 }
 @keyframes sparkFly {
   0%   { transform: rotate(var(--ang)) translateY(-30rpx) scale(0.4); opacity: 0; }
@@ -375,6 +377,8 @@
 /* ⑤ 稀有度叠层 */
 .shell--ice.dish-card    { background: #FBFDFF; }
 .shell--goldia.dish-card { background: #FFFEF8; }
+/* SSR 光钻卡底近白（硬编），暗色下文字 token 会解析为浅色——本地压回深色保证可读 */
+.shell--ice.dish-card, .shell--goldia.dish-card { --text-primary: #2B2B2B; --text-secondary: #5C5240; --text-tertiary: #8A7A66; --ink: #2B2B2B; }
 .rarity--SR.dish-card { box-shadow: var(--shadow-sticker), 0 0 28rpx var(--glow); }
 .rarity--SSR.dish-card { box-shadow: var(--shadow-sticker), 0 0 36rpx var(--glow), 0 0 90rpx 20rpx var(--glow); }
 .rarity--SSR .card-rar { color: #2B2B2B; text-shadow: none; }
