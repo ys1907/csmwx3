@@ -7,7 +7,7 @@
   </view>
 
   <!-- ============ 扭蛋 tab ============ -->
-  <view hidden="{{activeTab !== 'home'}}" class="home">
+  <view hidden="{{activeTab !== 'home'}}" class="home {{settings.reduceMotion ? 'rm' : ''}}">
     <view class="topbar">
       <view class="topbar-text">
         <text class="app-title title-heavy">到底该吃啥</text>
