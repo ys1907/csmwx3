@@ -6,11 +6,11 @@
     <text class="intro-sub-glass">给你们的一餐建议</text>
   </view>
 
-  <!-- ============ 推荐 tab：盲盒 ============ -->
+  <!-- ============ 扭蛋 tab ============ -->
   <view hidden="{{activeTab !== 'home'}}" class="home">
     <view class="topbar">
       <view class="topbar-text">
-        <text class="app-title">到底该吃啥</text>
+        <text class="app-title title-heavy">到底该吃啥</text>
         <text class="app-date">{{headerDate}}</text>
       </view>
       <view class="gear tap-target" bindtap="openFilterSheet">
@@ -18,51 +18,77 @@
       </view>
     </view>
 
-    <view class="stage">
-      <!-- 盲盒态（待揭晓 / 揭晓动画中） -->
-      <view wx:if="{{boxPhase !== 'revealed'}}"
-            class="boxcard {{boxPhase === 'revealing' ? 'reveal-' + revealRarity : ''}}"
-            bindtap="onTapBox">
-        <view class="box-glow"></view>
-        <text class="box-emoji">🎁</text>
-        <text class="box-tip">轻触揭晓今天的命运</text>
-        <view class="box-dots"><view></view><view></view><view></view></view>
+    <view class="stage" bindtap="onSkipReveal">
+      <!-- 扭蛋机（idle/cranking/closed 可见） -->
+      <view wx:if="{{boxPhase === 'idle' || boxPhase === 'cranking' || boxPhase === 'closed'}}"
+            class="machine {{boxPhase === 'cranking' ? 'machine-cranking' : ''}} {{boxPhase === 'closed' ? 'machine-closed' : ''}}"
+            catchtap="onTapBox">
+        <view class="machine-dome">
+          <view class="dome-cap c1"></view><view class="dome-cap c2"></view><view class="dome-cap c3"></view>
+          <view class="dome-cap c4"></view><view class="dome-cap c5"></view><view class="dome-cap c6"></view>
+        </view>
+        <view class="machine-body">
+          <view class="machine-sticker">今日饭运</view>
+          <view class="machine-knob tap-target"><view class="knob-line"></view></view>
+          <view class="machine-slot"></view>
+        </view>
+        <view wx:if="{{boxPhase === 'closed'}}" class="machine-zzz">💤 蛋仓补货中</view>
       </view>
+      <view wx:if="{{boxPhase === 'idle'}}" class="quota-chip">本时段还能扭 {{quotaRemaining}} 次 · {{quotaRefreshText}}</view>
+      <view wx:if="{{boxPhase === 'closed'}}" class="quota-chip">{{quotaRefreshText}}</view>
+      <view wx:if="{{boxPhase === 'idle'}}" class="btn-pop cta-draw" catchtap="onTapBox">扭一颗</view>
 
-      <!-- 揭晓态：① 菜卡（内容）② 操作（卡外） -->
-      <block wx:if="{{boxPhase === 'revealed'}}">
-        <view class="dishcard rarity-{{revealRarity}}">
-          <view class="fav-corner" catchtap="onToggleFav">{{currentResultIsFav ? '♥' : '♡'}}</view>
-          <view class="rarity-badge badge-{{revealRarity}}">{{revealRarity}}</view>
-          <text class="crown" wx:if="{{revealRarity === 'SSR'}}">👑</text>
-          <block wx:if="{{revealRarity === 'SSR'}}">
-            <view class="spark spark-a"></view>
-            <view class="spark spark-b"></view>
-            <view class="spark spark-c"></view>
-            <view class="spark spark-d"></view>
-            <view class="spark spark-e"></view>
-            <view class="spark spark-f"></view>
-            <view class="spark spark-g"></view>
-            <view class="spark spark-h"></view>
-            <view class="spark spark-i"></view>
-          </block>
-          <text class="dish-emoji">{{currentResult.emoji}}</text>
-          <text class="dish-name">{{currentResult.name}}</text>
-          <text class="dish-reason">{{resultReason}}</text>
-          <view class="dish-tags">
-            <text class="tag-pill warm">{{currentResult.time === '快' ? '约 15 分钟' : '约 30 分钟'}}</text>
-            <text class="tag-pill mint">{{currentResult.scene}}</text>
-          </view>
+      <!-- 揭晓演出层（revealing）：压暗遮罩 + 掉落/摇摆胶囊 + 炸开粒子 -->
+      <block wx:if="{{boxPhase === 'revealing'}}">
+        <view class="dim-layer {{fastReveal ? 'fast' : ''}}" catchtap="onSkipReveal" catchtouchmove="onModalContentTap"></view>
+        <view class="reveal-capsule shell--{{revealShell}} rarity--{{revealRarity}} {{fastReveal ? 'fast' : ''}}">
+          <view class="cap-top"></view><view class="cap-bot"></view><view class="cap-seam"></view>
+          <view class="cap-shade"></view><view class="cap-shine"></view><view class="cap-latch"></view>
+          <view wx:if="{{revealRarity === 'KOI'}}" class="cap-koi">🎏</view>
+          <view wx:if="{{revealRarity === 'KOI'}}" class="cap-leak"></view>
         </view>
-        <view class="dish-actions">
-          <view class="btn-eat" hover-class="btn-eat-hover" hover-stay-time="70" bindtap="onConfirmEat">就吃这个</view>
-          <view class="btn-retry" hover-class="btn-retry-hover" hover-stay-time="70" bindtap="onRetry">↻ 换一个</view>
+        <view class="burst-layer rarity--{{revealRarity}} {{fastReveal ? 'fast' : ''}}">
+          <view class="burst-flash"></view>
+          <view class="burst-half burst-half-t"></view><view class="burst-half burst-half-b"></view>
+          <view class="spark" wx:for="{{[0,1,2,3,4,5,6,7,8,9,10,11]}}" wx:key="*this" style="--i:{{item}}"></view>
         </view>
-        <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" bindtap="onShareResult">📤 生成分享卡片</text>
       </block>
 
-      <!-- 凑一桌入口：按用户要求暂时隐藏（buildCombo 与凑一桌 Sheet 的代码保留，恢复时取消注释即可） -->
-      <!-- <view wx:if="{{boxPhase === 'idle'}}" class="combo-entry" hover-class="combo-entry-hover" hover-stay-time="70" bindtap="buildCombo">🍱 两个人？帮你们凑一桌</view> -->
+      <!-- 揭晓菜卡（revealed） -->
+      <block wx:if="{{boxPhase === 'revealed'}}">
+        <view class="dish-card shell--{{currentShell}} rarity--{{currentRarity}}">
+          <view class="card-top">
+            <text class="card-rar">{{rarityLabel}}</text>
+            <text class="card-no">No.{{currentResult.dexNo ? currentResult.dexNo : '???'}} / 520</text>
+          </view>
+          <view class="card-art">
+            <view class="card-rays"></view>
+            <view class="card-fire" wx:if="{{currentRarity === 'SSR' || currentRarity === 'KOI'}}"></view>
+            <view class="card-pod"></view>
+            <view class="card-emoji-box">
+              <text class="card-emoji">{{currentResult.emoji}}</text>
+              <text class="card-crown" wx:if="{{currentRarity === 'SSR'}}">👑</text>
+              <text class="card-koi" wx:if="{{currentRarity === 'KOI'}}">🎏</text>
+            </view>
+            <view class="card-sweep" wx:if="{{currentRarity !== 'R'}}"></view>
+            <view class="fav-corner" catchtap="onToggleFav">{{currentResultIsFav ? '♥' : '♡'}}</view>
+          </view>
+          <view class="card-body">
+            <text class="card-name title-heavy">{{currentResult.name}}</text>
+            <text class="card-reason">{{resultReason}}</text>
+            <view class="card-chips">
+              <text class="tag-pill">{{currentResult.time === '快' ? '约 15 分钟' : '约 30 分钟'}}</text>
+              <text class="tag-pill">{{currentResult.scene}}</text>
+            </view>
+          </view>
+          <view class="card-foot"><text>今日饭运</text><text>{{headerDate}}</text></view>
+        </view>
+        <view class="dish-actions">
+          <view class="btn-pop-ghost btn-retry" hover-class="opacity-60" hover-stay-time="70" catchtap="onRetry">↻ 再扭一颗</view>
+          <view class="btn-pop btn-eat" catchtap="onConfirmEat">就吃这个</view>
+          <text class="share-link" catchtap="onShareResult">📤 生成分享卡片</text>
+        </view>
+      </block>
     </view>
   </view>
 
@@ -107,8 +133,8 @@
 
   <!-- ============ 底部 tab ============ -->
   <view class="tabbar">
-    <view class="tab {{activeTab === 'home' ? 'on' : ''}}" bindtap="switchTab" data-tab="home"><text class="tab-ic">🎁</text>推荐</view>
-    <view class="tab {{activeTab === 'mine' ? 'on' : ''}}" bindtap="switchTab" data-tab="mine"><text class="tab-ic">♡</text>我的</view>
+    <view class="tab {{activeTab === 'home' ? 'on' : ''}}" bindtap="switchTab" data-tab="home"><text class="tab-pill" wx:if="{{activeTab === 'home'}}">🎰 扭蛋</text><text wx:else>🎰 扭蛋</text></view>
+    <view class="tab {{activeTab === 'mine' ? 'on' : ''}}" bindtap="switchTab" data-tab="mine"><text class="tab-pill" wx:if="{{activeTab === 'mine'}}">♥ 我的</text><text wx:else>♥ 我的</text></view>
   </view>
 
   <!-- ===== 筛选 Sheet ===== -->
