@@ -1,5 +1,5 @@
 // 纯业务逻辑：不依赖 wx / Page 实例，便于单元测试与复用
-const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS } = require('../data/options.js')
+const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW } = require('../data/options.js')
 const { shuffleArray } = require('./util.js')
 
 const THREE_DAYS = 3 * 24 * 60 * 60 * 1000
@@ -355,6 +355,37 @@ function rollRarityWithPity(ssrPity, rng) {
   return { rarity, ssrPity: rarity === 'SSR' ? 0 : pity + 1 }
 }
 
+// ===== 扭蛋四档抽取（v8）=====
+// state: { ssrPity, totalDraws }   ctx: { forcedRarity, festivalKoiBoost, hasTicket }
+// 判定顺序：日历强制 > 新手第8抽 > KOI(无任何保底) > SSR(软保底+25硬保底) > SR > R；福签最后兜底抬档。
+// KOI/SSR 出货均清零 ssrPity。返回 { rarity, ssrPity, usedTicket }。
+function rollRarity4(state, ctx, rng) {
+  const random = rng || Math.random
+  const pity = (state && state.ssrPity) || 0
+  const total = (state && state.totalDraws) || 0
+  const c = ctx || {}
+  let rarity
+  if (c.forcedRarity) {
+    rarity = c.forcedRarity
+  } else if (total + 1 === NEWBIE_SSR_DRAW) {
+    rarity = 'SSR'
+  } else if (pity + 1 >= 25) {
+    rarity = 'SSR'
+  } else {
+    const pKoi = RARITY_PROB.KOI * (c.festivalKoiBoost ? 5 : 1)
+    const pSsr = Math.min(RARITY_PROB.SSR + pity * 0.01, 0.15)
+    const r = random()
+    if (r < pKoi) rarity = 'KOI'
+    else if (r < pKoi + pSsr) rarity = 'SSR'
+    else if (r < pKoi + pSsr + RARITY_PROB.SR) rarity = 'SR'
+    else rarity = 'R'
+  }
+  let usedTicket = false
+  if (c.hasTicket && rarity === 'R') { rarity = 'SR'; usedTicket = true }
+  const clearPity = rarity === 'SSR' || rarity === 'KOI'
+  return { rarity, ssrPity: clearPity ? 0 : pity + 1, usedTicket }
+}
+
 module.exports = {
   filterFoods,
   filterFoodsWithFallback,
@@ -371,5 +402,6 @@ module.exports = {
   computeStreak,
   buildMealCombo,
   inferSeason,
-  rollRarityWithPity
+  rollRarityWithPity,
+  rollRarity4
 }

@@ -22,7 +22,11 @@ const STORAGE_KEYS = {
   cooldownFamilyPicks: 'wtec_cooldown_fam',
   ssrPity: 'wtec_ssr_pity',        // 抽卡保底计数（自上次 SSR 后的累计抽数）
   ssrCollection: 'wtec_ssr_dex',   // SSR 图鉴（抽到过的 SSR 菜，去重）
-  schemaVersion: 'wtec_schema_version' // 存储 schema 版本，见 utils/migrations.js
+  schemaVersion: 'wtec_schema_version', // 存储 schema 版本，见 utils/migrations.js
+  drawQuota: 'wtec_draw_quota',            // { windowStart:ms, used:n }
+  fortuneCalendar: 'wtec_fortune_calendar', // { activeDays, lastDay, claimed:[], cycle }
+  fortuneTicket: 'wtec_fortune_ticket',     // 持有福签数 n
+  settings: 'wtec_settings',                // { fastReveal, reduceMotion, anniversaries:[ 'MM-DD' ] }
 }
 
 const SCENE_OPTIONS = ['全部场景', '外卖', '堂食', '自己做', '公司食堂']
@@ -36,6 +40,28 @@ const AVOID_TAG_OPTIONS = ['无', '肉', '鲜', '香', '素', '辣', '甜', '海
 const MEAL_PERIOD_OPTIONS = ['全部时段', '早餐', '午餐', '晚餐', '夜宵', '加餐']
 const MEAL_ROLE_OPTIONS = ['全部类型', '正餐', '配菜', '小吃', '甜品', '饮品', '汤品']
 
+// ===== 扭蛋四档体系（v8 重构）=====
+const RARITY_ORDER = ['R', 'SR', 'SSR', 'KOI']
+const RARITY_LABEL = { R: 'R', SR: 'SR', SSR: 'SSR', KOI: '锦鲤' }
+// 概率表（单次抽取，总和必为 1）
+const RARITY_PROB = { R: 0.80, SR: 0.14, SSR: 0.05, KOI: 0.01 }
+// 壳色金字塔 4-3-2-1
+const SHELL_COLORS = {
+  R: ['milk', 'sky', 'leaf', 'mando'],
+  SR: ['pink', 'grape', 'mint'],
+  SSR: ['ice', 'goldia'],
+  KOI: ['blackdia'],
+}
+const QUOTA_PER_WINDOW = 15            // 每时段抽取配额
+const QUOTA_ANCHORS = [3, 9, 15, 21]   // 时段刷新整点（本地时间）
+const CALENDAR_CYCLE_DAYS = 52         // 饭运日历一轮天数
+const CALENDAR_MILESTONES = [          // 累计活跃天数 → 当日首抽必出
+  { day: 14, rarity: 'SSR' },
+  { day: 28, rarity: 'SSR' },
+  { day: 52, rarity: 'KOI' },
+]
+const NEWBIE_SSR_DRAW = 8              // 新手第 8 抽必出 SSR
+
 module.exports = {
   APP_VERSION,
   FOODS_SEED_VERSION,
@@ -47,5 +73,14 @@ module.exports = {
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
   MEAL_PERIOD_OPTIONS,
-  MEAL_ROLE_OPTIONS
+  MEAL_ROLE_OPTIONS,
+  RARITY_ORDER,
+  RARITY_LABEL,
+  RARITY_PROB,
+  SHELL_COLORS,
+  QUOTA_PER_WINDOW,
+  QUOTA_ANCHORS,
+  CALENDAR_CYCLE_DAYS,
+  CALENDAR_MILESTONES,
+  NEWBIE_SSR_DRAW,
 }

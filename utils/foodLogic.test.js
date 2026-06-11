@@ -5,8 +5,9 @@ const {
   matchesScene, availabilityLevel, foodHasTag,
   foodWeight, weightedPick, weightedPickIndex, buildTasteProfile,
   computeStreak, buildMealCombo,
-  buildRichReason, inferSeason, rollRarityWithPity
+  buildRichReason, inferSeason, rollRarityWithPity, rollRarity4
 } = require('./foodLogic.js')
+const { RARITY_PROB } = require('../data/options.js')
 
 const FOODS = [
   { name: '红烧肉', category: '家常菜', scene: '自己做', budget: '💰💰', time: '快', tags: ['肉', '甜'] },
@@ -512,4 +513,35 @@ test('rollRarityWithPity: 与选菜解耦（只吃 pity + rng）', () => {
   const food = { name: '蛋炒饭', tags: [], defaultPoolWeight: 1.0 }
   assert.strictEqual(rollRarityWithPity(0, () => 0.005).rarity, 'SSR')
   assert.strictEqual(weightedPick([food], {}, () => 0.5).name, '蛋炒饭')
+})
+
+test('RARITY_PROB 总和为 1', () => {
+  const sum = Object.values(RARITY_PROB).reduce((a, b) => a + b, 0)
+  assert.ok(Math.abs(sum - 1) < 1e-9)
+})
+
+test('rollRarity4: 区间映射 KOI→SSR→SR→R（rng 注入）', () => {
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.005).rarity, 'KOI')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.04).rarity, 'SSR')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.10).rarity, 'SR')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.50).rarity, 'R')
+})
+
+test('rollRarity4: SSR 软保底递增+封顶15%+25抽硬保底，KOI/SSR 均清零 pity', () => {
+  assert.equal(rollRarity4({ ssrPity: 10, totalDraws: 100 }, {}, () => 0.15).rarity, 'SSR')
+  assert.equal(rollRarity4({ ssrPity: 24, totalDraws: 100 }, {}, () => 0.99).rarity, 'SSR') // 硬保底第25抽
+  const koi = rollRarity4({ ssrPity: 20, totalDraws: 100 }, {}, () => 0.005)
+  assert.equal(koi.rarity, 'KOI'); assert.equal(koi.ssrPity, 0)
+  const miss = rollRarity4({ ssrPity: 3, totalDraws: 100 }, {}, () => 0.9)
+  assert.equal(miss.ssrPity, 4)
+})
+
+test('rollRarity4: 新手第8抽必SSR；日历强制覆盖一切；节日 KOI×5；福签把 R 抬到 SR', () => {
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 7 }, {}, () => 0.99).rarity, 'SSR')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 7 }, { forcedRarity: 'KOI' }, () => 0.99).rarity, 'KOI')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, { festivalKoiBoost: true }, () => 0.04).rarity, 'KOI')
+  const up = rollRarity4({ ssrPity: 0, totalDraws: 100 }, { hasTicket: true }, () => 0.9)
+  assert.equal(up.rarity, 'SR'); assert.equal(up.usedTicket, true)
+  const noUp = rollRarity4({ ssrPity: 10, totalDraws: 100 }, { hasTicket: true }, () => 0.15)
+  assert.equal(noUp.rarity, 'SSR'); assert.equal(noUp.usedTicket, false)
 })
