@@ -241,6 +241,49 @@ test('index share: 分享画布按需挂载，重复点击不会并行导出', (
   })
 })
 
+// ===== 修复验证：Fix 1~3 =====
+
+test('index lifecycle: cranking→revealing 转换', () => {
+  withIndexPage(({ page, timers }) => {
+    page.onTapBox()
+    assert.strictEqual(page.data.boxPhase, 'cranking')
+    assert.ok(page._pendingReveal, '_pendingReveal 已暂存')
+    const crankId = page._crankTimer
+    assert.ok(crankId, '_crankTimer 已注册')
+    timers.run(crankId)
+    assert.strictEqual(page.data.boxPhase, 'revealing', 'cranking 定时器触发后应进入 revealing')
+    assert.strictEqual(page._crankTimer, null, '_crankTimer 执行后应置 null')
+  })
+})
+
+test('index lifecycle: onSkipReveal 锁定期内无效，锁定期后快进到 revealed', () => {
+  withIndexPage(({ page, timers }) => {
+    page.onTapBox()
+    assert.strictEqual(page.data.boxPhase, 'cranking')
+    // 锁定期内：_revealStartTs 刚设，跳过无效
+    page.onSkipReveal()
+    assert.strictEqual(page.data.boxPhase, 'cranking', '锁定期内 onSkipReveal 不应生效')
+    // 模拟已过锁定期（601ms 前开始）
+    page._revealStartTs = Date.now() - 601
+    page.onSkipReveal()
+    assert.strictEqual(page.data.boxPhase, 'revealed', '锁定期后 onSkipReveal 应快进到 revealed')
+    assert.strictEqual(page._crankTimer, null, '_crankTimer 应已清空')
+    assert.strictEqual(page._revealTimer, null, '_revealTimer 应已清空')
+  })
+})
+
+test('index lifecycle: 配额耗尽时 onTapBox 不进入 cranking', () => {
+  withIndexPage(({ page }) => {
+    const foodLogic = require('../utils/foodLogic.js')
+    const now = Date.now()
+    const windowStart = foodLogic.quotaState(null, now).windowStart
+    page._drawQuota = { windowStart, used: 15 }
+    page.onTapBox()
+    assert.notStrictEqual(page.data.boxPhase, 'cranking', '配额耗尽时不应进入 cranking')
+    assert.ok(!page._pendingReveal, '配额耗尽时不应有 _pendingReveal')
+  })
+})
+
 test('index share: 页面隐藏后释放画布并忽略晚到的导出回调', () => {
   withIndexPage(({ page, share }) => {
     page.setData({ currentResult: { name: '红烧肉', emoji: '🍖', category: '家常菜', scene: '自己做', budget: '💰💰' } })

@@ -117,6 +117,7 @@ Page({
     this.pauseActiveTasks()
     this.settleInterruptedSheets()
     this.releaseShareCanvas()
+    this.clearTimer('_dingEchoTimer')
     this.stopAudio()
   },
 
@@ -132,6 +133,7 @@ Page({
     this.clearTimer('_comboCloseTimer')
     this.clearTimer('_storageFlushTimer')
     this.clearTimer('_shareMountTimer')
+    this.clearTimer('_dingEchoTimer')
     this.releaseShareCanvas(false)
     this.stopAudio()
     if (this._dingAudio) { this._dingAudio.destroy(); this._dingAudio = null }
@@ -535,9 +537,14 @@ Page({
     this.queueStorageWrite(STORAGE_KEYS.totalDraws, p.totalDrawsAfter)
     this.queueStorageWrite(STORAGE_KEYS.lastShell, this._lastShell)
     this.playDing()
-    if (p.rarity === 'KOI') { this.playDing(); this.vibrate('heavy') } // 双叮（同源音连发）
+    if (p.rarity === 'KOI') {
+      this.vibrate('heavy')
+      this.clearTimer('_dingEchoTimer')
+      this._dingEchoTimer = setTimeout(() => { this._dingEchoTimer = null; this.playDing() }, 280) // 第二叮错峰，同实例 stop+play 同步连调只会出一声
+    }
     else if (p.rarity === 'SSR') this.vibrate('heavy')
     else if (p.rarity === 'SR') this.vibrate('medium')
+    this._eatLogged = false
     this.setData({
       boxPhase: 'revealed',
       currentResult: p.food, currentResultIsFav: p.isFav, resultReason: p.resultReason,
@@ -562,7 +569,10 @@ Page({
   onConfirmEat() {
     const { currentResult } = this.data
     if (!currentResult) return
-    this.addToHistory(currentResult)          // 历史与口味画像以确认吃为准
+    if (!this._eatLogged) {
+      this._eatLogged = true
+      this.addToHistory(currentResult)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
+    }
     wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })
   },
 
@@ -698,6 +708,7 @@ Page({
       this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', revealShell: '', currentRarity: '', currentShell: '', rarityLabel: '' })
     }
     this.updateFilterSummary()
+    this.refreshQuotaView()
   },
 
   onSceneChange(e) { this.setData({ 'filters.sceneIdx': e.detail.value }, () => this.applyFilterChange()) },
