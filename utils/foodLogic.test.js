@@ -617,4 +617,10 @@ test('日历: 第14/28天首抽强制SSR、第52天强制KOI并重置开新一�
   assert.equal(d52.record.cycle, 1)
   const next = calendarOnDraw(d52.record, dayN(day))
   assert.equal(next.record.activeDays, 1)
+  assert.deepEqual(d52.record.claimed, [])   // 重置后 claimed 清空（第二轮里程碑可再触发）
+  // 第二轮推进到第 14 天，SSR 里程碑再次生效
+  let rec2 = next.record
+  let day2 = day + 1
+  while (rec2.activeDays < 13) { rec2 = calendarOnDraw(rec2, dayN(day2++)).record }
+  assert.equal(calendarOnDraw(rec2, dayN(day2)).forcedRarity, 'SSR')
 })

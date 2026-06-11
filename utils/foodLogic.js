@@ -428,7 +428,8 @@ function nextQuotaRefresh(now = Date.now()) {
 // ===== 饭运日历：累计活跃天数（断签不清零），每轮 52 天 =====
 // record: { activeDays, lastDay, claimed:[], cycle } | null
 // 当日首抽推进天数并检查里程碑；第 52 天里程碑领取即重置开新一轮。
-function calendarOnDraw(record, now) {
+// 注意：dayKey 月份从 0 计，仅作相等比较的不透明 key，禁止 new Date() 反解析
+function calendarOnDraw(record, now = Date.now()) {
   const today = dayKey(new Date(now))
   const rec = record ? { ...record, claimed: (record.claimed || []).slice() } : { activeDays: 0, lastDay: '', claimed: [], cycle: 0 }
   if (rec.lastDay === today) return { record: rec, forcedRarity: null } // 同日再抽：无事发生
