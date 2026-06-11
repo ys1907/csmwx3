@@ -19,7 +19,7 @@
       <view style="padding: 24rpx 32rpx;">
         <text style="display:block;font-size:26rpx;color:var(--text-secondary);margin-bottom:12rpx;">{{tasteProfile.headline}}</text>
         <view wx:if="{{streak && streak.current > 0}}" style="display:flex;align-items:center;gap:12rpx;margin-bottom:16rpx;">
-          <text style="font-size:28rpx;font-weight:700;color:var(--food-accent);">🔥 连续 {{streak.current}} 天一起决定</text>
+          <text style="font-size:28rpx;font-weight:700;color:var(--pop-red);">🔥 连续 {{streak.current}} 天一起决定</text>
           <text wx:if="{{streak.longest > streak.current}}" style="font-size:22rpx;color:var(--text-tertiary);">最长 {{streak.longest}} 天</text>
         </view>
         <view class="list-tags" wx:if="{{tasteProfile.topCategories.length}}">
@@ -62,8 +62,8 @@
       <!-- 空状态 -->
       <view wx:if="{{displayFoods.length === 0}}" class="empty-state">
         <text class="empty-text">{{searchText || categoryFilterIdx > 0 ? '没有匹配的菜品' : '还没有菜品'}}</text>
-        <button wx:if="{{searchText || categoryFilterIdx > 0}}" class="btn-glass btn-glass-secondary" style="margin-top:24rpx;" bindtap="onClearSearchAndFilter">清除搜索与筛选</button>
-        <button wx:else class="btn-glass" style="margin-top:24rpx;" bindtap="openAddSheet">添加第一道菜</button>
+        <button wx:if="{{searchText || categoryFilterIdx > 0}}" class="btn-pop btn-pop-ghost" style="margin-top:24rpx;" bindtap="onClearSearchAndFilter">清除搜索与筛选</button>
+        <button wx:else class="btn-pop" style="margin-top:24rpx;" bindtap="openAddSheet">添加第一道菜</button>
       </view>
 
       <!-- 列表（点击编辑） -->
@@ -86,7 +86,7 @@
     </view>
 
     <!-- 添加菜品 -->
-    <button class="btn-glass" style="width:100%;margin-bottom:24rpx;" bindtap="openAddSheet">＋ 添加菜品</button>
+    <button class="btn-pop" style="width:100%;margin-bottom:24rpx;" bindtap="openAddSheet">＋ 添加菜品</button>
 
     <!-- 最近记录 -->
     <view class="section-glass">
@@ -133,8 +133,8 @@
         <text class="section-title">数据管理</text>
       </view>
       <view class="form-row" style="padding: 24rpx 32rpx; margin:0;">
-        <button class="btn-glass btn-glass-secondary" style="flex:1;" bindtap="exportData">📋 导出</button>
-        <button class="btn-glass" style="flex:1;" bindtap="importData">📥 导入</button>
+        <button class="btn-pop btn-pop-ghost" style="flex:1;" bindtap="exportData">📋 导出</button>
+        <button class="btn-pop" style="flex:1;" bindtap="importData">📥 导入</button>
       </view>
     </view>
   </view>
@@ -172,9 +172,23 @@
         <view class="form-tag-preview" wx:if="{{foodFormTagsPreview.length > 0}}">
           <text wx:for="{{foodFormTagsPreview}}" wx:key="*this" class="form-tag-pill">{{item}}</text>
         </view>
-        <button class="btn-glass" style="width:100%;margin-top:24rpx;" bindtap="saveFood">{{editingId ? '保存' : '添加'}}</button>
-        <button wx:if="{{editingId}}" class="btn-danger" style="width:100%;margin-top:12rpx;" bindtap="deleteFood" data-id="{{editingId}}">删除菜品</button>
-        <button class="btn-glass btn-glass-ghost" style="width:100%;margin-top:8rpx;" bindtap="closeFoodSheet">取消</button>
+        <button class="btn-pop" style="width:100%;margin-top:24rpx;" bindtap="saveFood">{{editingId ? '保存' : '添加'}}</button>
+        <button wx:if="{{editingId}}" class="btn-pop" style="width:100%;margin-top:12rpx;" bindtap="deleteFood" data-id="{{editingId}}">删除菜品</button>
+        <button class="btn-pop btn-pop-ghost" style="width:100%;margin-top:8rpx;" bindtap="closeFoodSheet">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 删除确认 Sheet（自绘贴纸风，替代 wx.showModal） ===== -->
+  <view class="sheet-overlay" wx:if="{{confirmDeleteId}}" bindtap="onCancelDelete">
+    <view class="sheet-content" catchtap="onModalContentTap">
+      <view class="sheet-solid-bg"></view>
+      <view class="sheet-body">
+        <view class="sheet-handle"></view>
+        <text class="sheet-form-title">删除『{{confirmDeleteName}}』？</text>
+        <text class="sheet-confirm-desc">删除后从菜品库移除，不影响历史记录</text>
+        <button class="btn-pop btn-pop-ghost" style="width:100%;margin-top:24rpx;" bindtap="onCancelDelete">取消</button>
+        <button class="btn-pop" style="width:100%;margin-top:16rpx;" bindtap="onConfirmDelete">删除</button>
       </view>
     </view>
   </view>

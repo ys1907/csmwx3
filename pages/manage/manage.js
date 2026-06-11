@@ -43,6 +43,9 @@ Page({
     showFoodSheet: false,
     editingId: null,             // null=新增，否则编辑该 _id
     foodForm: { name: '', emoji: '', categoryIdx: 0, sceneIdx: 0, budgetIdx: 0, timeIdx: 0, tags: '' },
+    // 删除确认 Sheet（自绘贴纸风，替代 wx.showModal）
+    confirmDeleteId: '',
+    confirmDeleteName: '',
     statusBarHeight: 44,
   },
 
@@ -272,26 +275,27 @@ Page({
     })
   },
 
-  // 删除（破坏性，需确认）
+  // 删除（破坏性，需确认）——确认 UI 为自绘贴纸 Sheet（见 wxml 末尾）
   deleteFood(e) {
     const id = e.currentTarget.dataset.id || this.data.editingId
     const food = (this._foods || []).find(f => f._id === id)
-    wx.showModal({
-      title: '删除菜品',
-      content: food ? `确定删除「${food.name}」吗？` : '确定删除吗？',
-      confirmText: '删除',
-      confirmColor: '#FF3B30',
-      success: (res) => {
-        if (!res.confirm) return
-        const newFoods = (this._foods || []).filter(f => f._id !== id)
-        this._foods = newFoods
-        this.setData({ foodCount: newFoods.length, showFoodSheet: false }, () => {
-          this.persistFoods(newFoods)
-          this.computeDisplayFoods(false)
-          wx.showToast({ title: '已删除', icon: 'success' })
-        })
-      }
+    this.setData({ confirmDeleteId: id, confirmDeleteName: food ? food.name : '' })
+  },
+
+  onConfirmDelete() {
+    const id = this.data.confirmDeleteId
+    if (!id) return
+    const newFoods = (this._foods || []).filter(f => f._id !== id)
+    this._foods = newFoods
+    this.setData({ foodCount: newFoods.length, showFoodSheet: false, confirmDeleteId: '', confirmDeleteName: '' }, () => {
+      this.persistFoods(newFoods)
+      this.computeDisplayFoods(false)
+      wx.showToast({ title: '已删除', icon: 'success' })
     })
+  },
+
+  onCancelDelete() {
+    this.setData({ confirmDeleteId: '', confirmDeleteName: '' })
   },
 
   // ===== 历史 / 收藏 =====
