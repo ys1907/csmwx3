@@ -1,5 +1,5 @@
 // 纯业务逻辑：不依赖 wx / Page 实例，便于单元测试与复用
-const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS } = require('../data/options.js')
+const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS, QUOTA_PER_WINDOW, QUOTA_ANCHORS } = require('../data/options.js')
 const { shuffleArray } = require('./util.js')
 
 const THREE_DAYS = 3 * 24 * 60 * 60 * 1000
@@ -396,6 +396,35 @@ function pickShellColor(rarity, lastShell, rng) {
   return colors[idx]
 }
 
+// ===== 时段配额：每窗 15 次，3/9/15/21 点刷新（本地时间）=====
+function quotaWindowStart(now) {
+  const d = new Date(now)
+  const h = d.getHours()
+  const s = new Date(d)
+  if (h < QUOTA_ANCHORS[0]) { s.setDate(s.getDate() - 1); s.setHours(21, 0, 0, 0); return s.getTime() }
+  let anchor = QUOTA_ANCHORS[0]
+  for (const a of QUOTA_ANCHORS) if (h >= a) anchor = a
+  s.setHours(anchor, 0, 0, 0)
+  return s.getTime()
+}
+
+// record: { windowStart, used } | null → 归一化为含 remaining 的当前窗状态（旧窗自动重置）
+function quotaState(record, now) {
+  const ws = quotaWindowStart(now)
+  if (!record || record.windowStart !== ws) return { windowStart: ws, used: 0, remaining: QUOTA_PER_WINDOW }
+  return { windowStart: ws, used: record.used, remaining: Math.max(0, QUOTA_PER_WINDOW - record.used) }
+}
+
+function nextQuotaRefresh(now) {
+  const d = new Date(now)
+  const h = d.getHours()
+  const s = new Date(d)
+  const next = QUOTA_ANCHORS.find(a => h < a)
+  if (next !== undefined) s.setHours(next, 0, 0, 0)
+  else { s.setDate(s.getDate() + 1); s.setHours(QUOTA_ANCHORS[0], 0, 0, 0) }
+  return s.getTime()
+}
+
 module.exports = {
   filterFoods,
   filterFoodsWithFallback,
@@ -414,5 +443,8 @@ module.exports = {
   inferSeason,
   rollRarityWithPity,
   rollRarity4,
-  pickShellColor
+  pickShellColor,
+  quotaWindowStart,
+  quotaState,
+  nextQuotaRefresh
 }

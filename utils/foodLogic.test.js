@@ -5,7 +5,8 @@ const {
   matchesScene, availabilityLevel, foodHasTag,
   foodWeight, weightedPick, weightedPickIndex, buildTasteProfile,
   computeStreak, buildMealCombo,
-  buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor
+  buildRichReason, inferSeason, rollRarityWithPity, rollRarity4, pickShellColor,
+  quotaWindowStart, quotaState, nextQuotaRefresh
 } = require('./foodLogic.js')
 const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
 
@@ -563,4 +564,22 @@ test('pickShellColor: 不立即重复（命中上次则顺移一位；单色档�
   assert.equal(pickShellColor('R', 'milk', () => 0), 'sky')
   assert.equal(pickShellColor('SR', 'mint', () => 0.999), 'pink')
   assert.equal(pickShellColor('KOI', 'blackdia', () => 0), 'blackdia')
+})
+
+test('quota: 时段归属 3/9/15/21，2:59 归前日21点窗、3:01 归当日3点窗', () => {
+  const d259 = new Date(2026, 5, 11, 2, 59).getTime()
+  const d301 = new Date(2026, 5, 11, 3, 1).getTime()
+  assert.equal(quotaWindowStart(d259), new Date(2026, 5, 10, 21, 0, 0, 0).getTime())
+  assert.equal(quotaWindowStart(d301), new Date(2026, 5, 11, 3, 0, 0, 0).getTime())
+  assert.equal(quotaWindowStart(new Date(2026, 5, 11, 14, 59).getTime()), new Date(2026, 5, 11, 9, 0, 0, 0).getTime())
+})
+
+test('quota: 同窗累计、跨窗重置、剩余不为负；下次刷新点正确', () => {
+  const now = new Date(2026, 5, 11, 10, 0).getTime()
+  const ws = quotaWindowStart(now)
+  assert.deepEqual(quotaState(null, now), { windowStart: ws, used: 0, remaining: 15 })
+  assert.equal(quotaState({ windowStart: ws, used: 15 }, now).remaining, 0)
+  assert.equal(quotaState({ windowStart: ws - 1, used: 15 }, now).remaining, 15)
+  assert.equal(nextQuotaRefresh(now), new Date(2026, 5, 11, 15, 0, 0, 0).getTime())
+  assert.equal(nextQuotaRefresh(new Date(2026, 5, 11, 22, 0).getTime()), new Date(2026, 5, 12, 3, 0, 0, 0).getTime())
 })
