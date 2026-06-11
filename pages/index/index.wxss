@@ -48,6 +48,8 @@
    单屏布局：height 精确 100vh（border-box 含底部 tabbar 留白）+ overflow hidden；
    竖向尺寸不用 rpx 定死，用 flex 分配 + max 封顶。 */
 .home { display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; overflow: hidden; padding-bottom: calc(124rpx + env(safe-area-inset-bottom)); }
+/* hidden 互斥保险：.home/.mine 自带 display:flex 会覆盖框架的 [hidden]{display:none}，必须显式压回 */
+.home[hidden], .mine[hidden] { display: none !important; }
 /* 顶部留白用 px：微信胶囊是 px 定位，rpx 常量在宽屏上会虚高 */
 .topbar { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding: calc(env(safe-area-inset-top) + 60px) 44rpx 8rpx; }
 .topbar-text { display: flex; flex-direction: column; }
@@ -444,38 +446,84 @@
   padding: 10rpx 30rpx; font-weight: 800; box-shadow: var(--shadow-sticker-dense);
 }
 
-/* ===== 我的 tab（旧样式保留未动，Task 13 重做） ===== */
+/* ===== 我的 tab（Task 13 贴纸化重写；本区零 animation） =====
+   这页允许整页滚动（容器不锁高），底部 padding 给 tabbar 留位 */
 .mine { padding: calc(env(safe-area-inset-top) + 60px) 44rpx calc(160rpx + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 24rpx; }
-.mine-header .app-title { font-size: 44rpx; font-weight: 700; }
-.mine-card { background: var(--card-bg); border-radius: 36rpx; padding: 36rpx; box-shadow: var(--shadow-card); }
-.streak-card { display: flex; align-items: baseline; gap: 14rpx; }
-.streak-num { font-size: 72rpx; font-weight: 700; color: var(--primary); }
-.streak-label { font-size: 24rpx; color: var(--text-secondary); }
-.mine-sec { display: block; font-size: 28rpx; font-weight: 700; color: var(--text-primary); margin-bottom: 18rpx; }
-.mine-headline { font-size: 26rpx; color: var(--text-secondary); line-height: 1.6; }
-.mine-empty { font-size: 26rpx; color: var(--text-tertiary); }
-.mine-row { display: flex; justify-content: space-between; align-items: center; padding: 18rpx 0; border-top: 1rpx solid var(--separator); }
-.mine-row:first-of-type { border-top: none; }
-.mine-row-main { font-size: 28rpx; color: var(--text-primary); }
-.mine-row-date { font-size: 24rpx; color: var(--text-tertiary); }
-.mine-entry { text-align: center; font-size: 28rpx; font-weight: 600; color: var(--primary); padding: 30rpx; background: var(--card-bg); border-radius: 36rpx; box-shadow: var(--shadow-card); }
-.mine-entry-hover { transform: scale(0.98); }
+.mine-header .app-title { font-size: 44rpx; }
+.mine-stick { padding: 24rpx 28rpx; }
+.mine-sec-row { display: flex; justify-content: space-between; align-items: center; }
+.mine-sec { font-size: 28rpx; font-weight: 800; color: var(--text-primary); }
+.mine-sec-small { font-size: 20rpx; font-weight: 700; color: var(--text-tertiary); }
+.mine-empty { font-size: 26rpx; color: var(--text-tertiary); margin-top: 12rpx; }
 
-/* SSR 图鉴：彩虹边卡片网格（旧样式保留未动，Task 13 重做） */
-.dex-grid { display: flex; flex-wrap: wrap; gap: 18rpx; margin-top: 8rpx; }
-.dex-card {
-  width: calc((100% - 36rpx) / 3); box-sizing: border-box;
-  border: 3rpx solid transparent;
-  background:
-    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    conic-gradient(from 0deg, #ff9a9a, #ffd86b, #7affc3, #6bb7ff, #c98bff, #ff9a9a) border-box;
-  border-radius: 24rpx; padding: 22rpx 8rpx 16rpx; text-align: center; position: relative;
-  box-shadow: 0 6rpx 18rpx rgba(245,166,35,0.18);
+/* 连胜贴纸卡：大红数字 + 福签 chip */
+.streak-stick { display: flex; align-items: center; gap: 24rpx; }
+.streak-num { font-size: 64rpx; font-weight: 900; color: var(--pop-red); line-height: 1.1; }
+.streak-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.streak-label { font-size: 24rpx; font-weight: 700; color: var(--text-secondary); line-height: 1.5; }
+.fudai-chip {
+  margin-top: 10rpx; font-size: 20rpx; font-weight: 800; color: #B3262C;
+  background: #FFE9E6; border: 3rpx solid #B3262C; border-radius: var(--radius-pill);
+  padding: 4rpx 16rpx;
 }
-.dex-badge { position: absolute; top: 8rpx; right: 8rpx; font-size: 16rpx; font-weight: 800; color: #fff; background: linear-gradient(90deg, #F5A623, #c98bff); padding: 2rpx 10rpx; border-radius: 999rpx; }
-.dex-emoji { font-size: 56rpx; line-height: 1; }
-.dex-name { display: block; font-size: 22rpx; font-weight: 600; color: var(--text-primary); margin-top: 8rpx; }
-.dex-date { display: block; font-size: 18rpx; color: var(--text-tertiary); margin-top: 4rpx; }
+
+/* 图鉴迷你卡网格（集齐制；零 animation；无未获得占位） */
+.dex-grid { display: flex; flex-wrap: wrap; gap: 18rpx; margin-top: 18rpx; }
+.mini-card {
+  position: relative; width: calc((100% - 36rpx) / 3); box-sizing: border-box;
+  border: 3rpx solid var(--ink); border-radius: 12rpx; overflow: hidden;
+  background: var(--paper); box-shadow: 3rpx 3rpx 0 var(--ink);
+}
+/* 顶条：宿主同时挂 shell--X 类取该壳色的 --bar1/--bar2 */
+.mini-bar { height: 8rpx; border-bottom: 2rpx solid var(--ink); background: linear-gradient(90deg, var(--bar1), var(--bar2)); }
+.mini-emoji { display: block; text-align: center; font-size: 52rpx; line-height: 1; padding: 16rpx 0 6rpx; }
+.mini-name { display: block; text-align: center; font-size: 20rpx; font-weight: 800; color: var(--text-primary); padding: 0 10rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-no { display: block; text-align: center; font-size: 18rpx; font-weight: 700; color: var(--text-tertiary); margin-top: 2rpx; }
+.mini-dots { display: flex; justify-content: center; gap: 8rpx; padding: 8rpx 0 12rpx; }
+.tier-dot { width: 10rpx; height: 10rpx; border-radius: 50%; }
+.tier-dot--R   { background: #C9BCAE; }                                  /* R 灰（milk 顶条色） */
+.tier-dot--SR  { background: #FF8FA3; }                                  /* SR 粉 */
+.tier-dot--SSR { background: #E5C878; }                                  /* SSR 金 */
+.tier-dot--KOI { background: linear-gradient(135deg, #4A4170, #969FC8); } /* 锦鲤黑钻蓝紫 */
+.mini-full {
+  position: absolute; top: 14rpx; right: 6rpx; z-index: 1;
+  font-size: 16rpx; font-weight: 800; color: #fff; background: var(--pop-red);
+  border: 2rpx solid var(--ink); border-radius: var(--radius-pill); padding: 2rpx 8rpx;
+}
+
+/* 饭运日历：墨边进度条 + 里程碑节点（14/28/52 → 27%/54%/100% 等比） */
+.cal-track { position: relative; height: 36rpx; margin: 16rpx 6rpx 6rpx; }
+.cal-node { position: absolute; top: 0; transform: translateX(-50%); font-size: 26rpx; line-height: 36rpx; opacity: 0.35; filter: grayscale(1); }
+.cal-node.lit { opacity: 1; filter: none; }
+.cal-node-end { color: var(--pop-grape); font-weight: 900; }
+.cal-bar { height: 12rpx; border: 3rpx solid var(--ink); border-radius: var(--radius-pill); background: var(--shell-white); overflow: hidden; }
+.cal-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, #FF8F6B, var(--pop-red)); }
+
+/* 行式列表（爱吃榜 / 最近吃过）：虚线分隔 */
+.mine-row { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 0; border-top: 2rpx dashed var(--separator); }
+.mine-row:first-of-type { border-top: none; }
+.mine-sec-row + .mine-row { border-top: none; margin-top: 8rpx; }
+.mine-row-left { display: flex; align-items: center; min-width: 0; }
+.mine-row-main { font-size: 28rpx; font-weight: 700; color: var(--text-primary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mine-row-date { flex-shrink: 0; font-size: 22rpx; color: var(--text-tertiary); margin-left: 16rpx; }
+.row-rar { flex-shrink: 0; margin-left: 12rpx; font-size: 18rpx; font-weight: 800; border: 2rpx solid var(--ink); border-radius: var(--radius-pill); padding: 0 10rpx; }
+.row-rar--R   { background: var(--shell-white); color: var(--text-secondary); }
+.row-rar--SR  { background: #FF8FA3; color: #fff; }
+.row-rar--SSR { background: #F2DC9E; color: #2B2B2B; }
+.row-rar--KOI { background: #211C33; color: #fff; }
+
+/* 底部三入口 */
+.mine-entries { display: flex; gap: 18rpx; }
+.mine-entry { flex: 1; text-align: center; padding: 22rpx 0; font-size: 24rpx; font-weight: 800; color: var(--text-primary); }
+
+/* 设置 / 规则 Sheet 专属（结构沿用旧 .sheet 系，Task 14 才换皮） */
+.anniv-clear { font-size: 24rpx; color: var(--text-tertiary); padding: 16rpx 20rpx; margin: -16rpx 0; }
+.settings-note { display: block; font-size: 22rpx; color: var(--text-tertiary); margin-top: 20rpx; text-align: center; }
+.rules-scroll { max-height: 56vh; margin-top: 16rpx; }
+.rule-sec { padding: 18rpx 0; border-top: 2rpx dashed var(--separator); }
+.rule-sec:first-of-type { border-top: none; }
+.rule-h { display: block; font-size: 26rpx; font-weight: 800; color: var(--text-primary); margin-bottom: 6rpx; }
+.rule-p { display: block; font-size: 24rpx; color: var(--text-secondary); line-height: 1.6; }
 
 /* ===== Sheet（筛选 / 选择器 / 凑一桌）旧样式保留，Task 14 贴纸化 ===== */
 .sheet-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.4); display: flex; align-items: flex-end; animation: fadeIn 0.2s ease; }

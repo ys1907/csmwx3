@@ -76,7 +76,9 @@ Page({
     mineStreak: null,
     mineHistory: [],
     mineFavorites: [],
-    mineSsrDex: [],
+    mineDex: [],
+    showSettingsSheet: false,
+    showRulesSheet: false,
     // ===== 分享 =====
     shareCanvasMounted: false,
   },
@@ -549,6 +551,9 @@ Page({
       boxPhase: 'revealed',
       currentResult: p.food, currentResultIsFav: p.isFav, resultReason: p.resultReason,
       currentRarity: p.rarity, currentShell: p.shell, rarityLabel: RARITY_LABEL[p.rarity],
+      // 我的页两块只读数据顺手同步（福签消耗在上方分支已落 this._tickets）
+      calendarDays: (p.calendarAfter || {}).activeDays || 0,
+      fortuneTickets: this._tickets || 0,
     })
     this.addToDex(p.food, p.rarity, p.shell)   // 抽中即入册（集齐制）
     this.refreshQuotaView()
@@ -571,16 +576,19 @@ Page({
     if (!currentResult) return
     if (!this._eatLogged) {
       this._eatLogged = true
-      this.addToHistory(currentResult)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
+      this.addToHistory(currentResult, this.data.currentRarity)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
     }
     wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })
   },
 
   // ========== 历史 / 收藏 ==========
 
-  addToHistory(food) {
+  // rarity 可选：扭蛋确认吃时携带稀有度（旧记录无此字段，渲染处自然降级不显徽章）
+  addToHistory(food, rarity) {
     if (!food) return
-    const history = [{ name: food.name, emoji: food.emoji, date: new Date().toISOString() }, ...(this._history || [])]
+    const entry = { name: food.name, emoji: food.emoji, date: new Date().toISOString() }
+    if (rarity) entry.rarity = rarity
+    const history = [entry, ...(this._history || [])]
     if (history.length > 50) history.length = 50
     this._history = history
     if (food.cooldownFamilyId) {
@@ -623,12 +631,40 @@ Page({
     safeSet(STORAGE_KEYS.favorites, newFavorites)
   },
 
-  // ========== 设置 ==========
+  // ========== 设置 / 规则 ==========
 
   saveSettings(patch) {
     this._settings = { ...this._settings, ...patch }
     safeSet(STORAGE_KEYS.settings, this._settings)
     this.setData({ settings: this._settings })
+  },
+
+  openSettingsSheet() { this.setData({ showSettingsSheet: true }) },
+  closeSettingsSheet() { this.setData({ showSettingsSheet: false }) },
+  openRulesSheet() { this.setData({ showRulesSheet: true }) },
+  closeRulesSheet() { this.setData({ showRulesSheet: false }) },
+
+  onToggleFastReveal() { this.saveSettings({ fastReveal: !this._settings.fastReveal }) },
+  onToggleReduceMotion() { this.saveSettings({ reduceMotion: !this._settings.reduceMotion }) },
+
+  // 纪念日固定两槽：picker 返回 'YYYY-MM-DD'，只存 'MM-DD'（isFestival 按 MM-DD 比对）
+  _annivSlots() {
+    const cur = this._settings.anniversaries || []
+    return [cur[0] || '', cur[1] || '']
+  },
+  onAnniversaryChange(e) {
+    const idx = Number(e.currentTarget.dataset.index) === 1 ? 1 : 0
+    const mmdd = String(e.detail.value || '').slice(5)
+    if (!/^\d{2}-\d{2}$/.test(mmdd)) return
+    const list = this._annivSlots()
+    list[idx] = mmdd
+    this.saveSettings({ anniversaries: list })
+  },
+  onClearAnniversary(e) {
+    const idx = Number(e.currentTarget.dataset.index) === 1 ? 1 : 0
+    const list = this._annivSlots()
+    list[idx] = ''
+    this.saveSettings({ anniversaries: list })
   },
 
   // ========== 凑一桌 ==========
@@ -664,13 +700,28 @@ Page({
     const tab = e.currentTarget.dataset.tab
     if (tab === 'mine') {
       const history = this._history || []
+      const dex = (this._ssrCollection || [])
+        .filter(e2 => e2 && typeof e2 === 'object' && e2.name)   // 防御：历史脏数据（裸字符串/null/缺字段）不进渲染
+        .map(e2 => {
+          const tiers = Object.keys(e2.tiers || {})
+          const top = ['KOI', 'SSR', 'SR', 'R'].find(t => tiers.includes(t)) || 'R'
+          return { ...e2, topTier: top, topShell: ((e2.tiers || {})[top] || {}).shell || 'milk', tierDots: tiers, full: tiers.length === 4 }
+        })
+      const cal = this._calendar || { activeDays: 0 }
       this.setData({
         activeTab: 'mine',
         mineProfile: foodLogic.buildTasteProfile(history, this._favorites || [], this._foods || []),
         mineStreak: foodLogic.computeStreak(history, Date.now()),
-        mineHistory: history.slice(0, 20).map(h => ({ ...h, dateStr: h.date ? util.formatDate(new Date(h.date)) : '' })),
+        // rarityLabel 在此预映射：KOI 等枚举值不直出 WXML（界面显示「锦鲤」）
+        mineHistory: history.slice(0, 20).map(h => ({
+          ...h,
+          dateStr: h.date ? util.formatDate(new Date(h.date)) : '',
+          rarityLabel: h.rarity ? (RARITY_LABEL[h.rarity] || h.rarity) : '',
+        })),
         mineFavorites: this._favorites || [],
-        mineSsrDex: (this._ssrCollection || []).map(c => ({ ...c, dateStr: c.date ? util.formatDate(new Date(c.date)) : '' })),
+        mineDex: dex,
+        calendarDays: cal.activeDays || 0,
+        fortuneTickets: this._tickets || 0,
       })
     } else {
       this.setData({ activeTab: 'home' })
