@@ -534,6 +534,9 @@ test('rollRarity4: SSR 软保底递增+封顶15%+25抽硬保底，KOI/SSR 均清
   assert.equal(koi.rarity, 'KOI'); assert.equal(koi.ssrPity, 0)
   const miss = rollRarity4({ ssrPity: 3, totalDraws: 100 }, {}, () => 0.9)
   assert.equal(miss.ssrPity, 4)
+  // 封顶生效：pity=15 未封顶应为 0.05+0.15=0.20，封顶后 SSR 上界=0.01+0.15=0.16
+  assert.equal(rollRarity4({ ssrPity: 15, totalDraws: 100 }, {}, () => 0.17).rarity, 'SR')
+  assert.equal(rollRarity4({ ssrPity: 15, totalDraws: 100 }, {}, () => 0.155).rarity, 'SSR')
 })
 
 test('rollRarity4: 新手第8抽必SSR；日历强制覆盖一切；节日 KOI×5；福签把 R 抬到 SR', () => {
