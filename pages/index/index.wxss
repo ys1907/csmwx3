@@ -515,7 +515,7 @@
 .sheet-actions { display: flex; flex-direction: column; align-items: center; gap: 14rpx; margin-top: 32rpx; }
 
 /* ===== 手动「减少动效」开关（JS 时长已压到 900ms，视觉同步压缩） ===== */
-.rm .reveal-capsule { animation: rmCapsule 0.6s ease forwards !important; animation-delay: 0.15s !important; }
+.rm .reveal-capsule { animation: rmCapsule 0.5s ease forwards !important; animation-delay: 0.1s !important; }
 @keyframes rmCapsule { from { opacity: 0; } to { opacity: 1; } }
 .rm .dim-layer { animation-delay: 0s !important; animation-duration: 0.3s !important; }
 .rm .burst-flash, .rm .burst-half, .rm .spark, .rm .cap-leak { animation: none !important; opacity: 0 !important; }
@@ -524,7 +524,7 @@
 .rm .machine-dome .dome-cap, .rm .machine, .rm .machine-knob { animation: none !important; }
 /* 系统级「减少动态效果」：同 .rm 内容（app.wxss 全局兜底只压时长，这里补功能性替代帧） */
 @media (prefers-reduced-motion: reduce) {
-  .reveal-capsule { animation: rmCapsule 0.6s ease forwards !important; animation-delay: 0.15s !important; }
+  .reveal-capsule { animation: rmCapsule 0.5s ease forwards !important; animation-delay: 0.1s !important; }
   .dim-layer { animation-delay: 0s !important; animation-duration: 0.3s !important; }
   .burst-flash, .burst-half, .spark, .cap-leak { animation: none !important; opacity: 0 !important; }
   .card-sweep { animation: none !important; }
