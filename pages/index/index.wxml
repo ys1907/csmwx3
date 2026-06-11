@@ -1,8 +1,11 @@
 <view class="container {{darkMode ? 'dark' : ''}}">
   <!-- 启动页 -->
   <view class="intro-glass {{introFading ? 'fading' : ''}}" wx:if="{{showIntro}}">
-    <view class="intro-orb"><text class="intro-orb-inner">🍽️</text></view>
-    <text class="intro-title-glass">到底该吃啥</text>
+    <view class="intro-capsule shell--pink">
+      <view class="cap-top"></view><view class="cap-bot"></view><view class="cap-seam"></view>
+      <view class="cap-shine"></view><view class="cap-latch"></view>
+    </view>
+    <text class="intro-title-glass title-heavy">到底该吃啥</text>
     <text class="intro-sub-glass">给你们的一餐建议</text>
   </view>
 

@@ -13,24 +13,32 @@
  * 新增演出子元素必须同时登记 .rm 块与 @media (prefers-reduced-motion) 镜像块，改一处必同步另一处。
  */
 
-/* ===== 启动页（旧样式暂保留，Task 14 重做） ===== */
+/* ===== 启动页（粉壳胶囊掉落开场；复用演出层 cap-* 子件，单次动画不计 idle infinite 额度） ===== */
 .intro-glass {
-  position: fixed; inset: 0; z-index: 999;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: var(--page-bg);
   animation: fadeIn 0.3s ease;
 }
 .intro-glass.fading { opacity: 0; transition: opacity 0.3s ease; }
-.intro-orb {
-  width: 160rpx; height: 160rpx; border-radius: 50%;
-  background: var(--card-bg); box-shadow: var(--shadow-sticker);
-  display: flex; align-items: center; justify-content: center;
-  animation: boxFloat 3s ease-in-out infinite;
+.intro-capsule {
+  position: relative; width: 160rpx; height: 160rpx; box-sizing: border-box;
+  border: var(--ink-border); border-radius: 50%; overflow: hidden; background: #fff;
+  animation: capDropBounce 0.8s ease-in-out 1 both;
 }
-.intro-orb-inner { font-size: 80rpx; }
+.intro-capsule .cap-latch { border-width: 4rpx; }  /* 160rpx 小胶囊压细锁扣描边 */
 .intro-title-glass { margin-top: 36rpx; font-size: 44rpx; font-weight: 700; color: var(--text-primary); }
 .intro-sub-glass { margin-top: 12rpx; font-size: 26rpx; color: var(--text-secondary); }
-@keyframes boxFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16rpx); } }
+/* 掉落两次回弹：只动 transform/opacity */
+@keyframes capDropBounce {
+  0%   { transform: translateY(-40vh); opacity: 0; }
+  12%  { opacity: 1; }
+  40%  { transform: translateY(0); opacity: 1; }
+  58%  { transform: translateY(-48rpx); opacity: 1; }
+  74%  { transform: translateY(0); opacity: 1; }
+  86%  { transform: translateY(-16rpx); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
 
 /* ===== 壳色轴（球与卡共用变量；色值与 foodLogic.cardPalette 严格一致） ===== */
 .shell--milk  { --s1: #FFFEF9; --s2: #F6EFE2; --s3: #E3D6C2; --bar1: #C9BCAE; --bar2: #B5A793; --art: #FBF6EC; --ray: rgba(0,0,0,0); --glow: transparent; }
@@ -516,54 +524,68 @@
 .mine-entries { display: flex; gap: 18rpx; }
 .mine-entry { flex: 1; text-align: center; padding: 22rpx 0; font-size: 24rpx; font-weight: 800; color: var(--text-primary); }
 
-/* 设置 / 规则 Sheet 专属（结构沿用旧 .sheet 系，Task 14 才换皮） */
+/* 设置 / 规则 Sheet 专属（行式布局复用 .filter-row/.toggle-row 体系） */
 .anniv-clear { font-size: 24rpx; color: var(--text-tertiary); padding: 16rpx 20rpx; margin: -16rpx 0; }
-.settings-note { display: block; font-size: 22rpx; color: var(--text-tertiary); margin-top: 20rpx; text-align: center; }
+.filter-val.active .anniv-clear { color: rgba(255,255,255,0.85); }  /* 红药丸内压回浅白，保对比 */
+.settings-note { display: block; font-size: 22rpx; color: var(--text-tertiary); margin-top: 24rpx; text-align: center; }
+/* 规则文字区：行高 1.7 / 次级色正文 / 主色 700 小标题 */
 .rules-scroll { max-height: 56vh; margin-top: 16rpx; }
 .rule-sec { padding: 18rpx 0; border-top: 2rpx dashed var(--separator); }
 .rule-sec:first-of-type { border-top: none; }
-.rule-h { display: block; font-size: 26rpx; font-weight: 800; color: var(--text-primary); margin-bottom: 6rpx; }
-.rule-p { display: block; font-size: 24rpx; color: var(--text-secondary); line-height: 1.6; }
+.rule-h { display: block; font-size: 26rpx; font-weight: 700; color: var(--text-primary); margin-bottom: 6rpx; }
+.rule-p { display: block; font-size: 24rpx; color: var(--text-secondary); line-height: 1.7; }
 
-/* ===== Sheet（筛选 / 选择器 / 凑一桌）旧样式保留，Task 14 贴纸化 ===== */
-.sheet-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.4); display: flex; align-items: flex-end; animation: fadeIn 0.2s ease; }
+/* ===== Sheet 体系（筛选 / 选择器 / 设置 / 规则 / 凑一桌）贴纸化 =====
+   语言：纸白底 + 厚墨顶边 + 墨色把手；行间虚线分隔；值/选项一律贴纸药丸（激活红底反白） */
+.sheet-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; background: rgba(30,22,34,0.55); display: flex; align-items: flex-end; animation: fadeIn 0.2s ease; }
 .sheet-overlay.out { animation: fadeIn 0.2s ease reverse forwards; }
 .sheet {
-  width: 100%; background: var(--sheet-bg); border-radius: 40rpx 40rpx 0 0;
+  width: 100%; box-sizing: border-box; background: var(--sheet-bg);
+  border-top: var(--ink-border); border-radius: 40rpx 40rpx 0 0;
   padding: 24rpx 44rpx calc(48rpx + env(safe-area-inset-bottom)); animation: sheetSlideUp 0.3s cubic-bezier(0.16,1,0.3,1);
 }
 .sheet.out { animation: sheetSlideUp 0.22s ease reverse forwards; }
-.sheet-handle { width: 72rpx; height: 8rpx; border-radius: 999rpx; background: var(--separator); margin: 0 auto 28rpx; }
+.sheet-handle { width: 72rpx; height: 8rpx; border-radius: var(--radius-pill); background: var(--ink); opacity: 0.85; margin: 0 auto 28rpx; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
 /* 文字按钮加内边距、用负外边距抵消占位，保证 ≥88rpx 触控高度且不影响排版 */
-.sheet-action { font-size: 28rpx; color: var(--text-secondary); padding: 24rpx 20rpx; margin: -24rpx -20rpx; }
+.sheet-action { font-size: 28rpx; font-weight: 700; color: var(--text-secondary); padding: 24rpx 20rpx; margin: -24rpx -20rpx; }
 .sheet-action.primary { color: var(--text-tertiary); }
-.sheet-action.primary.active { color: var(--pop-red); font-weight: 600; }
-.sheet-title { font-size: 34rpx; font-weight: 700; color: var(--text-primary); text-align: center; }
+.sheet-action.primary.active { color: var(--pop-red); font-weight: 700; }
+.sheet-title { font-size: 34rpx; font-weight: 800; color: var(--text-primary); text-align: center; }
 .sheet-sub { display: block; font-size: 24rpx; color: var(--text-secondary); text-align: center; margin: 8rpx 0 20rpx; }
-.filter-row { display: flex; justify-content: space-between; align-items: center; padding: 26rpx 0; border-bottom: 1rpx solid var(--separator); }
-.filter-label { font-size: 30rpx; color: var(--text-primary); }
-.filter-val { display: flex; align-items: center; gap: 8rpx; font-size: 28rpx; color: var(--text-tertiary); }
-.filter-val.active { color: var(--pop-red); font-weight: 600; }
-.chev { font-size: 30rpx; }
-.toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 0; }
-.toggle { width: 88rpx; height: 52rpx; border-radius: 999rpx; background: var(--separator); position: relative; transition: background var(--transition-base); }
-.toggle::after { content: ''; position: absolute; top: 4rpx; left: 4rpx; width: 44rpx; height: 44rpx; border-radius: 50%; background: #fff; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2); transition: transform var(--transition-base); }
+.filter-row, .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 0; border-bottom: 2rpx dashed var(--separator); }
+.filter-label { font-size: 30rpx; font-weight: 700; color: var(--text-primary); }
+/* 筛选值贴纸药丸：默认壳白 + 2rpx 墨边，激活红底反白 */
+.filter-val {
+  display: flex; align-items: center; gap: 8rpx; box-sizing: border-box;
+  font-size: 26rpx; font-weight: 700; color: var(--text-primary);
+  background: var(--shell-white); border: 2rpx solid var(--ink); border-radius: var(--radius-pill);
+  padding: 10rpx 24rpx;
+}
+.filter-val.active { background: var(--pop-red); color: #fff; }
+.chev { font-size: 28rpx; opacity: 0.7; }
+.toggle { position: relative; width: 88rpx; height: 52rpx; box-sizing: border-box; border: 2rpx solid var(--ink); border-radius: var(--radius-pill); background: var(--shell-white); transition: background var(--transition-base); }
+.toggle::after { content: ''; position: absolute; top: 4rpx; left: 4rpx; width: 40rpx; height: 40rpx; box-sizing: border-box; border-radius: 50%; background: #fff; border: 2rpx solid var(--ink); transition: transform var(--transition-base); }
 .toggle.on { background: var(--pop-red); }
 .toggle.on::after { transform: translateX(36rpx); }
 /* box-sizing 必须 border-box：btn-eat 自带横向内边距，content-box 下 width:100% 会右溢出 Sheet */
 .sheet-apply { width: 100%; box-sizing: border-box; margin-top: 32rpx; }
-.picker-list { margin-top: 16rpx; }
-.picker-item { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 8rpx; font-size: 30rpx; color: var(--text-primary); border-bottom: 1rpx solid var(--separator); }
-.picker-item.active { color: var(--pop-red); font-weight: 600; }
-.check { color: var(--pop-red); }
-.combo-row { display: flex; align-items: center; gap: 24rpx; padding: 22rpx 0; border-bottom: 1rpx solid var(--separator); }
+/* 选择器：整列贴纸药丸，选中行红底反白 + 白勾 */
+.picker-list { display: flex; flex-direction: column; gap: 18rpx; margin-top: 24rpx; }
+.picker-item {
+  display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;
+  padding: 22rpx 36rpx; font-size: 30rpx; font-weight: 700; color: var(--text-primary);
+  background: var(--shell-white); border: 2rpx solid var(--ink); border-radius: var(--radius-pill);
+}
+.picker-item.active { background: var(--pop-red); color: #fff; }
+.check { color: #fff; font-weight: 800; }
+.combo-row { display: flex; align-items: center; gap: 24rpx; padding: 22rpx 0; border-bottom: 2rpx dashed var(--separator); }
 .combo-emoji { font-size: 64rpx; }
-.combo-info { flex: 1; }
-.combo-name { display: block; font-size: 30rpx; font-weight: 600; color: var(--text-primary); margin-bottom: 10rpx; }
+.combo-info { flex: 1; min-width: 0; }
+.combo-name { display: block; font-size: 30rpx; font-weight: 700; color: var(--text-primary); margin-bottom: 10rpx; }
 .dish-tags { display: flex; gap: 16rpx; }
-.tag-pill.warm { background: #FFF0E6; color: #C2410C; }
-.tag-pill.mint { background: #E9FBF4; color: #1F8A6D; }
+.tag-pill.warm { background: var(--pop-yellow); color: var(--text-primary); }
+.tag-pill.mint { background: var(--pop-mint); color: #2B2B2B; }  /* 薄荷上墨字安全（亮暗两态均深字） */
 .sheet-actions { display: flex; flex-direction: column; align-items: center; gap: 14rpx; margin-top: 32rpx; }
 
 /* ===== 手动「减少动效」开关（JS 时长已压到 900ms，视觉同步压缩） ===== */
