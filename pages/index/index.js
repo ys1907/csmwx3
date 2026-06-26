@@ -77,10 +77,6 @@ Page({
     timeOptions: TIME_OPTIONS,
     tasteOptions: TASTE_OPTIONS,
     avoidOptions: AVOID_TAG_OPTIONS,
-    // ===== 凑一桌 =====
-    comboResult: [],
-    showCombo: false,
-    comboClosing: false,
     // ===== 我的 =====
     mineProfile: null,
     mineStreak: null,
@@ -133,7 +129,6 @@ Page({
     this._isPageVisible = false
     this.flushPendingWrites()
     this.pauseActiveTasks()
-    this.settleInterruptedSheets()
     this.releaseShareCanvas()
     this.clearTimer('_dingEchoTimer')
     this.stopAudio()
@@ -148,7 +143,6 @@ Page({
     this.clearTimer('_introDelayTimer')
     this.clearTimer('_introMaxTimer')
     this.clearTimer('_introFadeTimer')
-    this.clearTimer('_comboCloseTimer')
     this.clearTimer('_storageFlushTimer')
     this.clearTimer('_shareMountTimer')
     this.clearTimer('_dingEchoTimer')
@@ -270,14 +264,6 @@ Page({
 
   stopAudio() {
     if (this._dingAudio) this._dingAudio.stop()
-  },
-
-  // 后台时把正在退出的凑一桌 Sheet 收尾，避免回前台残留
-  settleInterruptedSheets() {
-    this.clearTimer('_comboCloseTimer')
-    if (this.data.comboClosing) {
-      this.setData({ showCombo: false, comboClosing: false })
-    }
   },
 
   // 揭晓动画途中切后台：记住待揭晓内容并暂停定时器，回前台直接揭晓
@@ -732,31 +718,6 @@ Page({
     this.saveSettings({ anniversaries: list })
   },
 
-  // ========== 凑一桌 ==========
-
-  buildCombo() {
-    // 放宽「可成餐」限制：配菜/汤品可作为第 2、3 道入选（buildMealCombo 保证至少一道正餐）
-    const filtered = this.getFilteredFoods({ requireMeal: false })
-    if (filtered.length === 0) { wx.showToast({ title: '没有符合条件的食物', icon: 'none' }); return }
-    this.clearTimer('_comboCloseTimer')
-    this.setData({
-      comboResult: foodLogic.buildMealCombo(filtered, 3),
-      showCombo: true,
-      comboClosing: false,
-    })
-    this.vibrate('light')
-  },
-
-  closeCombo() {
-    if (this.data.comboClosing) return
-    this.clearTimer('_comboCloseTimer')
-    this.setData({ comboClosing: true })
-    this._comboCloseTimer = setTimeout(() => {
-      this._comboCloseTimer = null
-      this.setData({ showCombo: false, comboClosing: false })
-    }, 220)
-  },
-
   onModalContentTap() {},
 
   // ========== 我的 tab ==========
@@ -900,7 +861,7 @@ Page({
     }, () => this.applyFilterChange())
   },
 
-  openFilterSheet() { this.setData({ showFilterSheet: true, showCombo: false }) },
+  openFilterSheet() { this.setData({ showFilterSheet: true }) },
   closeFilterSheet() { this.setData({ showFilterSheet: false }) },
   onResetFromSheet() { this.resetFilters(); this.closeFilterSheet() },
 

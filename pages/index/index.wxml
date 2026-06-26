@@ -229,26 +229,6 @@
     </view>
   </view>
 
-  <!-- ===== 凑一桌 Sheet ===== -->
-  <view class="sheet-overlay {{comboClosing ? 'out' : ''}}" wx:if="{{showCombo}}" bindtap="closeCombo" catchtouchmove="onModalContentTap">
-    <view class="sheet {{comboClosing ? 'out' : ''}}" catchtap="onModalContentTap">
-      <view class="sheet-handle"></view>
-      <text class="sheet-title">🍱 一桌好菜</text>
-      <text class="sheet-sub">为你们凑了 {{comboResult.length}} 道，荤素搭配更尽兴</text>
-      <view wx:for="{{comboResult}}" wx:key="name" class="combo-row">
-        <text class="combo-emoji">{{item.emoji}}</text>
-        <view class="combo-info">
-          <text class="combo-name">{{item.name}}</text>
-          <view class="dish-tags"><text class="tag-pill warm">{{item.category}}</text><text class="tag-pill mint">{{item.budget}}</text></view>
-        </view>
-      </view>
-      <view class="sheet-actions">
-        <view class="btn-eat" hover-class="btn-eat-hover" hover-stay-time="70" bindtap="closeCombo">就这桌了</view>
-        <view class="btn-retry" hover-class="btn-retry-hover" hover-stay-time="70" bindtap="buildCombo">↻ 换一桌</view>
-      </view>
-    </view>
-  </view>
-
   <!-- ===== 设置 Sheet ===== -->
   <view class="sheet-overlay" wx:if="{{showSettingsSheet}}" bindtap="closeSettingsSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">

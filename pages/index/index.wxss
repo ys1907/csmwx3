@@ -569,7 +569,7 @@
 .rule-h { display: block; font-size: 26rpx; font-weight: 700; color: var(--text-primary); margin-bottom: 6rpx; }
 .rule-p { display: block; font-size: 24rpx; color: var(--text-secondary); line-height: 1.7; }
 
-/* ===== Sheet 体系（筛选 / 选择器 / 设置 / 规则 / 凑一桌）贴纸化 =====
+/* ===== Sheet 体系（筛选 / 选择器 / 设置 / 规则）贴纸化 =====
    语言：纸白底 + 厚墨顶边 + 墨色把手；行间虚线分隔；值/选项一律贴纸药丸（激活红底反白） */
 .sheet-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; background: rgba(30,22,34,0.55); display: flex; align-items: flex-end; animation: fadeIn 0.2s ease; }
 .sheet-overlay.out { animation: fadeIn 0.2s ease reverse forwards; }
@@ -613,10 +613,6 @@
 }
 .picker-item.active { background: var(--pop-red); color: #fff; }
 .check { color: #fff; font-weight: 800; }
-.combo-row { display: flex; align-items: center; gap: 24rpx; padding: 22rpx 0; border-bottom: 2rpx dashed var(--separator); }
-.combo-emoji { font-size: 64rpx; }
-.combo-info { flex: 1; min-width: 0; }
-.combo-name { display: block; font-size: 30rpx; font-weight: 700; color: var(--text-primary); margin-bottom: 10rpx; }
 .dish-tags { display: flex; gap: 16rpx; }
 .tag-pill.warm { background: var(--pop-yellow); color: var(--text-primary); }
 .tag-pill.mint { background: var(--pop-mint); color: #2B2B2B; }  /* 薄荷上墨字安全（亮暗两态均深字） */

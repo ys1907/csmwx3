@@ -381,7 +381,7 @@ Page({
       foods: foods.filter(isCustomOrEdited),
       history,
       favorites,
-      // 换机迁移要带上抽卡与冷却状态（pkData 属已下线玩法，不再导出；导入侧仍兼容旧备份）
+      // 换机迁移要带上抽卡与冷却状态（pkData 属已下线玩法，已彻底移除）
       ssrPity: safeGet(STORAGE_KEYS.ssrPity, 0),
       ssrCollection: safeGet(STORAGE_KEYS.ssrCollection, []),
       cooldownFamilyPicks: safeGet(STORAGE_KEYS.cooldownFamilyPicks, {}),
@@ -406,7 +406,7 @@ Page({
         try {
           const payload = JSON.parse(res.data)
           if (!payload || typeof payload !== 'object') throw new Error('格式错误')
-          const { foods: importFoods, history: importHistory, favorites: importFavorites, pkData: importPk } = payload
+          const { foods: importFoods, history: importHistory, favorites: importFavorites } = payload
           const favorites = this.data.favorites
           const history = this._history || []
           // 按 _id 优先合并：同 _id 覆盖（恢复对内置菜的编辑），同名异 id 合并字段保留本地 id，全新菜追加。
@@ -466,7 +466,6 @@ Page({
           }, () => {
             this.persistFoods(mergedFoods)
             this.saveUserData()
-            if (importPk && typeof importPk === 'object') safeSet(STORAGE_KEYS.pkData, importPk) // 旧备份兼容
             // 抽卡与冷却状态：取两边较大/合并，避免导入旧备份把本地进度倒退
             if (typeof payload.ssrPity === 'number') {
               safeSet(STORAGE_KEYS.ssrPity, Math.max(safeGet(STORAGE_KEYS.ssrPity, 0), payload.ssrPity))
