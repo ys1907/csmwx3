@@ -21,7 +21,7 @@ test('空数据：置 schema 版本，无报错', () => {
   assert.strictEqual(s.get('wtec_schema_version', 0), SCHEMA_VERSION)
 })
 
-test('有 _v3 旧数据：搬到稳定 key + 删旧 key', () => {
+test('有 _v3 旧数据：搬到稳定 key + 删旧 key（收藏保留；进度类随后被 v4 清空）', () => {
   const s = memStore({
     wtec_fav_v3: [{ name: '红烧肉' }],
     wtec_history_v3: [{ name: '寿司', date: 1 }],
@@ -29,9 +29,9 @@ test('有 _v3 旧数据：搬到稳定 key + 删旧 key', () => {
     wtec_foods_v3: [{ name: 'x' }],
   })
   runMigrations(s)
-  assert.deepStrictEqual(s.get('wtec_fav', null), [{ name: '红烧肉' }])
-  assert.deepStrictEqual(s.get('wtec_history', null), [{ name: '寿司', date: 1 }])
-  assert.deepStrictEqual(s.get('wtec_ssr_dex', null), ['黄焖鸡'])
+  assert.deepStrictEqual(s.get('wtec_fav', null), [{ name: '红烧肉' }]) // 收藏：搬迁并保留
+  assert.strictEqual(s.get('wtec_history', null), null) // 历史：搬迁后被 v4 清空
+  assert.strictEqual(s.get('wtec_ssr_dex', null), null) // 图鉴：搬迁后被 v4 清空
   assert.strictEqual(s.get('wtec_fav_v3', null), null) // 旧 key 已删
   assert.strictEqual(s.get('wtec_foods_v3', null), null) // foods 旧 key 也删
   assert.strictEqual(s.get('wtec_foods', null), null) // foods 不搬到新 key（走重播种）
@@ -69,18 +69,44 @@ test('新 key 已有数据：不覆盖，但旧 key 仍删', () => {
   assert.strictEqual(s.get('wtec_fav_v3', null), null) // 旧 key 删
 })
 
-test('v3: 老 SSR 图鉴条目迁入 tiers.SSR（默认壳 goldia），新结构幂等', () => {
+test('v2 老用户升级：图鉴经 v3 整形后被 v4「全新版本」清空，收藏保留', () => {
   const s = memStore({
     wtec_schema_version: 2,
     wtec_ssr_dex: [{ name: '红烧牛肉面', emoji: '🍜', category: '面食粉类', date: '2026-01-01T00:00:00.000Z' }],
+    wtec_fav: [{ name: '红烧肉' }],
   })
   const r = runMigrations(s)
   assert.equal(r.to, SCHEMA_VERSION)
-  const dex = s.get('wtec_ssr_dex')
-  assert.equal(dex[0].name, '红烧牛肉面')
-  assert.deepEqual(Object.keys(dex[0].tiers), ['SSR'])
-  assert.equal(dex[0].tiers.SSR.shell, 'goldia')
-  assert.equal(dex[0].tiers.SSR.date, '2026-01-01T00:00:00.000Z')
-  runMigrations(s)
-  assert.deepEqual(Object.keys(s.get('wtec_ssr_dex')[0].tiers), ['SSR'])
+  assert.strictEqual(s.get('wtec_ssr_dex', null), null) // v4 清空（全新版本）
+  assert.deepStrictEqual(s.get('wtec_fav', null), [{ name: '红烧肉' }]) // 收藏保留
+})
+
+test('v4 全新版本：抽卡/收集进度全部清空，收藏与设置保留', () => {
+  const s = memStore({
+    wtec_schema_version: 3,
+    wtec_ssr_dex: [{ name: '黄焖鸡', tiers: { SSR: {} } }],
+    wtec_ssr_pity: 7,
+    wtec_total_draws: 42,
+    wtec_draw_quota: { windowStart: 1, used: 3 },
+    wtec_fortune_calendar: { activeDays: 5 },
+    wtec_fortune_ticket: 2,
+    wtec_ticket_grant_day: '2026-06-26',
+    wtec_cooldown_fam: { fam1: 1 },
+    wtec_last_shell: { R: 'milk' },
+    wtec_history: [{ name: '寿司', date: 1 }],
+    wtec_fav: [{ name: '红烧肉' }],
+    wtec_settings: { fastReveal: true, reduceMotion: false, anniversaries: [] },
+  })
+  const r = runMigrations(s)
+  assert.strictEqual(r.from, 3)
+  assert.strictEqual(r.to, SCHEMA_VERSION)
+  for (const k of [
+    'wtec_ssr_dex', 'wtec_ssr_pity', 'wtec_total_draws', 'wtec_draw_quota',
+    'wtec_fortune_calendar', 'wtec_fortune_ticket', 'wtec_ticket_grant_day',
+    'wtec_cooldown_fam', 'wtec_last_shell', 'wtec_history',
+  ]) {
+    assert.strictEqual(s.get(k, null), null, `${k} 应被清空`)
+  }
+  assert.deepStrictEqual(s.get('wtec_fav', null), [{ name: '红烧肉' }]) // 收藏保留
+  assert.deepStrictEqual(s.get('wtec_settings', null), { fastReveal: true, reduceMotion: false, anniversaries: [] }) // 设置保留
 })
