@@ -655,7 +655,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -870,7 +870,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -930,7 +930,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1228,7 +1228,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 3,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1436,7 +1436,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.2,
     "equivalentGroupId": null,
@@ -1493,7 +1493,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1598,7 +1598,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1651,7 +1651,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1751,7 +1751,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2029,7 +2029,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2133,7 +2133,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2239,7 +2239,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2345,7 +2345,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2444,7 +2444,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2501,7 +2501,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2660,7 +2660,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3139,7 +3139,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "烧烤族",
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
@@ -3189,7 +3189,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3368,7 +3368,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3425,7 +3425,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
@@ -3644,7 +3644,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3750,7 +3750,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "烧烤族",
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
@@ -3917,7 +3917,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -4024,7 +4024,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -4342,7 +4342,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "红烧肉_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -4451,7 +4451,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -4778,7 +4778,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5101,7 +5101,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5152,7 +5152,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5364,7 +5364,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5475,7 +5475,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5524,7 +5524,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5856,7 +5856,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -6075,7 +6075,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -6235,7 +6235,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "粥族",
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
@@ -6671,7 +6671,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -6884,7 +6884,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "回锅肉_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -6997,7 +6997,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -7052,7 +7052,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -7328,7 +7328,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -7495,7 +7495,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -7655,7 +7655,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "猪排族",
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
@@ -7808,7 +7808,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "白切鸡_套餐族",
     "defaultPoolWeight": 0.7,
     "cooldownFamilyId": null,
@@ -8239,7 +8239,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -8517,7 +8517,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "盐焗鸡_套餐族",
     "defaultPoolWeight": 0.6,
     "cooldownFamilyId": null,
@@ -8785,7 +8785,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -8890,7 +8890,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -8942,7 +8942,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "梅菜扣肉_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -9426,7 +9426,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "白切鸡_套餐族",
     "defaultPoolWeight": 0.7,
     "cooldownFamilyId": null,
@@ -9589,7 +9589,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -9643,7 +9643,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "煎饼族",
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
@@ -10233,7 +10233,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10458,7 +10458,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10620,7 +10620,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10943,7 +10943,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11045,7 +11045,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11152,7 +11152,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11207,7 +11207,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11375,7 +11375,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11430,7 +11430,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11637,7 +11637,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11838,7 +11838,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11943,7 +11943,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11999,7 +11999,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12099,7 +12099,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12201,7 +12201,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12257,7 +12257,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12312,7 +12312,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12416,7 +12416,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12466,7 +12466,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
@@ -12682,7 +12682,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12737,7 +12737,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13006,7 +13006,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13058,7 +13058,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13116,7 +13116,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13217,7 +13217,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13271,7 +13271,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "宫保鸡丁_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -13442,7 +13442,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13759,7 +13759,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14090,7 +14090,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "麻婆豆腐_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -14454,7 +14454,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14780,7 +14780,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14939,7 +14939,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15146,7 +15146,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15263,7 +15263,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15482,7 +15482,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15695,7 +15695,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "包子族",
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
@@ -15748,7 +15748,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15854,7 +15854,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "盐焗鸡_套餐族",
     "defaultPoolWeight": 0.7,
     "cooldownFamilyId": null,
@@ -16007,7 +16007,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16059,7 +16059,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16111,7 +16111,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16163,7 +16163,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16216,7 +16216,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "粥族",
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
@@ -16269,7 +16269,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16374,7 +16374,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16534,7 +16534,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16970,7 +16970,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -17260,7 +17260,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -17532,7 +17532,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -17585,7 +17585,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "粥族",
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
@@ -17637,7 +17637,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -18234,7 +18234,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -18398,7 +18398,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
@@ -18612,7 +18612,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -19088,7 +19088,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -19296,7 +19296,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -19721,7 +19721,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20098,7 +20098,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20263,7 +20263,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20539,7 +20539,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21036,7 +21036,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21207,7 +21207,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21262,7 +21262,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21317,7 +21317,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21370,7 +21370,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21425,7 +21425,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.9,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21483,7 +21483,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.9,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21538,7 +21538,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21644,7 +21644,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21858,7 +21858,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21909,7 +21909,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22227,7 +22227,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22281,7 +22281,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22387,7 +22387,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22554,7 +22554,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22674,7 +22674,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22735,7 +22735,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22856,7 +22856,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22963,7 +22963,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -23026,7 +23026,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -23084,7 +23084,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -23193,7 +23193,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -23254,7 +23254,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -23314,7 +23314,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -23352,7 +23352,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -23390,7 +23390,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -23428,7 +23428,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -23466,7 +23466,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.6,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -23504,7 +23504,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -23542,7 +23542,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23580,7 +23580,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23618,7 +23618,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23656,7 +23656,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23693,7 +23693,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23731,7 +23731,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23770,7 +23770,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23808,7 +23808,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23846,7 +23846,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23960,7 +23960,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -23998,7 +23998,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -24072,7 +24072,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -24108,7 +24108,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.5,
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "低",
       "堂食": "高",
@@ -24146,7 +24146,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -24184,7 +24184,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.8,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -24222,7 +24222,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -24260,7 +24260,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
@@ -24298,7 +24298,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24336,7 +24336,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24374,7 +24374,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24412,7 +24412,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24836,7 +24836,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24875,7 +24875,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24913,7 +24913,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.5,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
@@ -24990,7 +24990,7 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "高",
       "堂食": "高",
@@ -25350,7 +25350,7 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 487
   },
   {
@@ -25386,7 +25386,7 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 488
   },
   {
@@ -25421,7 +25421,7 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 489
   },
   {
@@ -25526,7 +25526,7 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 492
   },
   {
@@ -25561,7 +25561,7 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 493
   },
   {
@@ -25665,7 +25665,7 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 496
   },
   {
@@ -25877,7 +25877,7 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "中"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 502
   },
   {
@@ -25948,7 +25948,7 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 504
   },
   {
@@ -26332,7 +26332,7 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true,
+    "enabled": false,
     "dexNo": 515
   },
   {

@@ -10,14 +10,14 @@ const APP_VERSION = 'v3'
 // v6: 词表归一——scenes/availability/tags 对齐 UI 措辞（scripts/normalizeVocab.js）
 // v7: 全库重审 519→517——删 42 道猎奇/异国/重复、出池 56、校正 453 道的价格/辣度/场景、新增 40 道国民菜（scripts/applyRebuild.js）
 // v8: 全量分配持久图鉴编号 dexNo（scripts/assignDexNo.js）
-const FOODS_SEED_VERSION = 'v8'
+// v9: 菜单瘦身——出池 174 道同质/重复/二梯队菜，主池 311→137（scripts/applyMenuSlim.js）
+const FOODS_SEED_VERSION = 'v9'
 
 // 所有 key 稳定、与版本号解耦：版本变更永不误删用户数据。数据结构变更走 utils/migrations.js。
 const STORAGE_KEYS = {
   foods: 'wtec_foods',
   history: 'wtec_history',
   favorites: 'wtec_fav',
-  pkData: 'wtec_pk',
   localVersion: 'wtec_foods_local_version',
   foodsRev: 'wtec_foods_rev', // 菜品库修订标记：管理页每次持久化时更新，供首页判断是否需重建全量 foods
   cooldownFamilyPicks: 'wtec_cooldown_fam',
@@ -42,7 +42,6 @@ const AVOID_TAG_OPTIONS = ['无', '肉', '鲜', '香', '素', '辣', '甜', '海
 
 // NEW: 时段与类型选项（v3 智能池）
 const MEAL_PERIOD_OPTIONS = ['全部时段', '早餐', '午餐', '晚餐', '夜宵', '加餐']
-const MEAL_ROLE_OPTIONS = ['全部类型', '正餐', '配菜', '小吃', '甜品', '饮品', '汤品']
 
 // ===== 扭蛋四档体系（v8 重构）=====
 const RARITY_ORDER = ['R', 'SR', 'SSR', 'KOI']
@@ -77,7 +76,6 @@ module.exports = {
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
   MEAL_PERIOD_OPTIONS,
-  MEAL_ROLE_OPTIONS,
   RARITY_ORDER,
   RARITY_LABEL,
   RARITY_PROB,
