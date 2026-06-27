@@ -88,7 +88,7 @@ Sheet 全部如实公示，改机制必须同步该 Sheet 文案。**
 
 ### 卡面配色单一数据源
 
-`foodLogic.cardPalette(rarity, shell)`（`CARD_PALETTES` 10 壳全表）是 **WXSS 壳色变量
+`foodLogic.cardPalette(shell)`（`CARD_PALETTES` 10 壳全表）是 **WXSS 壳色变量
 （`.shell--*` 的 `--s1/--s2/--bar1/--bar2/--art/--ray`）与 canvas 分享卡的单一数据源**。
 改卡面配色：先改 `CARD_PALETTES`，再同步 `index.wxss` 的 `.shell--*` 变量块（两处色值
 必须严格一致，wxss 注释有回指）。

@@ -606,13 +606,13 @@ test('节日: 固定节日/七夕表/自定义纪念日命中，平日不命中'
 
 test('cardPalette: 10 壳全覆盖且字段齐整；未知壳回退 milk', () => {
   for (const tier of Object.keys(SHELL_COLORS)) for (const shell of SHELL_COLORS[tier]) {
-    const p = cardPalette(tier, shell)
+    const p = cardPalette(shell)
     for (const k of ['barFrom', 'barTo', 'artBg', 'nameColor', 'cardBg', 'rayColor']) {
       assert.equal(typeof p[k], 'string', `${shell}.${k}`)
       assert.ok(p[k].startsWith('#') || p[k].startsWith('rgba'), `${shell}.${k}`)
     }
   }
-  assert.equal(cardPalette('R', 'nonsense').barFrom, cardPalette('R', 'milk').barFrom)
+  assert.equal(cardPalette('nonsense').barFrom, cardPalette('milk').barFrom)
 })
 
 test('福签发放: 第7天发放 / 同日幂等 / 第8天不发 / 断签清签', () => {

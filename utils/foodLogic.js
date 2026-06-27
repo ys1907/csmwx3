@@ -449,7 +449,8 @@ const CARD_PALETTES = {
   goldia:   { barFrom: '#F6E7B8', barTo: '#E5C878', artBg: '#FAF0D2', nameColor: '#2B2B2B', cardBg: '#FFFEF8', rayColor: 'rgba(226,196,116,0.16)' },
   blackdia: { barFrom: '#211C33', barTo: '#4A4170', artBg: '#15121F', nameColor: '#FFFFFF', cardBg: '#100D17', rayColor: 'rgba(200,220,255,0.20)' },
 }
-function cardPalette(rarity, shell) {
+// 配色只由 shell 决定（壳色已隐含稀有度）；曾有一个未使用的 rarity 形参，已删。
+function cardPalette(shell) {
   return CARD_PALETTES[shell] || CARD_PALETTES.milk
 }
 

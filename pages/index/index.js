@@ -20,7 +20,7 @@ const STORAGE_FLUSH_DELAY_MS = 250
 
 // 四档揭晓时序权威表（ms）。WXSS 各 keyframes 的 animation-duration/delay 注释必须回指此表。
 // 结构：cranking 1400；drop 600；dim 300；wobble = 次数×550；burst 500。
-// KOI 的 pause(假结束停顿)=700、leak(缝漏金光)=500、第4摇 550 已计入 total。
+// 额外段（均已计入下方 total）：SSR +250(顿挫)；KOI +pause(假结束停顿)700 +leak(缝漏金光)500 +第4摇550。
 const REVEAL_TIMELINE = {
   R:   { cranking: 1400, total: 1400 + 600 + 300 + 2 * 550 + 500 },          // 3900
   SR:  { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 500 },          // 4450
@@ -84,6 +84,7 @@ Page({
     mineFavorites: [],
     mineDex: [],
     mineDexView: [],            // 按选中分册过滤后的网格数据（mineDex 仍承担「已点亮」计数）
+    dexTotal: 0,                // 图鉴全集分母（initData 异步落地前的占位，防 No.X/dexTotal 渲染空白）
     dexBooks: [],               // 分册书架：[{ cat, lit, total }]，首项恒为「全部」
     dexBookIdx: 0,
     dexMilestone: null,         // { current, next: {n,title}|null, earned: '' }
@@ -190,7 +191,7 @@ Page({
               ctx.scale(dpr, dpr)
               const rarity = food ? this.data.currentRarity : ''
               const isDark = rarity === 'KOI'
-              const pal = foodLogic.cardPalette(rarity, this.data.currentShell)
+              const pal = foodLogic.cardPalette(this.data.currentShell)
               const ink = isDark ? '#060509' : '#2B2B2B'
               // 页面底：多巴胺黄 / KOI 深底
               ctx.fillStyle = isDark ? '#1E1B22' : '#FFD43D'
@@ -561,7 +562,7 @@ Page({
       (REVEAL_TIMELINE[roll.rarity].total || 3300) * factor)
   },
 
-  // 演出期间任意点击=快进到结果（绝不取消抽取）；前 0.6s 锁定防误触
+  // 演出期间任意点击=快进到结果（绝不取消抽取）；前 0.3s 锁定防误触
   onSkipReveal() {
     if (this.data.boxPhase !== 'cranking' && this.data.boxPhase !== 'revealing') return
     if (Date.now() - (this._revealStartTs || 0) < SKIP_LOCK_MS) return
@@ -988,7 +989,7 @@ Page({
         // ===== TCG 五段式卡面：页面底 / 卡体 / 顶条 / 艺术窗 / 文字区 =====
         const rarity = this.data.currentRarity || 'R'
         const shell = this.data.currentShell
-        const pal = foodLogic.cardPalette(rarity, shell)
+        const pal = foodLogic.cardPalette(shell)
         const isDark = rarity === 'KOI'                       // blackdia 暗卡
         const isSSR = shell === 'ice' || shell === 'goldia'
         const ink = isDark ? '#060509' : '#2B2B2B'            // 墨边

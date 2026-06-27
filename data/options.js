@@ -42,9 +42,6 @@ const CATEGORY_OPTIONS = ['家常菜', '小吃点心', '日韩料理', '汤粥�
 const TASTE_OPTIONS = ['全部口味', '辣', '甜', '酸', '鲜']
 const AVOID_TAG_OPTIONS = ['无', '肉', '鲜', '香', '素', '辣', '甜', '海鲜', '脆', '热', '清淡', '健康', '糯', '酱香', '酸', '咸', '凉']
 
-// NEW: 时段与类型选项（v3 智能池）
-const MEAL_PERIOD_OPTIONS = ['全部时段', '早餐', '午餐', '晚餐', '夜宵', '加餐']
-
 // ===== 扭蛋四档体系（v8 重构）=====
 const RARITY_ORDER = ['R', 'SR', 'SSR', 'KOI']
 const RARITY_LABEL = { R: 'R', SR: 'SR', SSR: 'SSR', KOI: '锦鲤' }
@@ -77,7 +74,6 @@ module.exports = {
   CATEGORY_OPTIONS,
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
-  MEAL_PERIOD_OPTIONS,
   RARITY_ORDER,
   RARITY_LABEL,
   RARITY_PROB,

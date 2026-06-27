@@ -212,8 +212,8 @@
 
   <!-- ============ 底部 tab ============ -->
   <view class="tabbar">
-    <view class="tab {{activeTab === 'home' ? 'on' : ''}}" bindtap="switchTab" data-tab="home"><text class="tab-pill" wx:if="{{activeTab === 'home'}}">🎰 扭蛋</text><text wx:else>🎰 扭蛋</text></view>
-    <view class="tab {{activeTab === 'mine' ? 'on' : ''}}" bindtap="switchTab" data-tab="mine"><text class="tab-pill" wx:if="{{activeTab === 'mine'}}">♥ 我的</text><text wx:else>♥ 我的</text></view>
+    <view class="tab {{activeTab === 'home' ? 'on' : ''}}" bindtap="switchTab" data-tab="home"><text class="{{activeTab === 'home' ? 'tab-pill' : ''}}">🎰 扭蛋</text></view>
+    <view class="tab {{activeTab === 'mine' ? 'on' : ''}}" bindtap="switchTab" data-tab="mine"><text class="{{activeTab === 'mine' ? 'tab-pill' : ''}}">♥ 我的</text></view>
   </view>
 
   <!-- ===== 筛选 Sheet ===== -->

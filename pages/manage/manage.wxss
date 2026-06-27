@@ -75,9 +75,6 @@
 }
 
 /* ===== 表单 ===== */
-.form-glass {
-  padding: 24rpx 32rpx;
-}
 .form-row {
   display: flex;
   gap: 16rpx;

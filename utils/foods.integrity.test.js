@@ -11,6 +11,9 @@ const OFFAL = /肥肠|猪脏|大肠|腰花|生鱼片|醉蟹|美蛙/
 const foods = rawFoods.map(migrateFood)
 const inPool = f => (f.defaultPoolWeight || 0) > 0 && f.enabled !== false
 const pool = foods.filter(inPool)
+// 异国判据必须读「原始」数据：migrateFood 不透传 cuisine（运行时无用、有意瘦身），
+// 故 foods（已 map migrateFood）的 cuisine 恒为 undefined，须改查 rawFoods，否则此护栏空转。
+const rawPool = rawFoods.filter(inPool)
 const isForeign = f => !/中/.test(f.cuisine || '中式')
 
 test('磁盘无残留旧分类（落盘归一验收，本地运行才可信）', () => {
@@ -32,7 +35,7 @@ test('池内无内脏猎奇', () => {
 })
 
 test('池内异国占比 ≤ 15%', () => {
-  const ratio = pool.filter(isForeign).length / pool.length
+  const ratio = rawPool.filter(isForeign).length / rawPool.length
   assert.ok(ratio <= 0.15, `异国占比 ${(ratio * 100).toFixed(1)}%`)
 })
 
