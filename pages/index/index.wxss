@@ -270,7 +270,7 @@
   47%  { transform: rotate(-16deg); opacity: 1; } 58% { transform: rotate(14deg); opacity: 1; }
   69%  { transform: rotate(-14deg); opacity: 1; } 80% { transform: rotate(12deg); opacity: 1; }
   86%  { transform: rotate(0); opacity: 1; }
-  100% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
 }
 .rarity--SR.reveal-capsule  { animation-name: capDropWobbleSR;  animation-duration: calc(3050ms * var(--f, 1)); }
 .rarity--SSR.reveal-capsule { animation-name: capDropWobbleSSR; animation-duration: calc(3300ms * var(--f, 1)); }
@@ -286,7 +286,7 @@
   57%  { transform: rotate(-16deg); opacity: 1; } 66% { transform: rotate(14deg); opacity: 1; }
   75%  { transform: rotate(-14deg); opacity: 1; } 84% { transform: rotate(12deg); opacity: 1; }
   88%  { transform: rotate(0); opacity: 1; }
-  100% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
 }
 /* SSR = drop600+dim300+摇3×550+顿挫250+burst500 = 3300ms：
    600→18%、900→27%、摇毕 2550→77%、顿挫平台 2550~2800→79%~85%（burst 起点 2800 = 4200 − 1400） */
@@ -300,7 +300,7 @@
   68%  { transform: rotate(-15deg); opacity: 1; } 77% { transform: rotate(13deg); opacity: 1; }
   79%  { transform: rotate(0) scale(1.05); opacity: 1; }
   85%  { transform: rotate(0) scale(1.05); opacity: 1; }
-  100% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
 }
 /* KOI = drop600+dim300+摇3×550+假结束停700+漏光500+第4摇550+burst500 = 4800ms：
    600→12.5%、900→19%、摇毕 2550→53%、回正停 2700~3250→56%~68%、
@@ -319,7 +319,7 @@
   81%   { transform: rotate(-20deg); opacity: 1; } 84% { transform: rotate(18deg); opacity: 1; }
   87%   { transform: rotate(-18deg); opacity: 1; }
   90%   { transform: rotate(0) scale(1.05); opacity: 1; }
-  100%  { transform: scale(1.15); opacity: 0; }
+  100%  { transform: scale(1); opacity: 0; }
 }
 
 /* ===== 炸开层（白闪 + 半壳飞散 + 12 星屑共享一套 keyframes） ===== */
@@ -330,23 +330,26 @@
 @keyframes flashPop { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.9); } }
 .dark .burst-flash { background: radial-gradient(circle, rgba(255,236,200,0.50) 28%, rgba(255,236,200,0) 70%); }
 /* 墨边半壳：吃当抽壳色（burst-layer 挂 shell--X 注入 --s1/--s2；无变量时回退通用黄/奶） */
+/* 开蛋半壳：放大贴合胶囊(220)、上彩下白对齐、沿缝小幅分开后悬停渐隐 */
 .burst-half {
-  position: absolute; left: 50%; top: 42%; width: 150rpx; height: 84rpx; margin: -84rpx 0 0 -75rpx;
-  box-sizing: border-box; border: var(--ink-border); background: var(--s2, #FFC53D);
+  position: absolute; left: 50%; top: 42%; width: 220rpx; height: 110rpx;
+  box-sizing: border-box; border: var(--ink-border);
   opacity: 0; animation: halfFly calc(0.5s * var(--f, 1)) ease-out forwards;
   animation-delay: calc((var(--t-burst, 3400ms) - 1400ms) * var(--f, 1));
 }
-.burst-half-t { border-radius: 84rpx 84rpx 0 0; }
-.burst-half-b { margin-top: 0; border-radius: 0 0 84rpx 84rpx; background: var(--s1, #F2F5F8); animation-name: halfFlyB; }
+.burst-half-t { margin: -110rpx 0 0 -110rpx; border-radius: 110rpx 110rpx 0 0; border-bottom: none;
+  background: radial-gradient(circle at 38% 72%, var(--s1, #FFE7B0), var(--s2, #FFC53D) 60%, var(--s3, #E89B3C) 100%); }
+.burst-half-b { margin: 0 0 0 -110rpx; border-radius: 0 0 110rpx 110rpx; border-top: none; animation-name: halfFlyB;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(226,233,242,0.94) 70%, rgba(200,210,224,0.95)); }
 @keyframes halfFly {
-  0%  { transform: translate(0, 0) rotate(0); opacity: 0; }
-  14% { transform: translate(-20rpx, -24rpx) rotate(-8deg); opacity: 1; }
-  100% { transform: translate(-180rpx, -300rpx) rotate(-52deg); opacity: 0; }
+  0%   { transform: translateY(0) rotate(0); opacity: 1; }
+  35%  { transform: translateY(-70rpx) rotate(-6deg); opacity: 1; }
+  100% { transform: translateY(-88rpx) rotate(-6deg); opacity: 0; }
 }
 @keyframes halfFlyB {
-  0%  { transform: translate(0, 0) rotate(0); opacity: 0; }
-  14% { transform: translate(20rpx, 22rpx) rotate(7deg); opacity: 1; }
-  100% { transform: translate(190rpx, 280rpx) rotate(46deg); opacity: 0; }
+  0%   { transform: translateY(0) rotate(0); opacity: 1; }
+  35%  { transform: translateY(50rpx) rotate(4deg); opacity: 1; }
+  100% { transform: translateY(64rpx) rotate(4deg); opacity: 0; }
 }
 /* 12 颗星屑：一套 sparkFly + --ang 散射 + 30ms 步进 delay */
 .spark {
