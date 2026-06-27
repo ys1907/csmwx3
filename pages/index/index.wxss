@@ -1,11 +1,11 @@
 /** pages/index/index.wxss — 扭蛋首页（多巴胺 v8）
  *
  * 时序契约（与 index.js REVEAL_TIMELINE 严格对齐，绝对时刻 = cranking 起算）：
- *   cranking 800 → drop 600 → dim 300 → wobble n×550 →（SSR +250 顿挫 / KOI +700 停 +500 漏光 +550 第4摇）→ burst 500
- *   R 3300 / SR 3850 / SSR 4100 / KOI 5600，均 = --t-burst + 500ms。
+ *   cranking 1400 → drop 600 → dim 300 → wobble n×550 →（SSR +250 顿挫 / KOI +700 停 +500 漏光 +550 第4摇）→ burst 500
+ *   R 3900 / SR 4450 / SSR 4700 / KOI 6200，均 = --t-burst + 500ms。
  * 重要：演出层（dim/capsule/burst）由 wx:if 在 boxPhase==='revealing' 时挂载，
- *   挂载时刻 ≈ cranking 结束（绝对 800ms×factor）。CSS 动画时钟从挂载起跑，
- *   因此所有 delay 一律写成 calc((绝对时刻 - 800ms) * var(--f, 1))，
+ *   挂载时刻 ≈ cranking 结束（绝对 1400ms×factor）。CSS 动画时钟从挂载起跑，
+ *   因此所有 delay 一律写成 calc((绝对时刻 - 1400ms) * var(--f, 1))，
  *   --t-dim / --t-burst 变量本身保持「绝对时刻」语义，便于与 JS 总表对账。
  * 性能红线：所有 @keyframes 只动 transform/opacity；idle 态 infinite ≤3 组；
  *   revealed 态 infinite = 0（流光扫 2 次 forwards 定格）；conic 前必有降级 background。
@@ -173,10 +173,25 @@
 }
 @keyframes machineFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12rpx); } }
 @keyframes knobBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-/* 扭动 0.8s：停掉 idle 两组（覆盖 animation 即停），机身单次 shake + 竖槽拧 170°（仓内球本就静止） */
+/* 扭动：停掉 idle 两组（覆盖 animation 即停）；机身 shake 0.8s 启动抖 + 旋钮两把棘轮拧到 360°（1.36s）（仓内球本就静止） */
 .machine-cranking { animation: machineShake 0.8s ease-in-out 1; }
 .machine-cranking .machine-knob { animation: none; }
-.machine-cranking .knob-line { transform: rotate(170deg); }
+.machine-cranking .knob-line { transition: none; animation: knobRatchet 1.36s linear forwards; }
+@keyframes knobRatchet {
+  0%   { transform: rotate(0deg); }
+  7%   { transform: rotate(-10deg); }                                      /* 蓄力回拉 */
+  14%  { transform: rotate(45deg); }  16% { transform: rotate(41deg); }    /* 第一把·咔哒1（进45 回4） */
+  22%  { transform: rotate(90deg); }  24% { transform: rotate(86deg); }    /* 咔哒2 */
+  30%  { transform: rotate(135deg); } 32% { transform: rotate(131deg); }   /* 咔哒3 */
+  40%  { transform: rotate(180deg); } 42% { transform: rotate(176deg); }   /* 咔哒4 → 半圈 */
+  48%  { transform: rotate(180deg); } 60% { transform: rotate(180deg); }   /* 换手停顿 160ms */
+  66%  { transform: rotate(225deg); } 68% { transform: rotate(221deg); }   /* 第二把·咔哒5 */
+  74%  { transform: rotate(270deg); } 76% { transform: rotate(266deg); }   /* 咔哒6 */
+  82%  { transform: rotate(315deg); } 84% { transform: rotate(311deg); }   /* 咔哒7 */
+  92%  { transform: rotate(360deg); } 94% { transform: rotate(356deg); }   /* 咔哒8 → 整圈 */
+  97%  { transform: rotate(366deg); }                                      /* 过冲 +6 */
+  100% { transform: rotate(360deg); }                                      /* 回正（360=竖直） */
+}
 @keyframes machineShake {
   0%,100% { transform: rotate(0); }
   18% { transform: rotate(-3deg) translateY(2rpx); }
@@ -196,13 +211,13 @@
 .cta-draw { min-height: 112rpx; padding: 0 100rpx; font-size: 36rpx; }
 
 /* ===== 压暗聚光（单层预绘渐变，只动 opacity；四边长写） =====
-   挂载于 revealing（绝对 800ms），delay = (--t-dim − 800ms) × factor → 绝对 1400ms 压暗 */
+   挂载于 revealing（绝对 1400ms），delay = (--t-dim − 1400ms) × factor → 绝对 2000ms 压暗 */
 .dim-layer {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100;
   background: radial-gradient(circle at 50% 42%, rgba(30,22,34,0.50) 0%, rgba(30,22,34,0.92) 75%);
   opacity: 0;
   animation: dimIn 0.3s ease forwards;
-  animation-delay: calc((var(--t-dim, 1400ms) - 800ms) * var(--f, 1));
+  animation-delay: calc((var(--t-dim, 2000ms) - 1400ms) * var(--f, 1));
 }
 @keyframes dimIn { from { opacity: 0; } to { opacity: 1; } }
 
@@ -212,7 +227,7 @@
   z-index: 110; box-sizing: border-box;
   border: var(--ink-border); border-radius: 50%; overflow: hidden; background: #fff;
   opacity: 0;
-  /* delay 0：cranking 800ms 本身即掉落前摇（挂载时刻 = 绝对 800ms） */
+  /* delay 0：cranking 1400ms 本身即掉落前摇（挂载时刻 = 绝对 1400ms） */
   animation: capDropWobbleR calc(2500ms * var(--f, 1)) linear forwards;
   animation-delay: 0s;
 }
@@ -231,13 +246,13 @@
 .shell--blackdia .cap-seam { background: linear-gradient(180deg, #B9C4D2, #F4F8FC 45%, #9AA8B8); }
 .shell--blackdia .cap-latch { background: radial-gradient(circle at 38% 32%, #FFF3C9, #F0B53C 70%); }
 .cap-koi { position: absolute; left: 50%; top: 22%; transform: translateX(-50%) rotate(-14deg); font-size: 56rpx; line-height: 1; z-index: 1; }
-/* 假结束漏光：静态金光 radial，只动 opacity；绝对 4050ms（摇3毕3350+停700）= 挂载后 3250ms */
+/* 假结束漏光：静态金光 radial，只动 opacity；绝对 4650ms（摇3毕3950+停700）= 挂载后 3250ms */
 .cap-leak {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 50%; z-index: 3;
   background: radial-gradient(circle at 50% 46%, rgba(255,224,130,0.92), rgba(255,202,92,0.42) 42%, rgba(255,202,92,0) 72%);
   opacity: 0;
   animation: leakIn 0.5s ease forwards;
-  animation-delay: calc((4050ms - 800ms) * var(--f, 1)); /* 绝对4050（摇3毕3350+停700）−挂载800 */
+  animation-delay: calc((4650ms - 1400ms) * var(--f, 1)); /* 绝对4650（摇3毕3950+停700）−挂载1400 */
 }
 @keyframes leakIn { from { opacity: 0; } to { opacity: 1; } }
 /* 光晕按档位：静态 box-shadow（不进 keyframes） */
@@ -246,7 +261,7 @@
 .rarity--KOI.reveal-capsule { box-shadow: 0 0 32rpx 8rpx rgba(255,255,255,0.70), 0 0 80rpx 28rpx rgba(170,215,255,0.45), 0 0 140rpx 48rpx rgba(255,140,220,0.30); }
 
 /* ===== 四套掉落+摇摆（只动 transform/opacity） =====
-   R 总链 = drop600+dim300+摇2×550+burst500 = 2500ms（cranking 800 为前摇，已含在挂载时刻里） */
+   R 总链 = drop600+dim300+摇2×550+burst500 = 2500ms（cranking 1400 为前摇，已含在挂载时刻里） */
 @keyframes capDropWobbleR {
   0%   { transform: translateY(-60vh) scale(0.5); opacity: 1; }
   24%  { transform: translateY(0) scale(1); opacity: 1; }
@@ -260,7 +275,7 @@
 .rarity--SSR.reveal-capsule { animation-name: capDropWobbleSSR; animation-duration: calc(3300ms * var(--f, 1)); }
 .rarity--KOI.reveal-capsule { animation-name: capDropWobbleKOI; animation-duration: calc(4800ms * var(--f, 1)); }
 /* SR = drop600+dim300+摇3×550+burst500 = 3050ms：
-   600→20%、900→30%、半摆 275ms≈9%、摇毕 2550→84%（= --t-burst 3350 − 800） */
+   600→20%、900→30%、半摆 275ms≈9%、摇毕 2550→84%（= --t-burst 3950 − 1400） */
 @keyframes capDropWobbleSR {
   0%   { transform: translateY(-60vh) scale(0.5); opacity: 1; }
   20%  { transform: translateY(0) scale(1); opacity: 1; }
@@ -272,7 +287,7 @@
   100% { transform: scale(1.15); opacity: 0; }
 }
 /* SSR = drop600+dim300+摇3×550+顿挫250+burst500 = 3300ms：
-   600→18%、900→27%、摇毕 2550→77%、顿挫平台 2550~2800→79%~85%（burst 起点 2800 = 3600 − 800） */
+   600→18%、900→27%、摇毕 2550→77%、顿挫平台 2550~2800→79%~85%（burst 起点 2800 = 4200 − 1400） */
 @keyframes capDropWobbleSSR {
   0%   { transform: translateY(-60vh) scale(0.5); opacity: 1; }
   18%  { transform: translateY(0) scale(1); opacity: 1; }
@@ -286,7 +301,7 @@
 }
 /* KOI = drop600+dim300+摇3×550+假结束停700+漏光500+第4摇550+burst500 = 4800ms：
    600→12.5%、900→19%、摇毕 2550→53%、回正停 2700~3250→56%~68%、
-   漏光段静止至 3750→78%、第4摇狂甩 3750~4300→78%~90%（burst 起点 4300 = 5100 − 800） */
+   漏光段静止至 3750→78%、第4摇狂甩 3750~4300→78%~90%（burst 起点 4300 = 5700 − 1400） */
 @keyframes capDropWobbleKOI {
   0%    { transform: translateY(-60vh) scale(0.5); opacity: 1; }
   12.5% { transform: translateY(0) scale(1); opacity: 1; }
@@ -307,7 +322,7 @@
 .burst-layer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 115; pointer-events: none; }
 .burst-flash { position: absolute; left: 50%; top: 42%; width: 60vw; height: 60vw; margin: -30vw 0 0 -30vw; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,255,255,0.70) 28%, rgba(255,255,255,0) 70%);
-  opacity: 0; animation: flashPop calc(0.5s * var(--f, 1)) ease-in-out forwards; animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1)); }
+  opacity: 0; animation: flashPop calc(0.5s * var(--f, 1)) ease-in-out forwards; animation-delay: calc((var(--t-burst, 3400ms) - 1400ms) * var(--f, 1)); }
 @keyframes flashPop { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.9); } }
 .dark .burst-flash { background: radial-gradient(circle, rgba(255,236,200,0.50) 28%, rgba(255,236,200,0) 70%); }
 /* 墨边半壳：吃当抽壳色（burst-layer 挂 shell--X 注入 --s1/--s2；无变量时回退通用黄/奶） */
@@ -315,7 +330,7 @@
   position: absolute; left: 50%; top: 42%; width: 150rpx; height: 84rpx; margin: -84rpx 0 0 -75rpx;
   box-sizing: border-box; border: var(--ink-border); background: var(--s2, #FFC53D);
   opacity: 0; animation: halfFly calc(0.5s * var(--f, 1)) ease-out forwards;
-  animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1));
+  animation-delay: calc((var(--t-burst, 3400ms) - 1400ms) * var(--f, 1));
 }
 .burst-half-t { border-radius: 84rpx 84rpx 0 0; }
 .burst-half-b { margin-top: 0; border-radius: 0 0 84rpx 84rpx; background: var(--s1, #F2F5F8); animation-name: halfFlyB; }
@@ -335,7 +350,7 @@
   border-radius: 50%; background: radial-gradient(circle, #FFFFFF 30%, #FFD43D 75%);
   --ang: calc(var(--i, 0) * 30deg);
   opacity: 0; animation: sparkFly calc(0.4s * var(--f, 1)) ease-out forwards;
-  animation-delay: calc((var(--t-burst, 2800ms) - 800ms) * var(--f, 1) + var(--i, 0) * 30ms * var(--f, 1));
+  animation-delay: calc((var(--t-burst, 3400ms) - 1400ms) * var(--f, 1) + var(--i, 0) * 30ms * var(--f, 1));
 }
 @keyframes sparkFly {
   0%   { transform: rotate(var(--ang)) translateY(-30rpx) scale(0.4); opacity: 0; }
@@ -345,11 +360,11 @@
 }
 
 /* ===== 每档时间变量（绝对时刻 = cranking 起算；JS total = --t-burst + 500ms，逐档对账：
-   R 2800+500=3300 / SR 3350+500=3850 / SSR 3600+500=4100 / KOI 5100+500=5600 ✓） ===== */
-.rarity--R   { --t-dim: 1400ms; --t-burst: 2800ms; }
-.rarity--SR  { --t-dim: 1400ms; --t-burst: 3350ms; }
-.rarity--SSR { --t-dim: 1400ms; --t-burst: 3600ms; }
-.rarity--KOI { --t-dim: 1400ms; --t-burst: 5100ms; }
+   R 3400+500=3900 / SR 3950+500=4450 / SSR 4200+500=4700 / KOI 5700+500=6200 ✓） ===== */
+.rarity--R   { --t-dim: 2000ms; --t-burst: 3400ms; }
+.rarity--SR  { --t-dim: 2000ms; --t-burst: 3950ms; }
+.rarity--SSR { --t-dim: 2000ms; --t-burst: 4200ms; }
+.rarity--KOI { --t-dim: 2000ms; --t-burst: 5700ms; }
 .dim-layer.fast, .reveal-capsule.fast, .burst-layer.fast { --f: 0.5; }
 
 /* ===== 菜卡五段式（final-family .ck 系 ×2 移植） ===== */
@@ -664,7 +679,7 @@
 .rm .burst-flash, .rm .burst-half, .rm .spark, .rm .cap-leak { animation: none !important; opacity: 0 !important; }
 .rm .card-sweep { animation: none !important; }
 .rm .dish-card { animation: fadeIn 0.25s ease !important; }
-.rm .machine-dome .dome-cap, .rm .machine, .rm .machine-knob { animation: none !important; }
+.rm .machine-dome .dome-cap, .rm .machine, .rm .machine-knob, .rm .machine-cranking .knob-line { animation: none !important; }
 .rm .intro-capsule { animation: fadeIn 0.3s ease both !important; }
 /* 系统级「减少动态效果」：同 .rm 内容（app.wxss 全局兜底只压时长，这里补功能性替代帧） */
 @media (prefers-reduced-motion: reduce) {
@@ -673,6 +688,6 @@
   .burst-flash, .burst-half, .spark, .cap-leak { animation: none !important; opacity: 0 !important; }
   .card-sweep { animation: none !important; }
   .dish-card { animation: fadeIn 0.25s ease !important; }
-  .machine-dome .dome-cap, .machine, .machine-knob { animation: none !important; }
+  .machine-dome .dome-cap, .machine, .machine-knob, .machine-cranking .knob-line { animation: none !important; }
   .intro-capsule { animation: fadeIn 0.3s ease both !important; }
 }

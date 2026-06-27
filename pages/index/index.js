@@ -19,13 +19,13 @@ const {
 const STORAGE_FLUSH_DELAY_MS = 250
 
 // 四档揭晓时序权威表（ms）。WXSS 各 keyframes 的 animation-duration/delay 注释必须回指此表。
-// 结构：cranking 固定 800；drop 600；dim 300；wobble = 次数×550；burst 500。
+// 结构：cranking 1400；drop 600；dim 300；wobble = 次数×550；burst 500。
 // KOI 的 pause(假结束停顿)=700、leak(缝漏金光)=500、第4摇 550 已计入 total。
 const REVEAL_TIMELINE = {
-  R:   { cranking: 800, total: 800 + 600 + 300 + 2 * 550 + 500 },          // 3300
-  SR:  { cranking: 800, total: 800 + 600 + 300 + 3 * 550 + 500 },          // 3850
-  SSR: { cranking: 800, total: 800 + 600 + 300 + 3 * 550 + 250 + 500 },    // 4100（+250 顿挫）
-  KOI: { cranking: 800, total: 800 + 600 + 300 + 3 * 550 + 700 + 500 + 550 + 500 }, // 5600
+  R:   { cranking: 1400, total: 1400 + 600 + 300 + 2 * 550 + 500 },          // 3900
+  SR:  { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 500 },          // 4450
+  SSR: { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 250 + 500 },    // 4700（+250 顿挫）
+  KOI: { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 700 + 500 + 550 + 500 }, // 6200
 }
 const FAST_REVEAL_FACTOR = 0.5      // 同会话第2抽起 / 设置开启「快速揭晓」
 const REDUCED_TOTAL_MS = 900        // 「减少动效」开关下统一压缩总时长
