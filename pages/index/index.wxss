@@ -263,7 +263,8 @@
 /* ===== 四套掉落+摇摆（只动 transform/opacity） =====
    R 总链 = drop600+dim300+摇2×550+burst500 = 2500ms（cranking 1400 为前摇，已含在挂载时刻里） */
 @keyframes capDropWobbleR {
-  0%   { transform: translateY(-60vh) scale(0.5); opacity: 1; }
+  0%   { transform: translateY(34vh) scale(0.4); opacity: 1; }
+  13%  { transform: translateY(0) scale(1.1); opacity: 1; }
   24%  { transform: translateY(0) scale(1); opacity: 1; }
   36%  { transform: translateY(0) rotate(0); opacity: 1; }
   47%  { transform: rotate(-16deg); opacity: 1; } 58% { transform: rotate(14deg); opacity: 1; }
@@ -277,7 +278,8 @@
 /* SR = drop600+dim300+摇3×550+burst500 = 3050ms：
    600→20%、900→30%、半摆 275ms≈9%、摇毕 2550→84%（= --t-burst 3950 − 1400） */
 @keyframes capDropWobbleSR {
-  0%   { transform: translateY(-60vh) scale(0.5); opacity: 1; }
+  0%   { transform: translateY(34vh) scale(0.4); opacity: 1; }
+  11%  { transform: translateY(0) scale(1.1); opacity: 1; }
   20%  { transform: translateY(0) scale(1); opacity: 1; }
   30%  { transform: translateY(0) rotate(0); opacity: 1; }
   39%  { transform: rotate(-18deg); opacity: 1; } 48% { transform: rotate(16deg); opacity: 1; }
@@ -289,7 +291,8 @@
 /* SSR = drop600+dim300+摇3×550+顿挫250+burst500 = 3300ms：
    600→18%、900→27%、摇毕 2550→77%、顿挫平台 2550~2800→79%~85%（burst 起点 2800 = 4200 − 1400） */
 @keyframes capDropWobbleSSR {
-  0%   { transform: translateY(-60vh) scale(0.5); opacity: 1; }
+  0%   { transform: translateY(34vh) scale(0.4); opacity: 1; }
+  10%  { transform: translateY(0) scale(1.1); opacity: 1; }
   18%  { transform: translateY(0) scale(1); opacity: 1; }
   27%  { transform: translateY(0) rotate(0); opacity: 1; }
   36%  { transform: rotate(-18deg); opacity: 1; } 44% { transform: rotate(16deg); opacity: 1; }
@@ -303,7 +306,8 @@
    600→12.5%、900→19%、摇毕 2550→53%、回正停 2700~3250→56%~68%、
    漏光段静止至 3750→78%、第4摇狂甩 3750~4300→78%~90%（burst 起点 4300 = 5700 − 1400） */
 @keyframes capDropWobbleKOI {
-  0%    { transform: translateY(-60vh) scale(0.5); opacity: 1; }
+  0%    { transform: translateY(34vh) scale(0.4); opacity: 1; }
+  7%    { transform: translateY(0) scale(1.1); opacity: 1; }
   12.5% { transform: translateY(0) scale(1); opacity: 1; }
   19%   { transform: translateY(0) rotate(0); opacity: 1; }
   25%   { transform: rotate(-18deg); opacity: 1; } 30% { transform: rotate(16deg); opacity: 1; }
