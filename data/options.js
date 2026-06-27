@@ -10,7 +10,8 @@ const APP_VERSION = 'v3'
 // v6: 词表归一——scenes/availability/tags 对齐 UI 措辞（scripts/normalizeVocab.js）
 // v7: 全库重审 519→517——删 42 道猎奇/异国/重复、出池 56、校正 453 道的价格/辣度/场景、新增 40 道国民菜（scripts/applyRebuild.js）
 // v8: 全量分配持久图鉴编号 dexNo（scripts/assignDexNo.js）
-// v9: 菜单瘦身——出池 174 道同质/重复/二梯队菜，主池 311→137（scripts/applyMenuSlim.js）
+// v9: 菜单瘦身——出池 174 道同质/重复/二梯队菜，主池 311→137（scripts/applyMenuSlim.js）；
+//     图鉴编号 dexNo 重排连续 1~137、分母 520→137（scripts/renumberDex.js，配合全新版本重置）
 const FOODS_SEED_VERSION = 'v9'
 
 // 所有 key 稳定、与版本号解耦：版本变更永不误删用户数据。数据结构变更走 utils/migrations.js。

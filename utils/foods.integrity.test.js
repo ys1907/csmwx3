@@ -45,11 +45,18 @@ test('池量充足（防误删空池）', () => {
   assert.ok(pool.length >= 80, `池量仅 ${pool.length}`)
 })
 
-test('dexNo: 全员持有、正整数、全库唯一', () => {
-  for (const f of foods) {
+test('dexNo: 持有者连续 1..N 唯一，其余为 null（重编号后新规则）', () => {
+  // 新规则：仅「可抽主结果菜」持图鉴编号，连续 1..N；出池菜/配菜/汤品(canBeMeal=false) 为 null。
+  const withNo = foods.filter(f => f.dexNo != null)
+  for (const f of withNo) {
     assert.ok(Number.isInteger(f.dexNo) && f.dexNo >= 1, `${f.name} dexNo 非法: ${f.dexNo}`)
   }
-  assert.equal(new Set(foods.map(f => f.dexNo)).size, foods.length)
+  const nos = withNo.map(f => f.dexNo).sort((a, b) => a - b)
+  assert.equal(new Set(nos).size, withNo.length, 'dexNo 有重复')
+  nos.forEach((n, i) => assert.equal(n, i + 1, `dexNo 不连续：第 ${i + 1} 个应为 ${i + 1}，实为 ${n}`))
+  for (const f of foods.filter(f => f.dexNo == null)) {
+    assert.strictEqual(f.dexNo, null, `${f.name} 不可集却仍带 dexNo: ${f.dexNo}`)
+  }
 })
 
 test('每个心情 chip 池内候选 ≥ 15', () => {
