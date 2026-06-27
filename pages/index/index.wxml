@@ -132,9 +132,9 @@
     <view class="sticker mine-stick">
       <view class="mine-sec-row">
         <text class="mine-sec">图鉴</text>
-        <text class="mine-sec-small">已点亮 {{mineDex.length}}</text>
+        <text class="mine-sec-small">已点亮 {{mineDexCount}}</text>
       </view>
-      <view wx:if="{{mineDex.length === 0}}" class="mine-empty">还没抽到卡，去扭一颗 🎰</view>
+      <view wx:if="{{mineDexCount === 0}}" class="mine-empty">还没抽到卡，去扭一颗 🎰</view>
       <block wx:else>
         <!-- 分册书架：横滚贴纸药丸，右缘渐隐提示还能滚（零动画） -->
         <view class="book-wrap">

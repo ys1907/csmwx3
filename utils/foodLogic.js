@@ -1,5 +1,5 @@
 // 纯业务逻辑：不依赖 wx / Page 实例，便于单元测试与复用
-const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS, QUOTA_PER_WINDOW, QUOTA_ANCHORS, CALENDAR_MILESTONES, CALENDAR_CYCLE_DAYS } = require('../data/options.js')
+const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS, QUOTA_PER_WINDOW, QUOTA_ANCHORS, CALENDAR_MILESTONES, CALENDAR_CYCLE_DAYS, FAST_REVEAL_FACTOR, REDUCED_TOTAL_MS } = require('../data/options.js')
 const { shuffleArray } = require('./util.js')
 
 const THREE_DAYS = 3 * 24 * 60 * 60 * 1000
@@ -475,6 +475,61 @@ function isFestival(date, anniversaries) {
   return (anniversaries || []).includes(mmdd)
 }
 
+// ===== 图鉴聚合（首页「我的」tab 渲染数据，纯映射，从 switchTab 下沉）=====
+// 图鉴记录 → 迷你卡渲染数据：脏数据过滤 + 稳定档序(rarityOrder) + topShell 高档优先。
+function buildDexView(collection, rarityOrder) {
+  return (collection || [])
+    .filter(e => e && typeof e === 'object' && e.name)   // 历史脏数据（裸字符串/null/缺字段）不进渲染
+    .map(e => {
+      const tiers = rarityOrder.filter(t => t in (e.tiers || {}))   // 稳定档位序，不依赖键插入序
+      const top = ['KOI', 'SSR', 'SR', 'R'].find(t => tiers.includes(t)) || 'R'
+      const topShell = ((e.tiers || {})[top] || {}).shell || 'milk'
+      // 只挑渲染字段，不 spread 整条记录（tiers 等大字段不过渲染层）；category 仅供分册过滤
+      return { name: e.name, emoji: e.emoji, dexNo: e.dexNo, category: e.category || '', topShell, tierDots: tiers, full: tiers.length === 4 }
+    })
+}
+
+// 分册书架：分母只计可抽主结果菜（enabled!==false && canBeMeal!==false，出池/配菜不计，避免永远集不满）；
+// 首项恒为「全部」；按 categoryOptions 顺序列命中册；词表外分类（老备份/自建菜）兜底追加不丢册。
+function buildDexBooks(dexView, foods, categoryOptions) {
+  const enabledFoods = (foods || []).filter(f => f.enabled !== false && f.canBeMeal !== false)
+  const totalByCat = {}
+  enabledFoods.forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
+  const litByCat = {}
+  dexView.forEach(d => { if (d.category) litByCat[d.category] = (litByCat[d.category] || 0) + 1 })
+  const books = [{ cat: '全部', lit: dexView.length, total: enabledFoods.length }]
+  const seenCats = new Set()
+  categoryOptions.forEach(cat => {
+    if (litByCat[cat]) { seenCats.add(cat); books.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 }) }
+  })
+  // 词表外分类（老备份/自建菜）兜底追加，不丢册
+  Object.keys(litByCat).forEach(cat => {
+    if (!seenCats.has(cat)) books.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 })
+  })
+  return books
+}
+
+// 里程碑称号：earned=已达成最高称号(未达成'')；next=第一个未达成的 {n,title} 或 null；current=litCount。
+function dexMilestone(litCount, milestones) {
+  const earnedM = milestones.filter(m => litCount >= m.n).pop()
+  const nextM = milestones.find(m => litCount < m.n) || null
+  return { current: litCount, next: nextM, earned: earnedM ? earnedM.title : '' }
+}
+
+// ===== 揭晓时长系数（从 onTapBox 下沉，纯函数；逐字复刻原 onTapBox 真实逻辑）=====
+// 真实逻辑：fast = 设置快速揭晓 || 同会话非首抽(sessionDrawCount>0)，与 reduceMotion 无关；
+// factor = reduceMotion ? REDUCED_TOTAL_MS/总时长 : (fast ? FAST_REVEAL_FACTOR : 1)。
+// consts 逐键可注入覆盖默认（便于测试），缺省取 options.js 的单一权威常量。
+function revealFactor(settings, sessionDrawCount, timelineEntry, consts) {
+  const reduced = (consts && consts.REDUCED_TOTAL_MS != null) ? consts.REDUCED_TOTAL_MS : REDUCED_TOTAL_MS
+  const fastF = (consts && consts.FAST_REVEAL_FACTOR != null) ? consts.FAST_REVEAL_FACTOR : FAST_REVEAL_FACTOR
+  const fast = !!((settings && settings.fastReveal) || sessionDrawCount > 0)
+  const factor = (settings && settings.reduceMotion)
+    ? reduced / timelineEntry.total
+    : (fast ? fastF : 1)
+  return { factor, fast }
+}
+
 module.exports = {
   filterFoods,
   filterFoodsWithFallback,
@@ -499,5 +554,9 @@ module.exports = {
   calendarOnDraw,
   isFestival,
   cardPalette,
-  evaluateTicketGrant
+  evaluateTicketGrant,
+  buildDexView,
+  buildDexBooks,
+  dexMilestone,
+  revealFactor
 }

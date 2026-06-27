@@ -7,9 +7,10 @@ const {
   computeStreak, buildMealCombo,
   buildRichReason, inferSeason, rollRarity4, pickShellColor,
   quotaWindowStart, quotaState, nextQuotaRefresh,
-  calendarOnDraw, isFestival, cardPalette, evaluateTicketGrant
+  calendarOnDraw, isFestival, cardPalette, evaluateTicketGrant,
+  buildDexView, buildDexBooks, dexMilestone, revealFactor
 } = require('./foodLogic.js')
-const { RARITY_PROB, SHELL_COLORS } = require('../data/options.js')
+const { RARITY_PROB, SHELL_COLORS, CATEGORY_OPTIONS, DEX_MILESTONES } = require('../data/options.js')
 
 const FOODS = [
   { name: '红烧肉', category: '家常菜', scene: '自己做', budget: '💰💰', time: '快', tags: ['肉', '甜'] },
@@ -636,4 +637,148 @@ test('福签发放: 第7天发放 / 同日幂等 / 第8天不发 / 断签清签'
   const g4 = evaluateTicketGrant(h7, g1, new Date(2026, 0, 9, 12, 0).getTime())
   assert.equal(g4.granted, false)
   assert.equal(g4.tickets, 0)
+})
+
+// ===== 图鉴聚合下沉（buildDexView / buildDexBooks / dexMilestone）=====
+
+const DEX_RO = ['R', 'SR', 'SSR', 'KOI']  // 稳定档序，独立于 import 顺序
+
+test('buildDexView: 过滤脏数据（null/裸字符串/无 name）', () => {
+  const col = [null, 'x', { tiers: {} }, { name: '番茄炒蛋', emoji: '🍅', dexNo: 3, category: '家常菜', tiers: { R: { shell: 'milk' } } }]
+  const out = buildDexView(col, DEX_RO)
+  assert.equal(out.length, 1)
+  assert.equal(out[0].name, '番茄炒蛋')
+})
+
+test('buildDexView: 稳定档序 + topShell 取高档', () => {
+  const out = buildDexView([{ name: 'A', emoji: '🍜', tiers: { R: { shell: 'milk' }, SSR: { shell: 'ice' } } }], DEX_RO)
+  assert.deepStrictEqual(out[0].tierDots, ['R', 'SSR'])
+  assert.equal(out[0].topShell, 'ice')   // SSR 优先于 R
+})
+
+test('buildDexView: topShell 壳色缺省 milk', () => {
+  const out = buildDexView([{ name: 'B', emoji: '🍙', tiers: { R: {} } }], DEX_RO)
+  assert.equal(out[0].topShell, 'milk')
+})
+
+test('buildDexView: full 仅四档集齐为 true', () => {
+  const three = buildDexView([{ name: 'C', tiers: { R: {}, SR: {}, SSR: {} } }], DEX_RO)
+  assert.equal(three[0].full, false)
+  const four = buildDexView([{ name: 'D', tiers: { R: {}, SR: {}, SSR: {}, KOI: {} } }], DEX_RO)
+  assert.equal(four[0].full, true)
+})
+
+test('buildDexView: category 缺省空串且只含 7 个渲染键', () => {
+  const out = buildDexView([{ name: 'E', emoji: '🍲', dexNo: 9, tiers: { R: { shell: 'sky' } }, date: 'x' }], DEX_RO)
+  assert.equal(out[0].category, '')
+  assert.deepStrictEqual(Object.keys(out[0]).sort(), ['category', 'dexNo', 'emoji', 'full', 'name', 'tierDots', 'topShell'])
+})
+
+test('buildDexBooks: 首项「全部」口径 = 可抽主结果菜数', () => {
+  const dexView = buildDexView([{ name: 'a', category: '家常菜', tiers: { R: {} } }], DEX_RO)
+  const foods = [
+    { category: '家常菜', enabled: true, canBeMeal: true },
+    { category: '家常菜', enabled: true, canBeMeal: true },
+    { category: '小吃点心', enabled: true, canBeMeal: true },
+  ]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  assert.deepStrictEqual(books[0], { cat: '全部', lit: 1, total: 3 })
+})
+
+test('buildDexBooks: 分母排除出池(enabled:false)/配菜(canBeMeal:false)', () => {
+  const foods = [
+    { category: '家常菜', enabled: true, canBeMeal: true },
+    { category: '家常菜', enabled: false, canBeMeal: true },   // 出池
+    { category: '家常菜', enabled: true, canBeMeal: false },   // 配菜
+  ]
+  const books = buildDexBooks([], foods, CATEGORY_OPTIONS)
+  assert.equal(books[0].total, 1)
+})
+
+test('buildDexBooks: 按 CATEGORY_OPTIONS 顺序只列命中册', () => {
+  const dexView = [{ category: '小吃点心' }, { category: '家常菜' }]
+  const foods = [{ category: '家常菜', enabled: true, canBeMeal: true }, { category: '小吃点心', enabled: true, canBeMeal: true }]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  const cats = books.map(b => b.cat)
+  assert.equal(cats[0], '全部')
+  assert.deepStrictEqual(cats.slice(1), ['家常菜', '小吃点心'])   // 家常菜(idx0) 先于 小吃点心(idx1)
+})
+
+test('buildDexBooks: 词表外分类兜底不丢册且不重复', () => {
+  const dexView = [{ category: '火星菜' }]
+  const foods = [{ category: '火星菜', enabled: true, canBeMeal: true }]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  const mars = books.filter(b => b.cat === '火星菜')
+  assert.equal(mars.length, 1)
+  assert.deepStrictEqual(mars[0], { cat: '火星菜', lit: 1, total: 1 })
+})
+
+test('buildDexBooks: category 空串不产生空名分册（守卫 if(d.category)）', () => {
+  const dexView = [{ category: '' }, { category: '家常菜' }]
+  const foods = [{ category: '家常菜', enabled: true, canBeMeal: true }]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  assert.equal(books.some(b => b.cat === ''), false)
+})
+
+test('dexMilestone: 未达任何称号', () => {
+  assert.deepStrictEqual(dexMilestone(5, DEX_MILESTONES), { current: 5, next: { n: 10, title: '初探食客' }, earned: '' })
+})
+
+test('dexMilestone: 达成中间称号取最高', () => {
+  const m = dexMilestone(35, DEX_MILESTONES)
+  assert.equal(m.earned, '资深食客')
+  assert.deepStrictEqual(m.next, { n: 50, title: '美食家' })
+  assert.equal(m.current, 35)
+})
+
+test('dexMilestone: 已达最高无下一档', () => {
+  const m = dexMilestone(120, DEX_MILESTONES)
+  assert.equal(m.earned, '传说食神')
+  assert.equal(m.next, null)
+})
+
+test('options: DEX_MILESTONES 形状不变', () => {
+  assert.deepStrictEqual(DEX_MILESTONES, [
+    { n: 10, title: '初探食客' }, { n: 30, title: '资深食客' },
+    { n: 50, title: '美食家' }, { n: 100, title: '传说食神' },
+  ])
+})
+
+// ===== 揭晓时长系数下沉（revealFactor，逐字复刻原 onTapBox 真实逻辑：fast 与 reduceMotion 无关）=====
+
+test('revealFactor: 常规(首抽,无fast无reduce)→ factor=1, fast=false', () => {
+  assert.deepStrictEqual(revealFactor({ fastReveal: false, reduceMotion: false }, 0, { total: 3900 }), { factor: 1, fast: false })
+})
+
+test('revealFactor: 同会话第2抽起 → fast=true, factor=0.5', () => {
+  assert.deepStrictEqual(revealFactor({ fastReveal: false, reduceMotion: false }, 1, { total: 3900 }), { factor: 0.5, fast: true })
+})
+
+test('revealFactor: 设置快速揭晓(首抽) → fast=true, factor=0.5', () => {
+  assert.deepStrictEqual(revealFactor({ fastReveal: true, reduceMotion: false }, 0, { total: 3900 }), { factor: 0.5, fast: true })
+})
+
+test('revealFactor: reduceMotion 压缩 factor，但不吞 fast（fastReveal 时 fast 仍 true）', () => {
+  const r = revealFactor({ fastReveal: true, reduceMotion: true }, 0, { total: 3900 })
+  assert.equal(r.factor, 900 / 3900)
+  assert.equal(r.fast, true)   // 真实 onTapBox: fast = fastReveal||sessionDrawCount>0，与 reduceMotion 无关
+})
+
+test('revealFactor: reduceMotion 且非 fast → factor=900/total, fast=false', () => {
+  const r = revealFactor({ fastReveal: false, reduceMotion: true }, 0, { total: 3900 })
+  assert.equal(r.factor, 900 / 3900)
+  assert.equal(r.fast, false)
+})
+
+test('revealFactor: reduceMotion 各档 factor=900/total 精确', () => {
+  assert.equal(revealFactor({ reduceMotion: true }, 0, { total: 4700 }).factor, 900 / 4700)
+  assert.equal(revealFactor({ reduceMotion: true }, 0, { total: 6200 }).factor, 900 / 6200)
+})
+
+test('revealFactor: consts 逐键可注入覆盖默认', () => {
+  assert.equal(revealFactor({ reduceMotion: true }, 0, { total: 1000 }, { REDUCED_TOTAL_MS: 500, FAST_REVEAL_FACTOR: 0.3 }).factor, 0.5)
+})
+
+test('revealFactor: settings 空对象兜底 → factor=1, fast=false', () => {
+  assert.deepStrictEqual(revealFactor({}, 0, { total: 3900 }), { factor: 1, fast: false })
 })

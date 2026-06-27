@@ -14,6 +14,7 @@ const {
   CATEGORY_OPTIONS,
   RARITY_LABEL,
   RARITY_ORDER,
+  DEX_MILESTONES,
 } = require('../../data/options.js')
 
 const STORAGE_FLUSH_DELAY_MS = 250
@@ -27,17 +28,8 @@ const REVEAL_TIMELINE = {
   SSR: { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 250 + 500 },    // 4700（+250 顿挫）
   KOI: { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 700 + 500 + 550 + 500 }, // 6200
 }
-const FAST_REVEAL_FACTOR = 0.5      // 同会话第2抽起 / 设置开启「快速揭晓」
-const REDUCED_TOTAL_MS = 900        // 「减少动效」开关下统一压缩总时长
 const SKIP_LOCK_MS = 300            // 演出前 0.3s 不可跳过（急着定饭的人能更早点跳过）
-
-// 图鉴里程碑称号（按已点亮菜数，单位=道，与分册「全部」口径一致）
-const DEX_MILESTONES = [
-  { n: 10, title: '初探食客' },
-  { n: 30, title: '资深食客' },
-  { n: 50, title: '美食家' },
-  { n: 100, title: '传说食神' },
-]
+// FAST_REVEAL_FACTOR / REDUCED_TOTAL_MS 已下沉到 data/options.js（foodLogic.revealFactor 内部读取）
 
 Page({
   data: {
@@ -82,8 +74,8 @@ Page({
     mineStreak: null,
     mineHistory: [],
     mineFavorites: [],
-    mineDex: [],
-    mineDexView: [],            // 按选中分册过滤后的网格数据（mineDex 仍承担「已点亮」计数）
+    mineDexCount: 0,            // 已点亮道数（标量，替代原 mineDex 大数组）
+    mineDexView: [],            // 按选中分册过滤后的网格数据
     dexTotal: 0,                // 图鉴全集分母（initData 异步落地前的占位，防 No.X/dexTotal 渲染空白）
     dexBooks: [],               // 分册书架：[{ cat, lit, total }]，首项恒为「全部」
     dexBookIdx: 0,
@@ -540,11 +532,9 @@ Page({
       totalDrawsAfter: this._totalDraws + 1,
     }
     this._revealStartTs = now
-    const fast = this._settings.fastReveal || (this._sessionDrawCount || 0) > 0
+    // 揭晓时长系数下沉到 foodLogic.revealFactor：sessionDrawCount 传「自增前」旧值(首抽=0 不算 fast)，算完再自增。
+    const { factor, fast } = foodLogic.revealFactor(this._settings, this._sessionDrawCount || 0, REVEAL_TIMELINE[roll.rarity])
     this._sessionDrawCount = (this._sessionDrawCount || 0) + 1
-    const factor = this._settings.reduceMotion
-      ? REDUCED_TOTAL_MS / REVEAL_TIMELINE[roll.rarity].total
-      : (fast ? FAST_REVEAL_FACTOR : 1)
     this._revealFactor = factor
     this.setData({
       boxPhase: 'cranking', revealRarity: roll.rarity, revealShell: shell,
@@ -744,44 +734,17 @@ Page({
     const tab = e.currentTarget.dataset.tab
     if (tab === 'mine') {
       const history = this._history || []
-      const dex = (this._ssrCollection || [])
-        .filter(e2 => e2 && typeof e2 === 'object' && e2.name)   // 防御：历史脏数据（裸字符串/null/缺字段）不进渲染
-        .map(e2 => {
-          const tiers = RARITY_ORDER.filter(t => t in (e2.tiers || {}))   // 稳定档位序（R→KOI），不依赖对象键插入序
-          const top = ['KOI', 'SSR', 'SR', 'R'].find(t => tiers.includes(t)) || 'R'
-          const topShell = ((e2.tiers || {})[top] || {}).shell || 'milk'
-          // 只挑渲染要用的字段，不 spread 整条图鉴记录（tiers 等大字段不过渲染层）；
-          // category 仅供分册过滤，不进迷你卡渲染
-          return { name: e2.name, emoji: e2.emoji, dexNo: e2.dexNo, category: e2.category || '', topShell, tierDots: tiers, full: tiers.length === 4 }
-        })
-      this._mineDex = dex
-      // 分册书架：只列图鉴里实际出现过的分册；分母只计「可抽主结果菜」（与单卡 No.X/dexTotal 同口径）——
-      // 出池菜（enabled===false）与配菜/汤品（canBeMeal===false）都抽不到、入不了册，计入分母会永远集不满（负激励），故排除。
-      const enabledFoods = (this._foods || []).filter(f => f.enabled !== false && f.canBeMeal !== false)
-      const totalByCat = {}
-      enabledFoods.forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
-      const litByCat = {}
-      dex.forEach(d => { if (d.category) litByCat[d.category] = (litByCat[d.category] || 0) + 1 })
-      const dexBooks = [{ cat: '全部', lit: dex.length, total: enabledFoods.length }]
-      const seenCats = new Set()
-      CATEGORY_OPTIONS.forEach(cat => {
-        if (litByCat[cat]) { seenCats.add(cat); dexBooks.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 }) }
-      })
-      // 词表外分类（老备份/自建菜）兜底追加，不丢册
-      Object.keys(litByCat).forEach(cat => {
-        if (!seenCats.has(cat)) dexBooks.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 })
-      })
-      // 里程碑称号：current = 已点亮菜数（去重后的道数）
-      const litCount = dex.length
-      const earnedM = DEX_MILESTONES.filter(m => litCount >= m.n).pop()
-      const nextM = DEX_MILESTONES.find(m => litCount < m.n) || null
+      const dex = foodLogic.buildDexView(this._ssrCollection || [], RARITY_ORDER)
+      this._mineDex = dex   // 实例属性：onSelectDexBook/openDexDetail 依赖，保留（与 data.mineDex 是两回事）
+      const dexBooks = foodLogic.buildDexBooks(dex, this._foods || [], CATEGORY_OPTIONS)
       const cal = this._calendar || { activeDays: 0 }
       this.setData({
         activeTab: 'mine',
         dexBooks,
         dexBookIdx: 0,           // 每次进「我的」回到「全部」册
         mineDexView: dex,
-        dexMilestone: { current: litCount, next: nextM, earned: earnedM ? earnedM.title : '' },
+        mineDexCount: dex.length,   // 标量计数，替代原 mineDex 大数组传输
+        dexMilestone: foodLogic.dexMilestone(dex.length, DEX_MILESTONES),
         mineProfile: foodLogic.buildTasteProfile(history, this._favorites || [], this._foods || []),
         mineStreak: foodLogic.computeStreak(history, Date.now()),
         // rarityLabel 在此预映射：KOI 等枚举值不直出 WXML（界面显示「锦鲤」）
@@ -791,7 +754,6 @@ Page({
           rarityLabel: h.rarity ? (RARITY_LABEL[h.rarity] || h.rarity) : '',
         })),
         mineFavorites: this._favorites || [],
-        mineDex: dex,
         calendarDays: cal.activeDays || 0,
         fortuneTickets: this._tickets || 0,
       })

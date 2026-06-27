@@ -64,6 +64,18 @@ const CALENDAR_MILESTONES = [          // 累计活跃天数 → 当日首抽必
 ]
 const NEWBIE_SSR_DRAW = 8              // 新手第 8 抽必出 SSR
 
+// 揭晓演出时长系数（REVEAL_TIMELINE 仍留 index.js 作 JS/WXSS 对账锚，仅这两个标量在此作单一权威）
+const FAST_REVEAL_FACTOR = 0.5        // 同会话第2抽起 / 开启「快速揭晓」：总时长 ×0.5
+const REDUCED_TOTAL_MS = 900          // 「减少动效」开关下统一压缩到的总时长(ms)
+
+// 图鉴里程碑称号（已点亮道数→称号，与分册「全部」口径一致；改此处须同步 foodLogic.dexMilestone 测试）
+const DEX_MILESTONES = [
+  { n: 10, title: '初探食客' },
+  { n: 30, title: '资深食客' },
+  { n: 50, title: '美食家' },
+  { n: 100, title: '传说食神' },
+]
+
 module.exports = {
   APP_VERSION,
   FOODS_SEED_VERSION,
@@ -83,4 +95,7 @@ module.exports = {
   CALENDAR_CYCLE_DAYS,
   CALENDAR_MILESTONES,
   NEWBIE_SSR_DRAW,
+  FAST_REVEAL_FACTOR,
+  REDUCED_TOTAL_MS,
+  DEX_MILESTONES,
 }

@@ -364,21 +364,10 @@ Page({
     // 仅导出「新增 + 被编辑过」的菜：按 _id 比对内置种子并逐字段判断差异，
     // 避免旧逻辑「按菜名剔除内置菜」导致改过的内置菜被当作原版而丢失编辑
     const seedById = new Map(foodsData.map(util.migrateFood).map(f => [f._id, f]))
-    const isCustomOrEdited = (f) => {
-      const seed = seedById.get(f._id)
-      if (!seed) return true
-      return f.name !== seed.name || f.emoji !== seed.emoji || f.category !== seed.category ||
-        f.scene !== seed.scene || f.budget !== seed.budget || f.time !== seed.time ||
-        (f.tags || []).join(',') !== (seed.tags || []).join(',') ||
-        (f.scenes || []).join(',') !== (seed.scenes || []).join(',') ||
-        (f.mealPeriods || []).join(',') !== (seed.mealPeriods || []).join(',') ||
-        f.canBeMeal !== seed.canBeMeal || f.enabled !== seed.enabled ||
-        f.defaultPoolWeight !== seed.defaultPoolWeight || f.spicyLevel !== seed.spicyLevel
-    }
     const payload = {
       version: APP_VERSION,
       exportAt: new Date().toISOString(),
-      foods: foods.filter(isCustomOrEdited),
+      foods: foods.filter(f => util.isSeedEdited(f, seedById.get(f._id))),
       history,
       favorites,
       // 换机迁移要带上抽卡与冷却状态（pkData 属已下线玩法，已彻底移除）
