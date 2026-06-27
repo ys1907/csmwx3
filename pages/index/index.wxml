@@ -27,9 +27,11 @@
             class="machine {{boxPhase === 'cranking' ? 'machine-cranking' : ''}} {{boxPhase === 'closed' ? 'machine-closed' : ''}}"
             catchtap="onTapBox">
         <view class="machine-dome">
-          <view class="dome-cap c1"></view><view class="dome-cap c2"></view><view class="dome-cap c3"></view>
-          <view class="dome-cap c4"></view><view class="dome-cap c5"></view><view class="dome-cap c6"></view>
+          <view class="dome-cap dc1 shell--pink"></view><view class="dome-cap dc2 shell--grape"></view><view class="dome-cap dc3 shell--mint"></view>
+          <view class="dome-cap dc4 shell--sky"></view><view class="dome-cap dc5 shell--mando"></view><view class="dome-cap dc6 shell--leaf"></view>
+          <view class="dome-cap dc7 shell--milk"></view>
         </view>
+        <view class="machine-collar"></view>
         <view class="machine-body">
           <view class="machine-sticker">今日饭运</view>
           <view class="machine-knob tap-target"><view class="knob-line"></view></view>
@@ -62,7 +64,7 @@
         <view class="dish-card shell--{{currentShell}} rarity--{{currentRarity}}">
           <view class="card-top">
             <text class="card-rar">{{rarityLabel}}</text>
-            <text class="card-no">No.{{currentResult.dexNo ? currentResult.dexNo : '???'}} / 520</text>
+            <text class="card-no">No.{{currentResult.dexNo ? currentResult.dexNo : '???'}} / {{dexTotal}}</text>
           </view>
           <view class="card-art">
             <view class="card-rays"></view>
@@ -89,7 +91,10 @@
         <view class="dish-actions">
           <view class="btn-pop-ghost btn-retry" hover-class="opacity-60" hover-stay-time="70" catchtap="onRetry">↻ 再扭一颗</view>
           <view class="btn-pop btn-eat" catchtap="onConfirmEat">就吃这个</view>
-          <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" catchtap="onShareResult">📤 生成分享卡片</text>
+          <view class="dish-sublinks">
+            <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" catchtap="onCopyName">📋 复制菜名</text>
+            <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" catchtap="onShareResult">📤 生成分享卡片</text>
+          </view>
         </view>
       </block>
     </view>
@@ -105,6 +110,21 @@
       <view class="streak-info">
         <text class="streak-label">天连续一起决定 🔥 · 最长 {{mineStreak.longest}} 天</text>
         <view class="fudai-chip" wx:if="{{fortuneTickets > 0}}">🎐 福签 ×{{fortuneTickets}} · 下次必 SR 起步</view>
+      </view>
+    </view>
+
+    <!-- 口味画像卡（mineProfile 由 buildTasteProfile 算好，过去只在管理页露出，现搬到台前） -->
+    <view class="sticker mine-stick" wx:if="{{mineProfile && mineProfile.total > 0}}">
+      <view class="mine-sec-row">
+        <text class="mine-sec">口味画像</text>
+        <text class="mine-sec-small">{{mineProfile.total}} 餐 · ❤️ {{mineProfile.favoriteCount}}</text>
+      </view>
+      <text class="profile-line">{{mineProfile.headline}}</text>
+      <view class="profile-tags" wx:if="{{mineProfile.topCategories.length}}">
+        <text wx:for="{{mineProfile.topCategories}}" wx:key="name" class="profile-tag">{{item.name}} ×{{item.count}}</text>
+      </view>
+      <view class="profile-tags" wx:if="{{mineProfile.topTags.length}}">
+        <text wx:for="{{mineProfile.topTags}}" wx:key="name" class="profile-tag ghost">{{item.name}}</text>
       </view>
     </view>
 
@@ -314,7 +334,7 @@
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <text class="sheet-title">{{dexDetail.emoji}} {{dexDetail.name}}</text>
-      <text class="sheet-sub">No.{{dexDetail.dexNo || '???'}} / 520</text>
+      <text class="sheet-sub">No.{{dexDetail.dexNo || '???'}} / {{dexTotal}}</text>
       <view class="dex-detail-cards">
         <view wx:for="{{dexDetail.cards}}" wx:key="tier" class="dex-dcard shell--{{item.shell}}">
           <view class="dex-dcard-bar"></view>

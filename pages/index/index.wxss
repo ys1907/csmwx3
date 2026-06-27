@@ -73,51 +73,98 @@
 .stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24rpx 56rpx 32rpx; gap: 28rpx; }
 
 /* ===== 扭蛋机（storyboard ①② 帧造型，机身宽 420rpx） ===== */
-.machine { position: relative; width: 420rpx; flex-shrink: 0; animation: machineFloat 3.4s ease-in-out infinite; } /* idle infinite #1 */
+.machine { position: relative; width: 460rpx; flex-shrink: 0; animation: machineFloat 3.4s ease-in-out infinite; } /* idle infinite #1 */
 /* 玻璃罩：半透白 + 墨边，溢出隐藏内部胶囊 */
 .machine-dome {
-  position: relative; width: 384rpx; height: 264rpx; margin: 0 auto; box-sizing: border-box;
-  border: var(--ink-border); border-radius: 192rpx 192rpx 12rpx 12rpx;
-  background: rgba(255,255,255,0.78); overflow: hidden;
+  position: relative; width: 400rpx; height: 244rpx; margin: 0 auto; box-sizing: border-box;
+  border: var(--ink-border); border-radius: 192rpx 192rpx 16rpx 16rpx;
+  background: rgba(255,255,255,0.40); overflow: hidden;
+}
+.machine-dome::before {  /* 左上实心高光斑 */
+  content: ''; position: absolute; left: 13%; top: 9%; width: 30%; height: 16%;
+  background: rgba(255,255,255,0.92); border-radius: 50%; transform: rotate(-22deg);
+  z-index: 6; pointer-events: none;
+}
+.machine-dome::after {  /* 150° 斜向反光 + 右下冷色（四边长写，不用 inset） */
+  content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none;
+  background: linear-gradient(150deg, rgba(255,255,255,0) 6%, rgba(255,255,255,0.55) 18%, rgba(255,255,255,0) 32%),
+              radial-gradient(ellipse at 78% 88%, rgba(160,185,215,0.25), rgba(160,185,215,0) 60%);
+}
+/* 颈圈：黄底墨边，压进罩底，托住机身 */
+.machine-collar {
+  width: 428rpx; height: 26rpx; margin: -10rpx auto 0; box-sizing: border-box; position: relative; z-index: 2;
+  background: #FFC83D; border: 3rpx solid var(--ink); border-radius: 14rpx;
+}
+.machine-collar::before {
+  content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 14rpx; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0) 40%);
 }
 .dark .machine-dome { background: rgba(255,255,255,0.14); }
-/* 蛋仓迷你胶囊：R/SR 六色硬编两段渐变（黑钻永不入仓）；两套错相共享 capTumble */
+/* 蛋仓迷你胶囊：7 颗球面立体球（壳色复用 shell--*，黑钻永不入仓）；idle 静止（规格 §C，省一组 infinite） */
 .dome-cap {
-  position: absolute; width: 104rpx; height: 104rpx; border-radius: 50%; box-sizing: border-box;
+  position: absolute; width: 92rpx; height: 92rpx; border-radius: 50%; box-sizing: border-box;
   border: 4rpx solid var(--ink);
-  animation: capTumble 3s ease-in-out infinite;   /* idle infinite #2（六颗共享一套 keyframes） */
+  background: radial-gradient(circle at 38% 32%, var(--s1), var(--s2) 55%, var(--s3) 100%);
+  box-shadow: inset -6rpx -8rpx 12rpx rgba(0,0,0,0.18), inset 4rpx 5rpx 8rpx rgba(255,255,255,0.55);
 }
-.dome-cap.c1 { left: 8rpx;   bottom: -8rpx;  background: linear-gradient(180deg, #FF8FA3 49%, #FFFFFF 51%); }
-.dome-cap.c2 { left: 92rpx;  bottom: 30rpx;  background: linear-gradient(180deg, #A78BFF 49%, #FFFFFF 51%); }
-.dome-cap.c3 { left: 178rpx; bottom: -12rpx; background: linear-gradient(180deg, #5ED8B5 49%, #FFFFFF 51%); }
-.dome-cap.c4 { right: 78rpx; bottom: 34rpx;  background: linear-gradient(180deg, #9FD8F7 49%, #FFFFFF 51%); }
-.dome-cap.c5 { right: -4rpx; bottom: -6rpx;  background: linear-gradient(180deg, #FFBE7E 49%, #FFFFFF 51%); }
-.dome-cap.c6 { left: 142rpx; bottom: 84rpx;  background: linear-gradient(180deg, #AEE49E 49%, #FFFFFF 51%); }
-.dome-cap.c2, .dome-cap.c4, .dome-cap.c6 { animation-delay: -1.5s; }  /* 错相，不新增 infinite 组 */
-/* 机身：白底墨边硬投影 */
+.dome-cap::before {  /* 中央卡扣缝 */
+  content: ''; position: absolute; left: 12%; right: 12%; top: 47%; height: 5rpx;
+  background: rgba(0,0,0,0.16); border-radius: 4rpx;
+}
+.dome-cap::after {  /* 左上高光斑 */
+  content: ''; position: absolute; left: 22%; top: 16%; width: 26%; height: 20%;
+  background: rgba(255,255,255,0.82); border-radius: 50%; transform: rotate(-22deg);
+}
+.dome-cap.dc1 { left: 8rpx;   bottom: -8rpx; }
+.dome-cap.dc2 { left: 92rpx;  bottom: 30rpx; }
+.dome-cap.dc3 { left: 182rpx; bottom: -12rpx; }
+.dome-cap.dc4 { right: 80rpx; bottom: 34rpx; }
+.dome-cap.dc5 { right: -4rpx; bottom: -6rpx; }
+.dome-cap.dc6 { left: 146rpx; bottom: 86rpx; }
+.dome-cap.dc7 { right: 40rpx; bottom: 92rpx; }
+/* 机身：红渐变 + 墨边硬投影 + 墨色底座脚 + 左上高光（v13b） */
 .machine-body {
-  position: relative; width: 420rpx; height: 330rpx; margin-top: -6rpx; box-sizing: border-box;
-  background: var(--paper); border: var(--ink-border); border-radius: 20rpx;
-  box-shadow: var(--shadow-sticker);
+  position: relative; width: 460rpx; height: 344rpx; margin-top: -6rpx; box-sizing: border-box;
+  background: linear-gradient(180deg, #FF7A6E, #FF5A4E 70%, #E84A3F);
+  border: var(--ink-border); border-radius: 24rpx 24rpx 28rpx 28rpx;
+  box-shadow: 10rpx 10rpx 0 var(--ink);
+}
+.machine-body::before {  /* 墨色底座脚，从机身下沿露出 */
+  content: ''; position: absolute; left: 28rpx; right: 28rpx; bottom: -12rpx; height: 32rpx;
+  background: var(--ink); border-radius: 0 0 16rpx 16rpx; z-index: -1;
+}
+.machine-body::after {  /* 左上椭圆高光 */
+  content: ''; position: absolute; left: 8%; top: 8%; width: 36%; height: 30%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.38), rgba(255,255,255,0) 70%);
 }
 .machine-sticker {
-  position: absolute; left: 20rpx; top: 26rpx;
-  background: var(--pop-yellow); border: 4rpx solid var(--ink); border-radius: 12rpx;
-  padding: 8rpx 16rpx; font-size: 22rpx; font-weight: 800; color: var(--text-primary);
-  transform: rotate(-7deg);
+  position: absolute; left: 50%; top: 20rpx; white-space: nowrap;
+  background: #FFF6E5; border: 2rpx solid var(--ink); border-radius: 999rpx;
+  padding: 6rpx 18rpx; font-size: 20rpx; font-weight: 900; color: var(--text-primary);
+  transform: translateX(-50%) rotate(-3deg); box-shadow: 2rpx 2rpx 0 rgba(0,0,0,0.35);
 }
 .machine-knob {
-  position: absolute; left: 50%; top: 64rpx; width: 120rpx; height: 120rpx; margin-left: -60rpx;
-  border-radius: 50%; background: var(--pop-red); border: var(--ink-border); box-sizing: border-box;
+  position: absolute; left: 50%; top: 64rpx; width: 112rpx; height: 112rpx; margin-left: -56rpx;
+  border-radius: 50%; background: radial-gradient(circle at 38% 32%, #FFFFFF, #F2EDE4 70%);
+  border: var(--ink-border); box-sizing: border-box; box-shadow: 2rpx 3rpx 0 rgba(0,0,0,0.35);
   animation: knobBreath 2.4s ease-in-out infinite;  /* idle infinite #3 */
 }
 /* 竖槽上下对称居中 → 绕自身中心旋转即绕旋钮圆心 */
 .knob-line {
-  position: absolute; left: 50%; top: 18rpx; bottom: 18rpx; width: 10rpx; margin-left: -5rpx;
-  border-radius: 5rpx; background: var(--ink);
+  position: absolute; left: 50%; top: 18rpx; bottom: 18rpx; width: 14rpx; margin-left: -7rpx;
+  border-radius: 7rpx; background: #FF5A4E; border: 2rpx solid var(--ink); box-sizing: border-box;
   transition: transform 0.45s cubic-bezier(0.34,1.4,0.64,1);
 }
-.machine-slot { position: absolute; left: 50%; bottom: 26rpx; width: 160rpx; height: 46rpx; margin-left: -80rpx; border-radius: 23rpx; background: var(--ink); }
+.machine-slot {
+  position: absolute; left: 50%; bottom: 26rpx; width: 172rpx; height: 92rpx; margin-left: -86rpx;
+  border-radius: 22rpx; background: #1C1820; border: 4rpx solid var(--ink); box-sizing: border-box;
+  box-shadow: inset 0 6rpx 9rpx rgba(0,0,0,0.7), inset 0 -2rpx 0 rgba(255,255,255,0.08);
+}
+.machine-slot::after {  /* 半透翻盖（投币口质感） */
+  content: ''; position: absolute; left: 8rpx; right: 8rpx; top: 8rpx; height: 56%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0.06));
+  border: 1rpx solid rgba(255,255,255,0.2); border-radius: 16rpx 16rpx 8rpx 8rpx;
+}
 .machine-zzz {
   position: absolute; left: 50%; top: 96rpx; transform: translateX(-50%); z-index: 3;
   background: var(--paper); border: 4rpx solid var(--ink); border-radius: var(--radius-pill);
@@ -125,16 +172,9 @@
   white-space: nowrap; box-shadow: var(--shadow-sticker-dense);
 }
 @keyframes machineFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12rpx); } }
-@keyframes capTumble {
-  0%,100% { transform: translate(0,0) rotate(0deg); }
-  25%     { transform: translate(4rpx,-8rpx) rotate(9deg); }
-  50%     { transform: translate(-4rpx,-2rpx) rotate(-7deg); }
-  75%     { transform: translate(3rpx,-10rpx) rotate(5deg); }
-}
 @keyframes knobBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-/* 扭动 0.8s：停掉 idle 三组（覆盖 animation 属性即停），机身单次 shake + 胶囊疾滚 + 竖槽拧 170° */
+/* 扭动 0.8s：停掉 idle 两组（覆盖 animation 即停），机身单次 shake + 竖槽拧 170°（仓内球本就静止） */
 .machine-cranking { animation: machineShake 0.8s ease-in-out 1; }
-.machine-cranking .dome-cap { animation: capTumbleFast 0.8s ease-in-out 1; animation-delay: 0s; }
 .machine-cranking .machine-knob { animation: none; }
 .machine-cranking .knob-line { transform: rotate(170deg); }
 @keyframes machineShake {
@@ -143,12 +183,6 @@
   40% { transform: rotate(3deg); }
   62% { transform: rotate(-2.5deg) translateY(2rpx); }
   82% { transform: rotate(2deg); }
-}
-@keyframes capTumbleFast {
-  0%,100% { transform: translate(0,0) rotate(0); }
-  22% { transform: translate(-8rpx,-18rpx) rotate(-26deg); }
-  48% { transform: translate(10rpx,-6rpx) rotate(20deg); }
-  74% { transform: translate(-6rpx,-14rpx) rotate(-14deg); }
 }
 /* 打烊：压灰 + 全部动画停 */
 .machine-closed { opacity: 0.55; }
@@ -437,6 +471,7 @@
 }
 .btn-eat-hover { transform: translate(4rpx, 4rpx); box-shadow: 2rpx 2rpx 0 var(--ink); }
 .share-link { font-size: 24rpx; color: var(--text-secondary); display: inline-block; padding: 16rpx 32rpx; }
+.dish-sublinks { display: flex; justify-content: center; align-items: center; gap: 8rpx; }
 .share-link-hover { opacity: 0.5; }
 .opacity-60 { opacity: 0.6; }
 
@@ -463,6 +498,10 @@
 .mine-sec { font-size: 28rpx; font-weight: 800; color: var(--text-primary); }
 .mine-sec-small { font-size: 20rpx; font-weight: 700; color: var(--text-tertiary); }
 .mine-empty { font-size: 26rpx; color: var(--text-tertiary); margin-top: 12rpx; }
+.profile-line { display: block; font-size: 26rpx; color: var(--text-secondary); line-height: 1.6; margin-top: 14rpx; }
+.profile-tags { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 14rpx; }
+.profile-tag { font-size: 22rpx; font-weight: 700; color: var(--text-primary); background: var(--pop-yellow); padding: 8rpx 18rpx; border-radius: var(--radius-pill); }
+.profile-tag.ghost { background: transparent; border: 2rpx solid var(--separator); color: var(--text-secondary); }
 
 /* 连胜贴纸卡：大红数字 + 福签 chip */
 .streak-stick { display: flex; align-items: center; gap: 24rpx; }

@@ -29,7 +29,7 @@ const REVEAL_TIMELINE = {
 }
 const FAST_REVEAL_FACTOR = 0.5      // 同会话第2抽起 / 设置开启「快速揭晓」
 const REDUCED_TOTAL_MS = 900        // 「减少动效」开关下统一压缩总时长
-const SKIP_LOCK_MS = 600            // 演出前 0.6s 不可跳过
+const SKIP_LOCK_MS = 300            // 演出前 0.3s 不可跳过（急着定饭的人能更早点跳过）
 
 // 图鉴里程碑称号（按已点亮菜数，单位=道，与分册「全部」口径一致）
 const DEX_MILESTONES = [
@@ -357,11 +357,16 @@ Page({
     const grant0 = foodLogic.evaluateTicketGrant(this._history, { tickets: this._tickets, lastGrantDay: this._ticketGrantDay })
     if (!grant0.granted && grant0.tickets !== this._tickets) { this._tickets = grant0.tickets; safeSet(STORAGE_KEYS.fortuneTicket, this._tickets) }
 
-    this.setData({ headerDate: util.formatDate(new Date(), true), settings: this._settings }, () => {
+    this.setData({ headerDate: util.formatDate(new Date(), true), settings: this._settings, dexTotal: this.dexableTotal() }, () => {
       this.updateFilterSummary()
       this.refreshQuotaView()
       this.finishIntro()
     })
+  },
+
+  // 图鉴全集 = 可抽主结果菜数（单卡分母 No.X/dexTotal 与分册口径统一；加减菜自动跟随）
+  dexableTotal() {
+    return (this._foods || []).filter(f => f.enabled !== false && f.canBeMeal !== false).length
   },
 
   finishIntro(force) {
@@ -384,6 +389,7 @@ Page({
       this._foods = foodRepo.loadFoods(foodsData)
       this._nameIndex = null
       this._foodsRev = rev
+      this.setData({ dexTotal: this.dexableTotal() })
     }
     this._history = safeGet(STORAGE_KEYS.history, [])
     this._favorites = safeGet(STORAGE_KEYS.favorites, [])
@@ -720,6 +726,17 @@ Page({
 
   onModalContentTap() {},
 
+  // 复制当前菜名，方便去外卖/搜索 App 自己粘贴（无后端，做不了真跳转）
+  onCopyName() {
+    const name = this.data.currentResult && this.data.currentResult.name
+    if (!name) return
+    this.vibrate('light')
+    wx.setClipboardData({
+      data: name,
+      success: () => wx.showToast({ title: `已复制「${name}」`, icon: 'none' }),
+    })
+  },
+
   // ========== 我的 tab ==========
 
   switchTab(e) {
@@ -737,9 +754,9 @@ Page({
           return { name: e2.name, emoji: e2.emoji, dexNo: e2.dexNo, category: e2.category || '', topShell, tierDots: tiers, full: tiers.length === 4 }
         })
       this._mineDex = dex
-      // 分册书架：只列图鉴里实际出现过的分册；分母只计 enabled !== false 的菜——
-      // 出池菜（enabled===false）永不可被抽到，计入分母会使进度永远无法达成（负激励），故排除。
-      const enabledFoods = (this._foods || []).filter(f => f.enabled !== false)
+      // 分册书架：只列图鉴里实际出现过的分册；分母只计「可抽主结果菜」（与单卡 No.X/dexTotal 同口径）——
+      // 出池菜（enabled===false）与配菜/汤品（canBeMeal===false）都抽不到、入不了册，计入分母会永远集不满（负激励），故排除。
+      const enabledFoods = (this._foods || []).filter(f => f.enabled !== false && f.canBeMeal !== false)
       const totalByCat = {}
       enabledFoods.forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
       const litByCat = {}
