@@ -12,7 +12,8 @@ const APP_VERSION = 'v3'
 // v8: 全量分配持久图鉴编号 dexNo（scripts/assignDexNo.js）
 // v9: 菜单瘦身——出池 174 道同质/重复/二梯队菜，主池 311→137（scripts/applyMenuSlim.js）；
 //     图鉴编号 dexNo 重排连续 1~137、分母 520→137（scripts/renumberDex.js，配合全新版本重置）
-const FOODS_SEED_VERSION = 'v9'
+// v10: 时段标注修正——加餐 7→16、早餐去重口(螺蛳粉/酸辣粉/烤冷面)、夜宵补漏(纸上烤鱼/干锅牛蛙/东北铁锅炖/肉蟹煲)（scripts/applyPeriodFix.js）
+const FOODS_SEED_VERSION = 'v10'
 
 // 所有 key 稳定、与版本号解耦：版本变更永不误删用户数据。数据结构变更走 utils/migrations.js。
 const STORAGE_KEYS = {

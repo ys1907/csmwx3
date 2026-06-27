@@ -2337,7 +2337,8 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "自己做",
@@ -5624,7 +5625,8 @@ module.exports = [
     "mealRole": "小吃",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "自己做",
@@ -5795,7 +5797,8 @@ module.exports = [
     "mealRole": "小吃",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -6441,7 +6444,6 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐",
       "午餐",
       "晚餐",
       "夜宵"
@@ -7543,7 +7545,8 @@ module.exports = [
     "mealPeriods": [
       "早餐",
       "午餐",
-      "晚餐"
+      "晚餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -7899,7 +7902,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "早餐",
-      "午餐"
+      "午餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -9213,7 +9217,8 @@ module.exports = [
     "mealRole": "小吃",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -13963,7 +13968,6 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐",
       "午餐",
       "晚餐",
       "夜宵"
@@ -14616,7 +14620,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "早餐",
-      "午餐"
+      "午餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -16419,8 +16424,7 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "夜宵",
-      "加餐",
-      "早餐"
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -20034,7 +20038,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "午餐",
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "scenes": [
       "堂食",
@@ -20733,7 +20738,8 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -25445,7 +25451,8 @@ module.exports = [
     "spicyLevel": 2,
     "canBeMeal": true,
     "mealPeriods": [
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.4,
@@ -25587,7 +25594,8 @@ module.exports = [
     "mealPeriods": [
       "午餐",
       "晚餐",
-      "夜宵"
+      "夜宵",
+      "加餐"
     ],
     "mealRole": "小吃",
     "defaultPoolWeight": 0.4,
@@ -25760,7 +25768,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "午餐",
-      "晚餐"
+      "晚餐",
+      "加餐"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.4,
@@ -25794,7 +25803,8 @@ module.exports = [
     "spicyLevel": 0,
     "canBeMeal": true,
     "mealPeriods": [
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.3,
@@ -26391,7 +26401,8 @@ module.exports = [
     "spicyLevel": 1,
     "canBeMeal": true,
     "mealPeriods": [
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.35,
