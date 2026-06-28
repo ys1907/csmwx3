@@ -1,5 +1,5 @@
 // 纯业务逻辑：不依赖 wx / Page 实例，便于单元测试与复用
-const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS } = require('../data/options.js')
+const { SCENE_OPTIONS, BUDGET_OPTIONS, TIME_OPTIONS, TASTE_OPTIONS, RARITY_PROB, NEWBIE_SSR_DRAW, SHELL_COLORS, QUOTA_PER_WINDOW, QUOTA_ANCHORS, CALENDAR_MILESTONES, CALENDAR_CYCLE_DAYS, FAST_REVEAL_FACTOR, REDUCED_TOTAL_MS } = require('../data/options.js')
 const { shuffleArray } = require('./util.js')
 
 const THREE_DAYS = 3 * 24 * 60 * 60 * 1000
@@ -334,25 +334,200 @@ function inferSeason(now) {
   return [] // 春秋中性，不加权（「雨天适合」需实时天气，季节方案不触发）
 }
 
-// ========== 盲盒稀有度：纯概率，与菜无关 ==========
-// 仅决定揭晓动画档位；rng 可注入便于测试。
-// 伪概率（保底）抽稀有度：基础 R88 / SR11 / SSR1。
-// SSR 每未中一次概率 +1%，封顶 16%；累计 25 抽硬保底必出；中 SSR 后计数清零。
-// ssrPity = 自上次 SSR 后的累计抽数（持久化于本地缓存）。返回 { rarity, ssrPity:新计数 }。
-function rollRarityWithPity(ssrPity, rng) {
+// ===== 扭蛋四档抽取（v8）=====
+// state: { ssrPity, totalDraws }   ctx: { forcedRarity, festivalKoiBoost, hasTicket }
+// 判定顺序：日历强制 > 新手第8抽 > KOI(无任何保底) > SSR(软保底+25硬保底) > SR > R；福签最后兜底抬档。
+// KOI/SSR 出货均清零 ssrPity。返回 { rarity, ssrPity, usedTicket }。
+function rollRarity4(state, ctx, rng) {
   const random = rng || Math.random
-  const pity = ssrPity || 0
+  const pity = (state && state.ssrPity) || 0
+  const total = (state && state.totalDraws) || 0
+  const c = ctx || {}
   let rarity
-  if (pity + 1 >= 25) {
-    rarity = 'SSR'                                  // 硬保底：累计第 25 抽必出
+  if (c.forcedRarity) {
+    rarity = c.forcedRarity
+  } else if (total + 1 === NEWBIE_SSR_DRAW) {
+    rarity = 'SSR'
+  } else if (pity + 1 >= 25) {
+    rarity = 'SSR'
   } else {
-    const rSSR = Math.min(0.01 + pity * 0.01, 0.16) // SSR 动态概率，封顶 16%
+    const pKoi = RARITY_PROB.KOI * (c.festivalKoiBoost ? 5 : 1)
+    const pSsr = Math.min(RARITY_PROB.SSR + pity * 0.01, 0.15)
     const r = random()
-    if (r < rSSR) rarity = 'SSR'
-    else if (r < rSSR + 0.11) rarity = 'SR'         // SR 固定 11%
-    else rarity = 'R'                               // 其余为 R（基础 88%）
+    if (r < pKoi) rarity = 'KOI'
+    else if (r < pKoi + pSsr) rarity = 'SSR'
+    else if (r < pKoi + pSsr + RARITY_PROB.SR) rarity = 'SR'
+    else rarity = 'R'
   }
-  return { rarity, ssrPity: rarity === 'SSR' ? 0 : pity + 1 }
+  let usedTicket = false
+  if (c.hasTicket && rarity === 'R') { rarity = 'SR'; usedTicket = true }
+  const clearPity = rarity === 'SSR' || rarity === 'KOI'
+  return { rarity, ssrPity: clearPity ? 0 : pity + 1, usedTicket }
+}
+
+// 档内壳色随机：命中上一次壳色则顺移一位（伪随机更像随机）；单色档直接返回。
+function pickShellColor(rarity, lastShell, rng) {
+  const colors = SHELL_COLORS[rarity] || SHELL_COLORS.R
+  if (colors.length === 1) return colors[0]
+  const random = rng || Math.random
+  let idx = Math.min(Math.floor(random() * colors.length), colors.length - 1)
+  if (colors[idx] === lastShell) idx = (idx + 1) % colors.length
+  return colors[idx]
+}
+
+// ===== 时段配额：每窗 15 次，3/9/15/21 点刷新（本地时间）=====
+function quotaWindowStart(now = Date.now()) {
+  const d = new Date(now)
+  const h = d.getHours()
+  const s = new Date(d)
+  if (h < QUOTA_ANCHORS[0]) { s.setDate(s.getDate() - 1); s.setHours(21, 0, 0, 0); return s.getTime() }
+  let anchor = QUOTA_ANCHORS[0]
+  for (const a of QUOTA_ANCHORS) if (h >= a) anchor = a
+  s.setHours(anchor, 0, 0, 0)
+  return s.getTime()
+}
+
+// record: { windowStart, used } | null → 归一化为含 remaining 的当前窗状态（旧窗自动重置）
+function quotaState(record, now = Date.now()) {
+  const ws = quotaWindowStart(now)
+  if (!record || record.windowStart !== ws) return { windowStart: ws, used: 0, remaining: QUOTA_PER_WINDOW }
+  return { windowStart: ws, used: record.used, remaining: Math.max(0, QUOTA_PER_WINDOW - record.used) }
+}
+
+function nextQuotaRefresh(now = Date.now()) {
+  const d = new Date(now)
+  const h = d.getHours()
+  const s = new Date(d)
+  const next = QUOTA_ANCHORS.find(a => h < a)
+  if (next !== undefined) s.setHours(next, 0, 0, 0)
+  else { s.setDate(s.getDate() + 1); s.setHours(QUOTA_ANCHORS[0], 0, 0, 0) }
+  return s.getTime()
+}
+
+// ===== 饭运日历：累计活跃天数（断签不清零），每轮 52 天 =====
+// record: { activeDays, lastDay, claimed:[], cycle } | null
+// 当日首抽推进天数并检查里程碑；第 52 天里程碑领取即重置开新一轮。
+// 注意：dayKey 月份从 0 计，仅作相等比较的不透明 key，禁止 new Date() 反解析
+function calendarOnDraw(record, now = Date.now()) {
+  const today = dayKey(new Date(now))
+  const rec = record ? { ...record, claimed: (record.claimed || []).slice() } : { activeDays: 0, lastDay: '', claimed: [], cycle: 0 }
+  if (rec.lastDay === today) return { record: rec, forcedRarity: null } // 同日再抽：无事发生
+  rec.lastDay = today
+  rec.activeDays += 1
+  const m = CALENDAR_MILESTONES.find(x => x.day === rec.activeDays && !rec.claimed.includes(x.day))
+  if (!m) return { record: rec, forcedRarity: null }
+  rec.claimed.push(m.day)
+  if (m.day === CALENDAR_CYCLE_DAYS) {
+    return { record: { activeDays: 0, lastDay: today, claimed: [], cycle: rec.cycle + 1 }, forcedRarity: m.rarity }
+  }
+  return { record: rec, forcedRarity: m.rarity }
+}
+
+// ===== 福签发放：streak 每满 7 天发一张；断签清签不动保底；同日幂等 =====
+// state: { tickets, lastGrantDay } → { tickets, lastGrantDay, granted }
+function evaluateTicketGrant(history, state, now = Date.now()) {
+  const s = state || { tickets: 0, lastGrantDay: '' }
+  const today = dayKey(new Date(now))
+  const cur = computeStreak(history, now).current
+  if (cur === 0 && (s.tickets || 0) > 0) return { tickets: 0, lastGrantDay: s.lastGrantDay || '', granted: false } // 断签清签
+  if (cur > 0 && cur % 7 === 0 && s.lastGrantDay !== today) {
+    return { tickets: (s.tickets || 0) + 1, lastGrantDay: today, granted: true }
+  }
+  return { tickets: s.tickets || 0, lastGrantDay: s.lastGrantDay || '', granted: false }
+}
+
+// ===== 卡面配色表：WXSS 壳色变量与 canvas 分享卡的单一数据源 =====
+const CARD_PALETTES = {
+  milk:     { barFrom: '#C9BCAE', barTo: '#B5A793', artBg: '#FBF6EC', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  sky:      { barFrom: '#9FD8F7', barTo: '#6FB5DE', artBg: '#F0F9FF', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  leaf:     { barFrom: '#AEE49E', barTo: '#7FC56C', artBg: '#F2FBEE', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  mando:    { barFrom: '#FFBE7E', barTo: '#EE9445', artBg: '#FFF6EB', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(0,0,0,0)' },
+  pink:     { barFrom: '#FF8FA3', barTo: '#F76D88', artBg: '#FFF0F3', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(255,120,150,0.20)' },
+  grape:    { barFrom: '#A78BFF', barTo: '#7E62DE', artBg: '#F5F1FF', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(167,139,255,0.22)' },
+  mint:     { barFrom: '#5ED8B5', barTo: '#34AE8C', artBg: '#EFFBF6', nameColor: '#2B2B2B', cardBg: '#FFFDF6', rayColor: 'rgba(62,201,167,0.20)' },
+  ice:      { barFrom: '#DCE9F8', barTo: '#B9D0EC', artBg: '#E8F1FB', nameColor: '#2B2B2B', cardBg: '#FBFDFF', rayColor: 'rgba(170,205,242,0.13)' },
+  goldia:   { barFrom: '#F6E7B8', barTo: '#E5C878', artBg: '#FAF0D2', nameColor: '#2B2B2B', cardBg: '#FFFEF8', rayColor: 'rgba(226,196,116,0.16)' },
+  blackdia: { barFrom: '#211C33', barTo: '#4A4170', artBg: '#15121F', nameColor: '#FFFFFF', cardBg: '#100D17', rayColor: 'rgba(200,220,255,0.20)' },
+}
+// 配色只由 shell 决定（壳色已隐含稀有度）；曾有一个未使用的 rarity 形参，已删。
+function cardPalette(shell) {
+  return CARD_PALETTES[shell] || CARD_PALETTES.milk
+}
+
+// ===== 节日判定（锦鲤 ×5 彩头）=====
+// 固定公历节 + 七夕公历对照表（农历换算无依赖不可行，硬编码至 2045）。
+// ⚠️ 超出表的年份：七夕彩头静默失效（QIXI_DATES[year]===undefined → 不触发、不报错、不误判其它日期），
+// 续期须用权威万年历逐年核对「农历七月初七」的公历日期后补入，不可凭算法/凭记忆填（红线：历法数据不编造）。
+// 来源：2026-2034 双源核对一致；2035-2045 采用作者提供的万年历表（年际 -10~-12 平年 / +18~+19 闰月年，自洽）。
+// ⚠️ 2035 原硬编码 08-09，作者表为 08-10（差 1 天），已采纳 08-10；发布前请就这一天再核一次权威万年历。
+const FESTIVAL_FIXED = ['02-14', '05-20', '05-21']
+const QIXI_DATES = {
+  2026: '08-19', 2027: '08-08', 2028: '08-26', 2029: '08-16', 2030: '08-05',
+  2031: '08-24', 2032: '08-12', 2033: '08-01', 2034: '08-20', 2035: '08-10',
+  2036: '08-28', 2037: '08-17', 2038: '08-07', 2039: '08-26', 2040: '08-14',
+  2041: '08-03', 2042: '08-22', 2043: '08-11', 2044: '07-31', 2045: '08-19',
+}
+function isFestival(date, anniversaries) {
+  const d = date instanceof Date ? date : new Date(date)
+  const mmdd = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  if (FESTIVAL_FIXED.includes(mmdd)) return true
+  if (QIXI_DATES[d.getFullYear()] === mmdd) return true
+  return (anniversaries || []).includes(mmdd)
+}
+
+// ===== 图鉴聚合（首页「我的」tab 渲染数据，纯映射，从 switchTab 下沉）=====
+// 图鉴记录 → 迷你卡渲染数据：脏数据过滤 + 稳定档序(rarityOrder) + topShell 高档优先。
+function buildDexView(collection, rarityOrder) {
+  return (collection || [])
+    .filter(e => e && typeof e === 'object' && e.name)   // 历史脏数据（裸字符串/null/缺字段）不进渲染
+    .map(e => {
+      const tiers = rarityOrder.filter(t => t in (e.tiers || {}))   // 稳定档位序，不依赖键插入序
+      const top = ['KOI', 'SSR', 'SR', 'R'].find(t => tiers.includes(t)) || 'R'
+      const topShell = ((e.tiers || {})[top] || {}).shell || 'milk'
+      // 只挑渲染字段，不 spread 整条记录（tiers 等大字段不过渲染层）；category 仅供分册过滤
+      return { name: e.name, emoji: e.emoji, dexNo: e.dexNo, category: e.category || '', topShell, tierDots: tiers, full: tiers.length === 4 }
+    })
+}
+
+// 分册书架：分母只计可抽主结果菜（enabled!==false && canBeMeal!==false，出池/配菜不计，避免永远集不满）；
+// 首项恒为「全部」；按 categoryOptions 顺序列命中册；词表外分类（老备份/自建菜）兜底追加不丢册。
+function buildDexBooks(dexView, foods, categoryOptions) {
+  const enabledFoods = (foods || []).filter(f => f.enabled !== false && f.canBeMeal !== false)
+  const totalByCat = {}
+  enabledFoods.forEach(f => { totalByCat[f.category] = (totalByCat[f.category] || 0) + 1 })
+  const litByCat = {}
+  dexView.forEach(d => { if (d.category) litByCat[d.category] = (litByCat[d.category] || 0) + 1 })
+  const books = [{ cat: '全部', lit: dexView.length, total: enabledFoods.length }]
+  const seenCats = new Set()
+  categoryOptions.forEach(cat => {
+    if (litByCat[cat]) { seenCats.add(cat); books.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 }) }
+  })
+  // 词表外分类（老备份/自建菜）兜底追加，不丢册
+  Object.keys(litByCat).forEach(cat => {
+    if (!seenCats.has(cat)) books.push({ cat, lit: litByCat[cat], total: totalByCat[cat] || 0 })
+  })
+  return books
+}
+
+// 里程碑称号：earned=已达成最高称号(未达成'')；next=第一个未达成的 {n,title} 或 null；current=litCount。
+function dexMilestone(litCount, milestones) {
+  const earnedM = milestones.filter(m => litCount >= m.n).pop()
+  const nextM = milestones.find(m => litCount < m.n) || null
+  return { current: litCount, next: nextM, earned: earnedM ? earnedM.title : '' }
+}
+
+// ===== 揭晓时长系数（从 onTapBox 下沉，纯函数；逐字复刻原 onTapBox 真实逻辑）=====
+// 真实逻辑：fast = 设置快速揭晓 || 同会话非首抽(sessionDrawCount>0)，与 reduceMotion 无关；
+// factor = reduceMotion ? REDUCED_TOTAL_MS/总时长 : (fast ? FAST_REVEAL_FACTOR : 1)。
+// consts 逐键可注入覆盖默认（便于测试），缺省取 options.js 的单一权威常量。
+function revealFactor(settings, sessionDrawCount, timelineEntry, consts) {
+  const reduced = (consts && consts.REDUCED_TOTAL_MS != null) ? consts.REDUCED_TOTAL_MS : REDUCED_TOTAL_MS
+  const fastF = (consts && consts.FAST_REVEAL_FACTOR != null) ? consts.FAST_REVEAL_FACTOR : FAST_REVEAL_FACTOR
+  const fast = !!((settings && settings.fastReveal) || sessionDrawCount > 0)
+  const factor = (settings && settings.reduceMotion)
+    ? reduced / timelineEntry.total
+    : (fast ? fastF : 1)
+  return { factor, fast }
 }
 
 module.exports = {
@@ -371,5 +546,17 @@ module.exports = {
   computeStreak,
   buildMealCombo,
   inferSeason,
-  rollRarityWithPity
+  rollRarity4,
+  pickShellColor,
+  quotaWindowStart,
+  quotaState,
+  nextQuotaRefresh,
+  calendarOnDraw,
+  isFestival,
+  cardPalette,
+  evaluateTicketGrant,
+  buildDexView,
+  buildDexBooks,
+  dexMilestone,
+  revealFactor
 }

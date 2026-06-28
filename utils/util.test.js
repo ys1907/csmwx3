@@ -1,6 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert')
-const { shuffleArray, formatDate, migrateFood, uid, mergeSeedWithLocal } = require('./util.js')
+const { shuffleArray, formatDate, migrateFood, uid, mergeSeedWithLocal, isSeedEdited, EDITABLE_FIELDS } = require('./util.js')
+const foodsData = require('../data/foods.js')
 
 const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
@@ -134,6 +135,11 @@ test('migrateFood: 旧分类归一到新分类', () => {
   assert.strictEqual(migrateFood({ name: '无分类' }).category, '家常菜')
 })
 
+test('migrateFood: dexNo 透传，缺省 null', () => {
+  assert.equal(migrateFood({ name: 'x', dexNo: 42 }).dexNo, 42)
+  assert.equal(migrateFood({ name: 'x' }).dexNo, null)
+})
+
 test('migrateFood: weatherTags 为空时按 category/tags 推断填充', () => {
   // 辣/火锅冒菜 → 降温适合
   assert.ok(migrateFood({ name: '麻辣香锅', category: '火锅冒菜', tags: ['辣'] }).weatherTags.includes('降温适合'))
@@ -149,4 +155,74 @@ test('migrateFood: weatherTags 为空时按 category/tags 推断填充', () => {
   assert.ok(migrateFood({ name: '柠檬水', category: '甜品饮品', mealRole: '饮品' }).weatherTags.includes('炎热适合'), '饮品应触发炎热适合')
   // 汤粥炖品 + 汤品 → 降温适合（汤品路径）
   assert.ok(migrateFood({ name: '例汤', category: '汤粥炖品', mealRole: '汤品' }).weatherTags.includes('降温适合'), '汤品应触发降温适合')
+})
+
+// ===== 导出判定下沉（isSeedEdited / EDITABLE_FIELDS）=====
+
+const SEED = migrateFood({
+  _id: 's1', name: '红烧肉', emoji: '🍖', category: '家常菜',
+  scene: '堂食', budget: '💰💰', time: '慢', tags: ['肉', '香'],
+  scenes: ['堂食', '外卖'], mealPeriods: ['午餐', '晚餐'],
+  canBeMeal: true, enabled: true, defaultPoolWeight: 1, spicyLevel: 0,
+})
+
+test('isSeedEdited: 改过的内置菜(标量 emoji)→ true', () => {
+  assert.equal(isSeedEdited({ ...SEED, emoji: '🔥' }, SEED), true)
+})
+
+test('isSeedEdited: 改过的内置菜(数组 tags)→ true', () => {
+  assert.equal(isSeedEdited({ ...SEED, tags: [...SEED.tags, '辣'] }, SEED), true)
+})
+
+test('isSeedEdited: 未改的副本 → false', () => {
+  assert.equal(isSeedEdited({ ...SEED }, SEED), false)
+})
+
+test('isSeedEdited: 自建菜(seed 假值)恒为 true', () => {
+  assert.equal(isSeedEdited(SEED, undefined), true)
+  assert.equal(isSeedEdited(SEED, null), true)
+})
+
+test('isSeedEdited: 数组顺序不同算改动(沿用 join 语义)', () => {
+  assert.equal(isSeedEdited({ ...SEED, scenes: [SEED.scenes[1], SEED.scenes[0]] }, SEED), true)
+})
+
+test('isSeedEdited: 数组缺失 ≡ 空数组，不算改动', () => {
+  const empty = migrateFood({ name: 'x', tags: [] })
+  assert.equal(isSeedEdited({ ...empty, tags: undefined }, empty), false)
+})
+
+test('isSeedEdited: 白名单外字段改动不算编辑(防扩面)', () => {
+  assert.equal(isSeedEdited({ ...SEED, calories: 999 }, SEED), false)
+})
+
+test('EDITABLE_FIELDS: 键集合/分类精确快照(漏改即红的硬闸门)', () => {
+  assert.deepStrictEqual(EDITABLE_FIELDS, [
+    { key: 'name', kind: 'scalar' },
+    { key: 'emoji', kind: 'scalar' },
+    { key: 'category', kind: 'scalar' },
+    { key: 'scene', kind: 'scalar' },
+    { key: 'budget', kind: 'scalar' },
+    { key: 'time', kind: 'scalar' },
+    { key: 'canBeMeal', kind: 'scalar' },
+    { key: 'enabled', kind: 'scalar' },
+    { key: 'defaultPoolWeight', kind: 'scalar' },
+    { key: 'spicyLevel', kind: 'scalar' },
+    { key: 'tags', kind: 'array' },
+    { key: 'scenes', kind: 'array' },
+    { key: 'mealPeriods', kind: 'array' },
+  ])
+})
+
+test('isSeedEdited: 全量种子原样副本无一被判编辑(端到端等价)', () => {
+  const seeds = foodsData.map(migrateFood)
+  const byId = new Map(seeds.map(f => [f._id, f]))
+  assert.equal(seeds.every(f => isSeedEdited({ ...f }, byId.get(f._id)) === false), true)
+})
+
+test('isSeedEdited: 可比字段幂等(re-migrate 仍无误判)', () => {
+  const once = foodsData.map(migrateFood)
+  const twice = once.map(migrateFood)
+  const byId = new Map(once.map(f => [f._id, f]))
+  assert.equal(twice.every(f => isSeedEdited(f, byId.get(f._id)) === false), true)
 })

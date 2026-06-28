@@ -1,16 +1,19 @@
 <view class="container {{darkMode ? 'dark' : ''}}">
   <!-- 启动页 -->
   <view class="intro-glass {{introFading ? 'fading' : ''}}" wx:if="{{showIntro}}">
-    <view class="intro-orb"><text class="intro-orb-inner">🍽️</text></view>
-    <text class="intro-title-glass">到底该吃啥</text>
+    <view class="intro-capsule shell--pink">
+      <view class="cap-top"></view><view class="cap-bot"></view><view class="cap-seam"></view>
+      <view class="cap-shine"></view><view class="cap-latch"></view>
+    </view>
+    <text class="intro-title-glass title-heavy">到底该吃啥</text>
     <text class="intro-sub-glass">给你们的一餐建议</text>
   </view>
 
-  <!-- ============ 推荐 tab：盲盒 ============ -->
-  <view hidden="{{activeTab !== 'home'}}" class="home">
+  <!-- ============ 扭蛋 tab ============ -->
+  <view hidden="{{activeTab !== 'home'}}" class="home {{settings.reduceMotion ? 'rm' : ''}}">
     <view class="topbar">
       <view class="topbar-text">
-        <text class="app-title">到底该吃啥</text>
+        <text class="app-title title-heavy">到底该吃啥</text>
         <text class="app-date">{{headerDate}}</text>
       </view>
       <view class="gear tap-target" bindtap="openFilterSheet">
@@ -18,101 +21,203 @@
       </view>
     </view>
 
-    <view class="stage {{auraClass}}">
-      <!-- 盲盒态（待揭晓 / 揭晓动画中） -->
-      <view wx:if="{{boxPhase !== 'revealed'}}"
-            class="boxcard {{boxPhase === 'revealing' ? 'reveal-' + revealRarity : ''}}"
-            bindtap="onTapBox">
-        <view class="box-glow"></view>
-        <text class="box-emoji">🎁</text>
-        <text class="box-tip">轻触揭晓今天的命运</text>
-        <view class="box-dots"><view></view><view></view><view></view></view>
+    <view class="stage" bindtap="onSkipReveal">
+      <!-- 扭蛋机（idle/cranking/closed 可见） -->
+      <view wx:if="{{boxPhase === 'idle' || boxPhase === 'cranking' || boxPhase === 'closed'}}"
+            class="machine {{boxPhase === 'cranking' ? 'machine-cranking' : ''}} {{boxPhase === 'closed' ? 'machine-closed' : ''}}"
+            catchtap="onTapBox">
+        <view class="machine-dome">
+          <view class="dome-cap dc1 shell--pink"></view><view class="dome-cap dc2 shell--grape"></view><view class="dome-cap dc3 shell--mint"></view>
+          <view class="dome-cap dc4 shell--sky"></view><view class="dome-cap dc5 shell--mando"></view><view class="dome-cap dc6 shell--leaf"></view>
+          <view class="dome-cap dc7 shell--milk"></view>
+        </view>
+        <view class="machine-collar"></view>
+        <view class="machine-body">
+          <view class="machine-sticker">今日饭运</view>
+          <view class="machine-knob tap-target"><view class="knob-line"></view></view>
+          <view class="machine-slot"></view>
+        </view>
+        <view wx:if="{{boxPhase === 'closed'}}" class="machine-zzz">💤 蛋仓补货中</view>
       </view>
+      <view wx:if="{{boxPhase === 'idle'}}" class="quota-chip">本时段还能扭 {{quotaRemaining}} 次 · {{quotaRefreshText}}</view>
+      <view wx:if="{{boxPhase === 'closed'}}" class="quota-chip">{{quotaRefreshText}}</view>
+      <view wx:if="{{boxPhase === 'idle'}}" class="btn-pop cta-draw" catchtap="onTapBox">扭一颗</view>
 
-      <!-- 揭晓态：① 菜卡（内容）② 操作（卡外） -->
-      <block wx:if="{{boxPhase === 'revealed'}}">
-        <view class="dishcard rarity-{{revealRarity}}">
-          <view class="fav-corner" catchtap="onToggleFav">{{currentResultIsFav ? '♥' : '♡'}}</view>
-          <view class="rarity-badge badge-{{revealRarity}}">{{revealRarity}}</view>
-          <text class="crown" wx:if="{{revealRarity === 'SSR'}}">👑</text>
-          <block wx:if="{{revealRarity === 'SSR'}}">
-            <view class="spark spark-a"></view>
-            <view class="spark spark-b"></view>
-            <view class="spark spark-c"></view>
-            <view class="spark spark-d"></view>
-            <view class="spark spark-e"></view>
-            <view class="spark spark-f"></view>
-            <view class="spark spark-g"></view>
-            <view class="spark spark-h"></view>
-            <view class="spark spark-i"></view>
-          </block>
-          <text class="dish-emoji">{{currentResult.emoji}}</text>
-          <text class="dish-name">{{currentResult.name}}</text>
-          <text class="dish-reason">{{resultReason}}</text>
-          <view class="dish-tags">
-            <text class="tag-pill warm">{{currentResult.time === '快' ? '约 15 分钟' : '约 30 分钟'}}</text>
-            <text class="tag-pill mint">{{currentResult.scene}}</text>
-          </view>
+      <!-- 揭晓演出层（revealing）：压暗遮罩 + 掉落/摇摆胶囊 + 炸开粒子 -->
+      <block wx:if="{{boxPhase === 'revealing'}}">
+        <view class="dim-layer {{fastReveal ? 'fast' : ''}}" catchtap="onSkipReveal" catchtouchmove="onModalContentTap"></view>
+        <view class="reveal-capsule shell--{{revealShell}} rarity--{{revealRarity}} {{fastReveal ? 'fast' : ''}}">
+          <view class="cap-top"></view><view class="cap-bot"></view><view class="cap-seam"></view>
+          <view class="cap-shade"></view><view class="cap-shine"></view><view class="cap-latch"></view>
+          <view wx:if="{{revealRarity === 'KOI'}}" class="cap-koi">🎏</view>
+          <view wx:if="{{revealRarity === 'KOI'}}" class="cap-leak"></view>
         </view>
-        <view class="dish-actions">
-          <view class="btn-eat" hover-class="btn-eat-hover" hover-stay-time="70" bindtap="onConfirmEat">就吃这个</view>
-          <view class="btn-retry" hover-class="btn-retry-hover" hover-stay-time="70" bindtap="onRetry">↻ 换一个</view>
+        <view class="burst-layer shell--{{revealShell}} rarity--{{revealRarity}} {{fastReveal ? 'fast' : ''}}">
+          <view class="burst-flash"></view>
+          <view class="burst-half burst-half-t"></view><view class="burst-half burst-half-b"></view>
+          <view class="spark" wx:for="{{[0,1,2,3,4,5,6,7,8,9,10,11]}}" wx:key="*this" style="--i:{{item}}"></view>
         </view>
-        <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" bindtap="onShareResult">📤 生成分享卡片</text>
       </block>
 
-      <!-- 凑一桌入口：按用户要求暂时隐藏（buildCombo 与凑一桌 Sheet 的代码保留，恢复时取消注释即可） -->
-      <!-- <view wx:if="{{boxPhase === 'idle'}}" class="combo-entry" hover-class="combo-entry-hover" hover-stay-time="70" bindtap="buildCombo">🍱 两个人？帮你们凑一桌</view> -->
+      <!-- 揭晓菜卡（revealed） -->
+      <block wx:if="{{boxPhase === 'revealed'}}">
+        <view class="dish-card shell--{{currentShell}} rarity--{{currentRarity}}">
+          <view class="card-top">
+            <text class="card-rar">{{rarityLabel}}</text>
+            <text class="card-no">No.{{currentResult.dexNo ? currentResult.dexNo : '???'}} / {{dexTotal}}</text>
+          </view>
+          <view class="card-art">
+            <view class="card-rays"></view>
+            <view class="card-fire" wx:if="{{currentRarity === 'SSR' || currentRarity === 'KOI'}}"></view>
+            <view class="card-pod"></view>
+            <view class="card-emoji-box">
+              <text class="card-emoji">{{currentResult.emoji}}</text>
+              <text class="card-crown" wx:if="{{currentRarity === 'SSR'}}">👑</text>
+              <text class="card-koi" wx:if="{{currentRarity === 'KOI'}}">🎏</text>
+            </view>
+            <view class="card-sweep" wx:if="{{currentRarity !== 'R'}}"></view>
+            <view class="fav-corner" catchtap="onToggleFav">{{currentResultIsFav ? '♥' : '♡'}}</view>
+          </view>
+          <view class="card-body">
+            <text class="card-name title-heavy">{{currentResult.name}}</text>
+            <text class="card-reason">{{resultReason}}</text>
+            <view class="card-chips">
+              <text class="tag-pill">{{currentResult.time === '快' ? '约 15 分钟' : '约 30 分钟'}}</text>
+              <text class="tag-pill">{{currentResult.scene}}</text>
+            </view>
+          </view>
+          <view class="card-foot"><text>今日饭运</text><text>{{headerDate}}</text></view>
+        </view>
+        <view class="dish-actions">
+          <view class="btn-pop-ghost btn-retry" hover-class="opacity-60" hover-stay-time="70" catchtap="onRetry">↻ 再扭一颗</view>
+          <view class="btn-pop btn-eat" catchtap="onConfirmEat">就吃这个</view>
+          <view class="dish-sublinks">
+            <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" catchtap="onCopyName">📋 复制菜名</text>
+            <text class="share-link" hover-class="share-link-hover" hover-stay-time="70" catchtap="onShareResult">📤 生成分享卡片</text>
+          </view>
+        </view>
+      </block>
     </view>
   </view>
 
   <!-- ============ 我的 tab ============ -->
   <view hidden="{{activeTab !== 'mine'}}" class="mine">
-    <view class="mine-header"><text class="app-title">我的</text></view>
-    <view class="mine-card streak-card" wx:if="{{mineStreak}}">
+    <view class="mine-header"><text class="app-title title-heavy">我的</text></view>
+
+    <!-- 连胜贴纸卡 -->
+    <view class="sticker mine-stick streak-stick" wx:if="{{mineStreak}}">
       <text class="streak-num">{{mineStreak.current}}</text>
-      <text class="streak-label">天连续决定 · 最长 {{mineStreak.longest}} 天</text>
-    </view>
-    <view class="mine-card" wx:if="{{mineProfile}}">
-      <text class="mine-sec">口味画像</text>
-      <text class="mine-headline">{{mineProfile.headline}}</text>
-    </view>
-    <view class="mine-card">
-      <text class="mine-sec">✨ SSR 图鉴（{{mineSsrDex.length}}）</text>
-      <view wx:if="{{mineSsrDex.length === 0}}" class="mine-empty">还没抽到 SSR，继续开盲盒碰碰运气 ✨</view>
-      <view class="dex-grid">
-        <view wx:for="{{mineSsrDex}}" wx:key="name" class="dex-card">
-          <view class="dex-badge">SSR</view>
-          <text class="dex-emoji">{{item.emoji}}</text>
-          <text class="dex-name">{{item.name}}</text>
-          <text class="dex-date">{{item.dateStr}}</text>
-        </view>
+      <view class="streak-info">
+        <text class="streak-label">天连续一起决定 🔥 · 最长 {{mineStreak.longest}} 天</text>
+        <view class="fudai-chip" wx:if="{{fortuneTickets > 0}}">🎐 福签 ×{{fortuneTickets}} · 下次必 SR 起步</view>
       </view>
     </view>
-    <view class="mine-card">
-      <text class="mine-sec">爱吃榜（{{mineFavorites.length}}）</text>
+
+    <!-- 口味画像卡（mineProfile 由 buildTasteProfile 算好，过去只在管理页露出，现搬到台前） -->
+    <view class="sticker mine-stick" wx:if="{{mineProfile && mineProfile.total > 0}}">
+      <view class="mine-sec-row">
+        <text class="mine-sec">口味画像</text>
+        <text class="mine-sec-small">{{mineProfile.total}} 餐 · ❤️ {{mineProfile.favoriteCount}}</text>
+      </view>
+      <text class="profile-line">{{mineProfile.headline}}</text>
+      <view class="profile-tags" wx:if="{{mineProfile.topCategories.length}}">
+        <text wx:for="{{mineProfile.topCategories}}" wx:key="name" class="profile-tag">{{item.name}} ×{{item.count}}</text>
+      </view>
+      <view class="profile-tags" wx:if="{{mineProfile.topTags.length}}">
+        <text wx:for="{{mineProfile.topTags}}" wx:key="name" class="profile-tag ghost">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 图鉴卡（集齐制：单位=菜×稀有度；不渲染未获得占位） -->
+    <view class="sticker mine-stick">
+      <view class="mine-sec-row">
+        <text class="mine-sec">图鉴</text>
+        <text class="mine-sec-small">已点亮 {{mineDexCount}}</text>
+      </view>
+      <view wx:if="{{mineDexCount === 0}}" class="mine-empty">还没抽到卡，去扭一颗 🎰</view>
+      <block wx:else>
+        <!-- 分册书架：横滚贴纸药丸，右缘渐隐提示还能滚（零动画） -->
+        <view class="book-wrap">
+          <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="book-scroll">
+            <view wx:for="{{dexBooks}}" wx:key="cat"
+                  class="book-chip {{dexBookIdx === index ? 'book-chip-on' : ''}}"
+                  bindtap="onSelectDexBook" data-index="{{index}}">{{item.cat}} {{item.lit}}/{{item.total}}</view>
+          </scroll-view>
+          <view class="book-fade"></view>
+        </view>
+        <view class="dex-grid">
+          <view wx:for="{{mineDexView}}" wx:key="name" class="mini-card" bindtap="openDexDetail" data-name="{{item.name}}">
+            <view class="mini-bar shell--{{item.topShell}}"></view>
+            <view wx:if="{{item.full}}" class="mini-full">全家福</view>
+            <text class="mini-emoji">{{item.emoji}}</text>
+            <text class="mini-name">{{item.name}}</text>
+            <text class="mini-no">No.{{item.dexNo || '???'}}</text>
+            <view class="mini-dots">
+              <view wx:for="{{item.tierDots}}" wx:for-item="td" wx:key="*this" class="tier-dot tier-dot--{{td}}"></view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <!-- 里程碑称号：已达成的最高称号 + 下一档差距 -->
+      <view class="dex-mile" wx:if="{{dexMilestone}}">
+        <text wx:if="{{dexMilestone.earned}}" class="dex-mile-badge">称号 · {{dexMilestone.earned}}</text>
+        <text wx:if="{{dexMilestone.next}}" class="dex-mile-next">再点亮 {{dexMilestone.next.n - dexMilestone.current}} 道 → {{dexMilestone.next.title}}</text>
+      </view>
+    </view>
+
+    <!-- 饭运日历卡 -->
+    <view class="sticker mine-stick">
+      <view class="mine-sec-row">
+        <text class="mine-sec">饭运日历</text>
+        <text class="mine-sec-small">{{calendarDays > 0 ? '第 ' + calendarDays + ' / 52 天' : '今天扭一颗，开启饭运日历'}}</text>
+      </view>
+      <view class="cal-track">
+        <text class="cal-node {{calendarDays >= 14 ? 'lit' : ''}}" style="left: 27%">👑</text>
+        <text class="cal-node {{calendarDays >= 28 ? 'lit' : ''}}" style="left: 54%">👑</text>
+        <text class="cal-node cal-node-end {{calendarDays >= 52 ? 'lit' : ''}}" style="left: 100%">◆</text>
+      </view>
+      <view class="cal-bar"><view class="cal-fill" style="width: {{calendarDays * 100 / 52}}%"></view></view>
+    </view>
+
+    <!-- 爱吃榜 -->
+    <view class="sticker mine-stick">
+      <view class="mine-sec-row">
+        <text class="mine-sec">爱吃榜</text>
+        <text class="mine-sec-small">♥ {{mineFavorites.length}}</text>
+      </view>
       <view wx:if="{{mineFavorites.length === 0}}" class="mine-empty">还没有收藏，揭晓后点 ♥ 收藏吧</view>
       <view wx:for="{{mineFavorites}}" wx:key="name" class="mine-row"><text class="mine-row-main">{{item.emoji}} {{item.name}}</text></view>
     </view>
-    <view class="mine-card">
-      <text class="mine-sec">最近吃过</text>
+
+    <!-- 最近吃过 -->
+    <view class="sticker mine-stick">
+      <view class="mine-sec-row"><text class="mine-sec">最近吃过</text></view>
       <view wx:if="{{mineHistory.length === 0}}" class="mine-empty">还没有记录</view>
       <view wx:for="{{mineHistory}}" wx:key="date" class="mine-row">
-        <text class="mine-row-main">{{item.emoji}} {{item.name}}</text>
+        <view class="mine-row-left">
+          <text class="mine-row-main">{{item.emoji}} {{item.name}}</text>
+          <text wx:if="{{item.rarity}}" class="row-rar row-rar--{{item.rarity}}">{{item.rarityLabel}}</text>
+        </view>
         <text class="mine-row-date">{{item.dateStr}}</text>
       </view>
     </view>
-    <view class="mine-entry" hover-class="mine-entry-hover" hover-stay-time="70" bindtap="goToManage">管理菜品库 ›</view>
+
+    <!-- 底部三入口 -->
+    <view class="mine-entries">
+      <view class="mine-entry sticker-dense" hover-class="opacity-60" hover-stay-time="70" bindtap="goToManage">管理菜品库</view>
+      <view class="mine-entry sticker-dense" hover-class="opacity-60" hover-stay-time="70" bindtap="openRulesSheet">概率与规则</view>
+      <view class="mine-entry sticker-dense" hover-class="opacity-60" hover-stay-time="70" bindtap="openSettingsSheet">设置</view>
+    </view>
   </view>
 
   <!-- ============ 底部 tab ============ -->
   <view class="tabbar">
-    <view class="tab {{activeTab === 'home' ? 'on' : ''}}" bindtap="switchTab" data-tab="home"><text class="tab-ic">🎁</text>推荐</view>
-    <view class="tab {{activeTab === 'mine' ? 'on' : ''}}" bindtap="switchTab" data-tab="mine"><text class="tab-ic">♡</text>我的</view>
+    <view class="tab {{activeTab === 'home' ? 'on' : ''}}" bindtap="switchTab" data-tab="home"><text class="{{activeTab === 'home' ? 'tab-pill' : ''}}">🎰 扭蛋</text></view>
+    <view class="tab {{activeTab === 'mine' ? 'on' : ''}}" bindtap="switchTab" data-tab="mine"><text class="{{activeTab === 'mine' ? 'tab-pill' : ''}}">♥ 我的</text></view>
   </view>
 
   <!-- ===== 筛选 Sheet ===== -->
-  <view class="sheet-overlay" wx:if="{{showFilterSheet}}" bindtap="closeFilterSheet">
+  <view class="sheet-overlay" wx:if="{{showFilterSheet}}" bindtap="closeFilterSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <view class="sheet-head">
@@ -125,13 +230,13 @@
       <view class="filter-row" bindtap="openTimePicker"><text class="filter-label">时间</text><view class="filter-val {{filters.timeIdx > 0 ? 'active' : ''}}"><text>{{timeOptions[filters.timeIdx]}}</text><text class="chev">›</text></view></view>
       <view class="filter-row" bindtap="openTastePicker"><text class="filter-label">口味</text><view class="filter-val {{filters.tasteIdx > 0 ? 'active' : ''}}"><text>{{tasteOptions[filters.tasteIdx]}}</text><text class="chev">›</text></view></view>
       <view class="filter-row" bindtap="openAvoidPicker"><text class="filter-label">避免</text><view class="filter-val {{filters.avoid ? 'active' : ''}}"><text>{{filters.avoid || '未选择'}}</text><text class="chev">›</text></view></view>
-      <view class="toggle-row"><text class="filter-label">排除最近 3 天</text><view class="toggle {{excludeRecent ? 'on' : ''}}" bindtap="onToggleExclude"></view></view>
+      <view class="toggle-row" bindtap="onToggleExclude"><text class="filter-label">排除最近 3 天</text><view class="toggle {{excludeRecent ? 'on' : ''}}"></view></view>
       <view class="btn-eat sheet-apply" bindtap="closeFilterSheet">应用筛选</view>
     </view>
   </view>
 
   <!-- ===== 选择器 Sheet ===== -->
-  <view class="sheet-overlay" wx:if="{{showPickerSheet}}" bindtap="closePickerSheet">
+  <view class="sheet-overlay" wx:if="{{showPickerSheet}}" bindtap="closePickerSheet" catchtouchmove="onModalContentTap">
     <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
       <text class="sheet-title">{{pickerTitle}}</text>
@@ -144,23 +249,100 @@
     </view>
   </view>
 
-  <!-- ===== 凑一桌 Sheet ===== -->
-  <view class="sheet-overlay {{comboClosing ? 'out' : ''}}" wx:if="{{showCombo}}" bindtap="closeCombo">
-    <view class="sheet {{comboClosing ? 'out' : ''}}" catchtap="onModalContentTap">
+  <!-- ===== 设置 Sheet ===== -->
+  <view class="sheet-overlay" wx:if="{{showSettingsSheet}}" bindtap="closeSettingsSheet" catchtouchmove="onModalContentTap">
+    <view class="sheet" catchtap="onModalContentTap">
       <view class="sheet-handle"></view>
-      <text class="sheet-title">🍱 一桌好菜</text>
-      <text class="sheet-sub">为你们凑了 {{comboResult.length}} 道，荤素搭配更尽兴</text>
-      <view wx:for="{{comboResult}}" wx:key="name" class="combo-row">
-        <text class="combo-emoji">{{item.emoji}}</text>
-        <view class="combo-info">
-          <text class="combo-name">{{item.name}}</text>
-          <view class="dish-tags"><text class="tag-pill warm">{{item.category}}</text><text class="tag-pill mint">{{item.budget}}</text></view>
+      <text class="sheet-title">设置</text>
+      <view class="toggle-row" bindtap="onToggleFastReveal">
+        <text class="filter-label">快速揭晓</text>
+        <view class="toggle {{settings.fastReveal ? 'on' : ''}}"></view>
+      </view>
+      <view class="toggle-row" bindtap="onToggleReduceMotion">
+        <text class="filter-label">减少动效</text>
+        <view class="toggle {{settings.reduceMotion ? 'on' : ''}}"></view>
+      </view>
+      <view class="filter-row">
+        <text class="filter-label">纪念日 1</text>
+        <view class="filter-val {{settings.anniversaries[0] ? 'active' : ''}}">
+          <text wx:if="{{settings.anniversaries[0]}}" class="anniv-clear" catchtap="onClearAnniversary" data-index="0">清除</text>
+          <picker mode="date" data-index="0" bindchange="onAnniversaryChange">
+            <text>{{settings.anniversaries[0] || '未设置'}}</text>
+          </picker>
+          <text class="chev">›</text>
         </view>
       </view>
-      <view class="sheet-actions">
-        <view class="btn-eat" hover-class="btn-eat-hover" hover-stay-time="70" bindtap="closeCombo">就这桌了</view>
-        <view class="btn-retry" hover-class="btn-retry-hover" hover-stay-time="70" bindtap="buildCombo">↻ 换一桌</view>
+      <view class="filter-row">
+        <text class="filter-label">纪念日 2</text>
+        <view class="filter-val {{settings.anniversaries[1] ? 'active' : ''}}">
+          <text wx:if="{{settings.anniversaries[1]}}" class="anniv-clear" catchtap="onClearAnniversary" data-index="1">清除</text>
+          <picker mode="date" data-index="1" bindchange="onAnniversaryChange">
+            <text>{{settings.anniversaries[1] || '未设置'}}</text>
+          </picker>
+          <text class="chev">›</text>
+        </view>
       </view>
+      <text class="settings-note">纪念日当天锦鲤概率 ×5 🎏</text>
+    </view>
+  </view>
+
+  <!-- ===== 概率与规则 Sheet（全部如实公示） ===== -->
+  <view class="sheet-overlay" wx:if="{{showRulesSheet}}" bindtap="closeRulesSheet" catchtouchmove="onModalContentTap">
+    <view class="sheet" catchtap="onModalContentTap">
+      <view class="sheet-handle"></view>
+      <text class="sheet-title">概率与规则</text>
+      <scroll-view scroll-y class="rules-scroll">
+        <view class="rule-sec">
+          <text class="rule-h">基础概率</text>
+          <text class="rule-p">R 80% · SR 14% · SSR 5% · 锦鲤 1%</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">SSR 保底</text>
+          <text class="rule-p">每抽未出 SSR，下一抽 SSR 概率 +1%（封顶 15%）；累计 25 抽必出 SSR（硬保底）。出 SSR 或锦鲤后保底计数清零。</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">锦鲤</text>
+          <text class="rule-p">锦鲤恒定 1%，无任何保底。</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">新手见面礼</text>
+          <text class="rule-p">第 8 次抽取必出 SSR。</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">抽取配额</text>
+          <text class="rule-p">每时段最多扭 15 次，每天 3 / 9 / 15 / 21 点刷新补货。</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">饭运日历</text>
+          <text class="rule-p">每天首抽点亮一天，断签不清零。累计第 14、28 天当日首抽必出 SSR；第 52 天必出锦鲤，随后开启新一轮。</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">节日彩头</text>
+          <text class="rule-p">2 月 14 日、5 月 20 / 21 日、七夕，以及你在设置里填的纪念日当天，锦鲤概率 ×5（即 5%）。</text>
+        </view>
+        <view class="rule-sec">
+          <text class="rule-h">福签</text>
+          <text class="rule-p">连续 7 天一起决定，获得一张 🎐 福签；断签后福签清零，保底计数不受影响。</text>
+          <text class="rule-p">持有 🎐 福签时，抽到 R 自动升为 SR，并消耗一张福签。</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ===== 图鉴单菜详情 Sheet（已收各档卡，零动画） ===== -->
+  <view class="sheet-overlay" wx:if="{{showDexDetail}}" bindtap="closeDexDetail" catchtouchmove="onModalContentTap">
+    <view class="sheet" catchtap="onModalContentTap">
+      <view class="sheet-handle"></view>
+      <text class="sheet-title">{{dexDetail.emoji}} {{dexDetail.name}}</text>
+      <text class="sheet-sub">No.{{dexDetail.dexNo || '???'}} / {{dexTotal}}</text>
+      <view class="dex-detail-cards">
+        <view wx:for="{{dexDetail.cards}}" wx:key="tier" class="dex-dcard shell--{{item.shell}}">
+          <view class="dex-dcard-bar"></view>
+          <text class="dex-dcard-label">{{item.label}}</text>
+          <text class="dex-dcard-date">{{item.dateStr}}</text>
+        </view>
+      </view>
+      <view class="btn-eat sheet-apply" hover-class="btn-eat-hover" hover-stay-time="70" bindtap="closeDexDetail">关闭</view>
     </view>
   </view>
 

@@ -1,4 +1,4 @@
-/** pages/manage/manage.wxss — iOS 26 Liquid Glass **/
+/** pages/manage/manage.wxss — 多巴胺食堂贴纸风 **/
 
 /* ===== 顶部导航 ===== */
 .manage-header {
@@ -14,11 +14,9 @@
   width: 72rpx;
   height: 72rpx;
   border-radius: 50%;
-  background: var(--glass-bg-strong);
-
-
-  border: 1rpx solid var(--glass-border);
-  box-shadow: var(--shadow-card);
+  background: var(--card-bg);
+  border: 2rpx solid var(--ink);
+  box-shadow: 2rpx 2rpx 0 var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,8 +24,8 @@
   z-index: 100;
 }
 .back-btn-hover {
-  transform: scale(0.92);
-  background: var(--glass-bg-hover);
+  transform: translate(2rpx, 2rpx);
+  box-shadow: none;
 }
 .back-icon {
   font-size: 40rpx;
@@ -50,14 +48,12 @@
   padding: 0 40rpx 40rpx;
 }
 
-/* ===== 玻璃区块 ===== */
+/* ===== 贴纸区块（密集档：4rpx 墨边 + 4rpx 硬影） ===== */
 .section-glass {
-  background: var(--glass-bg);
-
-
+  background: var(--card-bg);
+  border: var(--ink-border-dense);
   border-radius: var(--radius-lg);
-  border: 1rpx solid var(--glass-border);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-sticker-dense);
   margin-bottom: 24rpx;
   overflow: hidden;
 }
@@ -66,7 +62,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 28rpx 32rpx;
-  border-bottom: 1rpx solid var(--glass-stroke);
+  border-bottom: 2rpx solid var(--separator);
 }
 .section-title {
   font-size: 28rpx;
@@ -79,9 +75,6 @@
 }
 
 /* ===== 表单 ===== */
-.form-glass {
-  padding: 24rpx 32rpx;
-}
 .form-row {
   display: flex;
   gap: 16rpx;
@@ -91,23 +84,23 @@
   flex: 1;
   font-size: 28rpx;
   color: var(--text-primary);
-  background: rgba(0,0,0,0.03);
+  background: var(--card-bg);
   padding: 20rpx 24rpx;
   border-radius: var(--radius-md);
-  border: 1rpx solid var(--glass-stroke);
+  border: 2rpx solid var(--ink);
   transition: border-color var(--transition-fast);
 }
 .form-input:focus {
-  border-color: var(--primary);
+  border-color: var(--pop-red);
 }
 .form-picker {
   flex: 1;
   font-size: 28rpx;
   color: var(--text-primary);
-  background: rgba(0,0,0,0.03);
+  background: var(--card-bg);
   padding: 20rpx 24rpx;
   border-radius: var(--radius-md);
-  border: 1rpx solid var(--glass-stroke);
+  border: 2rpx solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -131,7 +124,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 24rpx 32rpx;
-  border-bottom: 1rpx solid var(--glass-stroke);
+  border-bottom: 2rpx solid var(--separator);
 }
 .list-item:last-child {
   border-bottom: none;
@@ -158,14 +151,15 @@
 }
 .list-tag {
   font-size: 20rpx;
-  color: var(--text-tertiary);
-  background: rgba(0,0,0,0.04);
+  color: var(--text-secondary);
+  background: var(--shell-white);
+  border: 2rpx solid var(--ink);
   padding: 4rpx 12rpx;
   border-radius: var(--radius-pill);
 }
 .list-delete {
   font-size: 24rpx;
-  color: #FF3B30;
+  color: var(--pop-red);
   /* 行内文字按钮：内边距撑到 ≥88rpx 触控高度，负外边距抵消行高占位 */
   padding: 28rpx 20rpx;
   margin: -20rpx -8rpx;
@@ -191,8 +185,8 @@
   border: 3rpx solid var(--separator);
   margin: 0 auto 20rpx;
   background:
-    radial-gradient(circle at 45% 40%, var(--primary-soft) 18%, transparent 19%),
-    radial-gradient(circle at 55% 55%, var(--orange-soft) 14%, transparent 15%);
+    radial-gradient(circle at 45% 40%, rgba(255, 90, 78, 0.28) 18%, transparent 19%),
+    radial-gradient(circle at 55% 55%, rgba(255, 90, 78, 0.16) 14%, transparent 15%);
   opacity: 0.6;
 }
 .empty-text {
@@ -200,12 +194,13 @@
   color: var(--text-tertiary);
 }
 
-/* ===== 搜索栏 ===== */
+/* ===== 搜索栏（输入控件：墨边、无硬影） ===== */
 .search-bar {
   display: flex;
   align-items: center;
   gap: 12rpx;
-  background: var(--fill-subtle);
+  background: var(--card-bg);
+  border: 4rpx solid var(--ink);
   border-radius: var(--radius-md);
   padding: 16rpx 20rpx;
   margin-bottom: 16rpx;
@@ -219,61 +214,71 @@
   display: flex; align-items: center; justify-content: center;
 }
 
-/* ===== 分类筛选 chips ===== */
+/* ===== 分类筛选 chips（贴纸药丸） ===== */
 .chip-scroll { white-space: nowrap; }
 .chip-row { display: inline-flex; gap: 12rpx; padding: 4rpx 0; }
 .chip {
   display: inline-block;
   padding: 12rpx 28rpx;
   border-radius: var(--radius-pill);
-  background: var(--fill-subtle);
+  background: var(--shell-white);
+  border: 2rpx solid var(--ink);
   font-size: 24rpx;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   white-space: nowrap;
   transition: all var(--transition-fast);
 }
-.chip:focus { outline: 3rpx solid var(--primary); outline-offset: 2rpx; }
+.chip:focus { outline: 3rpx solid var(--pop-red); outline-offset: 2rpx; }
 .chip-active {
-  background: var(--primary);
+  background: var(--pop-red);
   color: #fff;
   font-weight: 600;
+  box-shadow: 2rpx 2rpx 0 var(--ink);
 }
 
 /* ===== 列表项编辑态 ===== */
 .list-item { transition: background var(--transition-fast); }
-.list-item-hover { background: var(--fill-subtle); }
-.list-item:focus { outline: 3rpx solid var(--primary); outline-offset: 2rpx; }
+.list-item-hover { background: var(--shell-white); }
+.list-item:focus { outline: 3rpx solid var(--pop-red); outline-offset: 2rpx; }
 .list-edit { font-size: 36rpx; color: var(--text-tertiary); line-height: 1; }
 .list-item-right { display: flex; align-items: center; gap: 16rpx; }
 /* 分批渲染的「显示更多」展开行：克制、可点，融入列表 */
 .list-more {
   padding: 24rpx 32rpx;
   text-align: center;
-  border-top: 1rpx solid var(--glass-stroke);
+  border-top: 2rpx solid var(--separator);
   transition: background var(--transition-fast);
 }
-.list-more-hover { background: var(--fill-subtle); }
-.list-more-text { font-size: 26rpx; color: var(--primary); font-weight: 600; }
+.list-more-hover { background: var(--shell-white); }
+.list-more-text { font-size: 26rpx; color: var(--pop-red); font-weight: 600; }
 
-/* ===== 底部 Sheet（新增/编辑菜品） ===== */
+/* ===== 底部 Sheet（新增/编辑/删除确认）：纸白底 + 墨顶边 + 墨把手 ===== */
 .sheet-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(30, 22, 34, 0.55);
   animation: fadeIn 0.25s ease both;
 }
 .sheet-content {
   position: absolute;
-  bottom: 0; left: 0; right: 0;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  box-shadow: var(--shadow-sheet);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: var(--ink-border);
+  border-radius: 40rpx 40rpx 0 0;
   animation: sheetSlideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
   overflow: hidden;
 }
 .sheet-solid-bg {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: var(--sheet-bg);
   z-index: 0;
 }
@@ -283,22 +288,30 @@
   padding: 16rpx 40rpx calc(60rpx + env(safe-area-inset-bottom));
 }
 .sheet-handle {
-  width: 96rpx; height: 6rpx;
-  background: var(--text-tertiary);
-  border-radius: 3rpx;
+  width: 72rpx; height: 8rpx;
+  background: var(--ink);
+  border-radius: var(--radius-pill);
   margin: 0 auto 32rpx;
-  opacity: 0.4;
+  opacity: 0.85;
 }
 .sheet-form-title {
   display: block;
   text-align: center;
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 34rpx;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 24rpx;
 }
-
-/* 按钮 .btn-glass* 已统一定义于全局 app.wxss（去重） */
+/* 编辑 Sheet 内「删除菜品」：红字红边幽灵钮，与保存实心红区分 */
+.btn-delete-ghost { color: var(--pop-red); border-color: var(--pop-red); }
+/* 删除确认 Sheet 的说明文字 */
+.sheet-confirm-desc {
+  display: block;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-bottom: 8rpx;
+}
 
 /* ===== 实时标签预览 ===== */
 .form-tag-preview {
@@ -311,7 +324,8 @@
 .form-tag-pill {
   font-size: 24rpx;
   color: var(--text-secondary);
-  background: var(--fill-subtle);
+  background: var(--shell-white);
+  border: 2rpx solid var(--ink);
   padding: 8rpx 18rpx;
   border-radius: var(--radius-pill);
 }

@@ -107,6 +107,25 @@ function formatDate(date, withWeekday) {
   return withWeekday ? `${WEEKDAYS[date.getDay()]} ${base}` : base
 }
 
+// 导出对照白名单：管理页判定「内置菜是否被编辑过」时逐字段比对的字段集，是 migrateFood 富 schema 中
+// 「用户可在管理页编辑 / 影响匹配与抽取」的显式子集。⚠️新增可编辑字段必须在此登记，否则导出会漏判、
+// 用户对新字段的编辑被当原版丢失；改此表须同步更新 util.test.js 的键集合快照断言（漏改即测试变红）。
+const EDITABLE_FIELDS = [
+  { key: 'name', kind: 'scalar' },
+  { key: 'emoji', kind: 'scalar' },
+  { key: 'category', kind: 'scalar' },
+  { key: 'scene', kind: 'scalar' },
+  { key: 'budget', kind: 'scalar' },
+  { key: 'time', kind: 'scalar' },
+  { key: 'canBeMeal', kind: 'scalar' },
+  { key: 'enabled', kind: 'scalar' },
+  { key: 'defaultPoolWeight', kind: 'scalar' },
+  { key: 'spicyLevel', kind: 'scalar' },
+  { key: 'tags', kind: 'array' },
+  { key: 'scenes', kind: 'array' },
+  { key: 'mealPeriods', kind: 'array' },
+]
+
 function migrateFood(food) {
   const category = normalizeCategory(food)
   const scene = LEGACY_SCENE_MAP[food.scene] || food.scene || '堂食'
@@ -114,6 +133,7 @@ function migrateFood(food) {
   const availability = normalizeAvailability(food.availability)
   return {
     _id: food._id || uid(),
+    dexNo: typeof food.dexNo === 'number' ? food.dexNo : null, // 持久图鉴编号；自建菜为 null（UI 显示 No.???）
     name: food.name || '未知食物',
     emoji: food.emoji || '🍽️',
     category,
@@ -149,11 +169,25 @@ function migrateFood(food) {
   }
 }
 
+// 判断一道菜相对其内置种子是否被编辑过（自建菜——seed 为假值——恒为 true）。
+// 逐 EDITABLE_FIELDS 比对：scalar 用 !==，array 用 (a||[]).join(',')（沿用原 manage 语义：
+// undefined/null ≡ []、对元素顺序敏感）。与 manage.js 旧内联 isCustomOrEdited 行为逐字等价。
+function isSeedEdited(food, seed) {
+  if (!seed) return true
+  return EDITABLE_FIELDS.some(({ key, kind }) =>
+    kind === 'array'
+      ? (food[key] || []).join(',') !== (seed[key] || []).join(',')
+      : food[key] !== seed[key]
+  )
+}
+
 module.exports = {
   uid,
   shuffleArray,
   formatDate,
   migrateFood,
   mergeSeedWithLocal,
-  normalizeTags
+  normalizeTags,
+  isSeedEdited,
+  EDITABLE_FIELDS
 }

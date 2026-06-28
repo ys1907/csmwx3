@@ -5,13 +5,15 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#F8F8FA",
+    "navigationBarBackgroundColor": "@navBgColor",
     "navigationBarTitleText": "到底该吃啥",
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom",
-    "backgroundColor": "#F5F5F7"
+    "backgroundColor": "@bgColor"
   },
   "darkmode": true,
+  "renderer": "webview",
+  "themeLocation": "theme.json",
   "style": "v2",
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"

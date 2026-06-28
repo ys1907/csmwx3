@@ -11,21 +11,39 @@ const {
   TIME_OPTIONS,
   TASTE_OPTIONS,
   AVOID_TAG_OPTIONS,
+  CATEGORY_OPTIONS,
+  RARITY_LABEL,
+  RARITY_ORDER,
+  DEX_MILESTONES,
 } = require('../../data/options.js')
 
 const STORAGE_FLUSH_DELAY_MS = 250
 
-// 三档揭晓动画时长（与 index.wxss 的 keyframes 总时长保持一致）
-const REVEAL_DURATION = { R: 900, SR: 1600, SSR: 2600 }
+// 四档揭晓时序权威表（ms）。WXSS 各 keyframes 的 animation-duration/delay 注释必须回指此表。
+// 结构：cranking 1400；drop 600；dim 300；wobble = 次数×550；burst 500。
+// 额外段（均已计入下方 total）：SSR +250(顿挫)；KOI +pause(假结束停顿)700 +leak(缝漏金光)500 +第4摇550。
+const REVEAL_TIMELINE = {
+  R:   { cranking: 1400, total: 1400 + 600 + 300 + 2 * 550 + 500 },          // 3900
+  SR:  { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 500 },          // 4450
+  SSR: { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 250 + 500 },    // 4700（+250 顿挫）
+  KOI: { cranking: 1400, total: 1400 + 600 + 300 + 3 * 550 + 700 + 500 + 550 + 500 }, // 6200
+}
+const SKIP_LOCK_MS = 300            // 演出前 0.3s 不可跳过（急着定饭的人能更早点跳过）
+// FAST_REVEAL_FACTOR / REDUCED_TOTAL_MS 已下沉到 data/options.js（foodLogic.revealFactor 内部读取）
 
 Page({
   data: {
     // ===== 顶层导航 =====
     activeTab: 'home',          // home=推荐(盲盒) | mine=我的
-    // ===== 盲盒状态机 =====
-    boxPhase: 'idle',           // idle=待揭晓 | revealing=动画中 | revealed=已出菜
-    revealRarity: '',           // '' | R | SR | SSR
-    auraClass: '',              // SSR 暖色光氛
+    // ===== 扭蛋状态机 =====
+    boxPhase: 'idle',            // idle | cranking | revealing | revealed | closed(打烊)
+    revealRarity: '', revealShell: '',
+    currentRarity: '', currentShell: '',     // 揭晓后定格，供卡面/分享使用
+    rarityLabel: '',
+    fastReveal: false,
+    quotaRemaining: 15, quotaRefreshText: '',
+    calendarDays: 0, fortuneTickets: 0,
+    settings: { fastReveal: false, reduceMotion: false, anniversaries: [] },
     currentResult: null,
     currentResultIsFav: false,
     resultReason: '',
@@ -51,16 +69,21 @@ Page({
     timeOptions: TIME_OPTIONS,
     tasteOptions: TASTE_OPTIONS,
     avoidOptions: AVOID_TAG_OPTIONS,
-    // ===== 凑一桌 =====
-    comboResult: [],
-    showCombo: false,
-    comboClosing: false,
     // ===== 我的 =====
     mineProfile: null,
     mineStreak: null,
     mineHistory: [],
     mineFavorites: [],
-    mineSsrDex: [],
+    mineDexCount: 0,            // 已点亮道数（标量，替代原 mineDex 大数组）
+    mineDexView: [],            // 按选中分册过滤后的网格数据
+    dexTotal: 0,                // 图鉴全集分母（initData 异步落地前的占位，防 No.X/dexTotal 渲染空白）
+    dexBooks: [],               // 分册书架：[{ cat, lit, total }]，首项恒为「全部」
+    dexBookIdx: 0,
+    dexMilestone: null,         // { current, next: {n,title}|null, earned: '' }
+    showDexDetail: false,
+    dexDetail: null,            // { name, emoji, dexNo, cards: [{tier,label,shell,dateStr}] }
+    showSettingsSheet: false,
+    showRulesSheet: false,
     // ===== 分享 =====
     shareCanvasMounted: false,
   },
@@ -92,28 +115,30 @@ Page({
       this._pendingDarkMode = null
     }
     this.resumePausedTasks()
+    this.refreshQuotaView()
   },
 
   onHide() {
     this._isPageVisible = false
     this.flushPendingWrites()
     this.pauseActiveTasks()
-    this.settleInterruptedSheets()
     this.releaseShareCanvas()
+    this.clearTimer('_dingEchoTimer')
     this.stopAudio()
   },
 
   onUnload() {
     this._isPageVisible = false
     this.flushPendingWrites()
+    this.clearTimer('_crankTimer')
     this.clearTimer('_revealTimer')
     this.clearTimer('_hapticTimer')
     this.clearTimer('_introDelayTimer')
     this.clearTimer('_introMaxTimer')
     this.clearTimer('_introFadeTimer')
-    this.clearTimer('_comboCloseTimer')
     this.clearTimer('_storageFlushTimer')
     this.clearTimer('_shareMountTimer')
+    this.clearTimer('_dingEchoTimer')
     this.releaseShareCanvas(false)
     this.stopAudio()
     if (this._dingAudio) { this._dingAudio.destroy(); this._dingAudio = null }
@@ -135,7 +160,8 @@ Page({
     }
   },
 
-  // 绘制 5:4 分享封面（500×400）：奶油底 + 白卡 + 大 emoji + 文案。复用按需挂载的 #shareCanvas。
+  // 绘制 5:4 转发封面（500×400）：有结果=多巴胺底 + 白卡 + 稀有度章；无结果=简笔扭蛋机。
+  // 复用按需挂载的 #shareCanvas，保留 3 秒超时回退（见 onShareAppMessage）。
   buildShareCover(food) {
     return new Promise((resolve, reject) => {
       if (this._shareBusy) { reject(new Error('share canvas busy')); return }
@@ -149,32 +175,63 @@ Page({
               const canvas = res[0].node
               this._shareCanvasNode = canvas
               const ctx = canvas.getContext('2d')
-              const dpr = (wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2
+              // dpr 封顶 2：高分屏 3x 下 500×400 也只画 1000×800，内存/耗时减半，肉眼无差
+              const dpr = Math.min((wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2, 2)
               const w = 500, h = 400
               canvas.width = w * dpr
               canvas.height = h * dpr
               ctx.scale(dpr, dpr)
-              ctx.fillStyle = '#FCF7F1'
+              const rarity = food ? this.data.currentRarity : ''
+              const isDark = rarity === 'KOI'
+              const pal = foodLogic.cardPalette(this.data.currentShell)
+              const ink = isDark ? '#060509' : '#2B2B2B'
+              // 页面底：多巴胺黄 / KOI 深底
+              ctx.fillStyle = isDark ? '#1E1B22' : '#FFD43D'
               ctx.fillRect(0, 0, w, h)
-              // 白色圆角卡
-              const x = 28, y = 28, rw = w - 56, rh = h - 56, r = 28
-              ctx.fillStyle = '#FFFFFF'
-              ctx.beginPath()
-              ctx.moveTo(x + r, y)
-              ctx.lineTo(x + rw - r, y); ctx.arcTo(x + rw, y, x + rw, y + rh, r)
-              ctx.lineTo(x + rw, y + rh - r); ctx.arcTo(x + rw, y + rh, x, y + rh, r)
-              ctx.lineTo(x + r, y + rh); ctx.arcTo(x, y + rh, x, y, r)
-              ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + rw, y, r)
-              ctx.closePath(); ctx.fill()
-              ctx.textAlign = 'center'
-              ctx.font = '130px sans-serif'
-              ctx.fillText(food ? food.emoji : '🎁', w / 2, 195)
-              ctx.fillStyle = '#4A3F3A'
-              ctx.font = 'bold 42px sans-serif'
-              ctx.fillText(food ? food.name : '到底该吃啥', w / 2, 280)
-              ctx.fillStyle = '#FF9466'
-              ctx.font = '24px sans-serif'
-              ctx.fillText(food ? '今天就吃这个！' : '轻触揭晓今天的命运', w / 2, 326)
+              if (food) {
+                // 居中白卡：先偏移 8px 纯黑硬投影，再卡底 + 8px 墨边
+                const cx = 70, cy = 44, cw = 360, ch = 312, cr = 20
+                ctx.fillStyle = '#000000'
+                ctx.beginPath(); this.drawRoundRect(ctx, cx + 8, cy + 8, cw, ch, cr); ctx.fill()
+                ctx.fillStyle = pal.cardBg
+                ctx.beginPath(); this.drawRoundRect(ctx, cx, cy, cw, ch, cr); ctx.fill()
+                ctx.lineWidth = 8
+                ctx.strokeStyle = ink
+                ctx.beginPath(); this.drawRoundRect(ctx, cx, cy, cw, ch, cr); ctx.stroke()
+                ctx.textAlign = 'center'
+                // 顶部小稀有度章：barFrom 圆角条 + RARITY_LABEL 白字
+                const label = RARITY_LABEL[rarity] || ''
+                if (label) {
+                  ctx.font = 'bold 22px sans-serif'
+                  const bw = Math.max(76, ctx.measureText(label).width + 40)
+                  ctx.fillStyle = pal.barFrom
+                  ctx.beginPath(); this.drawRoundRect(ctx, 250 - bw / 2, 66, bw, 36, 18); ctx.fill()
+                  ctx.fillStyle = '#FFFFFF'
+                  ctx.textBaseline = 'middle'
+                  ctx.fillText(label, 250, 84)
+                  ctx.textBaseline = 'alphabetic'
+                }
+                ctx.font = '110px sans-serif'
+                ctx.fillText(food.emoji, 250, 230)
+                ctx.fillStyle = pal.nameColor
+                ctx.font = 'bold 40px sans-serif'
+                ctx.fillText(this.fitText(ctx, food.name, 320), 250, 320)
+              } else {
+                // 无结果（idle 分享）：简笔扭蛋机三笔（白圆顶 + 白方身 + 红圆钮，全部墨边）
+                ctx.lineWidth = 6
+                ctx.strokeStyle = '#2B2B2B'
+                ctx.fillStyle = '#FFFFFF'
+                ctx.beginPath(); ctx.arc(250, 152, 62, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke()
+                ctx.beginPath(); this.drawRoundRect(ctx, 192, 152, 116, 88, 14); ctx.fill(); ctx.stroke()
+                ctx.fillStyle = '#E5484D'
+                ctx.beginPath(); ctx.arc(250, 196, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+                ctx.textAlign = 'center'
+                ctx.fillStyle = '#2B2B2B'
+                ctx.font = 'bold 36px sans-serif'
+                ctx.fillText('到底该吃啥', 250, 308)
+                ctx.font = '22px sans-serif'
+                ctx.fillText('轻触揭晓今天的命运', 250, 348)
+              }
               wx.canvasToTempFilePath({
                 canvas,
                 success: (r2) => { this.releaseShareCanvas(); resolve(r2.tempFilePath) },
@@ -202,19 +259,12 @@ Page({
     if (this._dingAudio) this._dingAudio.stop()
   },
 
-  // 后台时把正在退出的凑一桌 Sheet 收尾，避免回前台残留
-  settleInterruptedSheets() {
-    this.clearTimer('_comboCloseTimer')
-    if (this.data.comboClosing) {
-      this.setData({ showCombo: false, comboClosing: false })
-    }
-  },
-
   // 揭晓动画途中切后台：记住待揭晓内容并暂停定时器，回前台直接揭晓
   pauseActiveTasks() {
     this.stopRevealHaptics()
-    if (this.data.boxPhase === 'revealing' && this._pendingReveal) {
+    if ((this.data.boxPhase === 'cranking' || this.data.boxPhase === 'revealing') && this._pendingReveal) {
       this._pausedReveal = this._pendingReveal
+      this.clearTimer('_crankTimer')
       this.clearTimer('_revealTimer')
     }
   },
@@ -237,23 +287,28 @@ Page({
     })
   },
 
-  // 摇晃蓄力期间的连续震动脉冲（与 charge/charge2 动画时长对齐）；R 档动画太快不脉冲。
-  // 用 setTimeout 链而非 setInterval，统一走 _xxxTimer + clearTimer 约定，便于暂停/卸载清理。
+  // 分段震动计划（与 REVEAL_TIMELINE 对齐，乘以当次演出时间系数）；KOI 含假结束静默段。
   startRevealHaptics(rarity) {
     this.stopRevealHaptics()
     if (!wx.vibrateShort) return
-    const plan = rarity === 'SSR' ? { interval: 260, until: 2000 }
-      : rarity === 'SR' ? { interval: 280, until: 1100 }
-      : null
-    if (!plan) return
+    const T = REVEAL_TIMELINE[rarity]
+    if (!T) return
+    const f = this._revealFactor || 1
+    const wobbleStart = T.cranking + 600 + 300
+    const plan = []
+    const wobbles = rarity === 'R' ? 2 : 3
+    for (let i = 0; i < wobbles; i++) plan.push({ at: wobbleStart + i * 550, type: 'light' })
+    if (rarity === 'SSR') plan.push({ at: wobbleStart + 3 * 550 + 250, type: 'medium' })       // 顿挫
+    if (rarity === 'KOI') plan.push({ at: wobbleStart + 3 * 550 + 700 + 500, type: 'medium' }) // 漏光后第4摇
     const startTs = Date.now()
-    const tick = () => {
+    const next = () => {
       this._hapticTimer = null
-      if (Date.now() - startTs >= plan.until) return
-      this.vibrate('light', true)
-      this._hapticTimer = setTimeout(tick, plan.interval)
+      const elapsed = Date.now() - startTs
+      const upcoming = plan.find(s => s.at * f > elapsed)
+      if (!upcoming) return
+      this._hapticTimer = setTimeout(() => { this.vibrate(upcoming.type, true); next() }, upcoming.at * f - elapsed)
     }
-    this._hapticTimer = setTimeout(tick, plan.interval)
+    next()
   },
 
   stopRevealHaptics() {
@@ -282,11 +337,29 @@ Page({
     this._cooldownFamilyPicks = safeGet(STORAGE_KEYS.cooldownFamilyPicks, {})
     this._ssrPity = safeGet(STORAGE_KEYS.ssrPity, 0)
     this._ssrCollection = safeGet(STORAGE_KEYS.ssrCollection, [])
+    this._drawQuota = safeGet(STORAGE_KEYS.drawQuota, null)
+    this._calendar = safeGet(STORAGE_KEYS.fortuneCalendar, null)
+    this._tickets = safeGet(STORAGE_KEYS.fortuneTicket, 0)
+    this._ticketGrantDay = safeGet(STORAGE_KEYS.ticketGrantDay, '')
+    this._settings = safeGet(STORAGE_KEYS.settings, { fastReveal: false, reduceMotion: false, anniversaries: [] })
+    this._totalDraws = safeGet(STORAGE_KEYS.totalDraws, 0)
+    this._lastShell = safeGet(STORAGE_KEYS.lastShell, {})
 
-    this.setData({ headerDate: util.formatDate(new Date(), true) }, () => {
+    // 断签清签：进入应用即结算（只取「清零」分支；发放只在 onConfirmEat 真实记账时评估，
+    // 否则第 7 天发签后次日未决定前 streak 仍是 7，每次冷启动都会误发一张）
+    const grant0 = foodLogic.evaluateTicketGrant(this._history, { tickets: this._tickets, lastGrantDay: this._ticketGrantDay })
+    if (!grant0.granted && grant0.tickets !== this._tickets) { this._tickets = grant0.tickets; safeSet(STORAGE_KEYS.fortuneTicket, this._tickets) }
+
+    this.setData({ headerDate: util.formatDate(new Date(), true), settings: this._settings, dexTotal: this.dexableTotal() }, () => {
       this.updateFilterSummary()
+      this.refreshQuotaView()
       this.finishIntro()
     })
+  },
+
+  // 图鉴全集 = 可抽主结果菜数（单卡分母 No.X/dexTotal 与分册口径统一；加减菜自动跟随）
+  dexableTotal() {
+    return (this._foods || []).filter(f => f.enabled !== false && f.canBeMeal !== false).length
   },
 
   finishIntro(force) {
@@ -309,6 +382,7 @@ Page({
       this._foods = foodRepo.loadFoods(foodsData)
       this._nameIndex = null
       this._foodsRev = rev
+      this.setData({ dexTotal: this.dexableTotal() })
     }
     this._history = safeGet(STORAGE_KEYS.history, [])
     this._favorites = safeGet(STORAGE_KEYS.favorites, [])
@@ -415,26 +489,75 @@ Page({
     return foodLogic.weightedPick(pool, this.buildPrefs(), null, this.buildCtx())
   },
 
-  // ========== 盲盒揭晓（核心） ==========
+  // ========== 扭蛋揭晓（核心） ==========
+
+  refreshQuotaView() {
+    const now = Date.now()
+    const q = foodLogic.quotaState(this._drawQuota, now)
+    this._drawQuota = { windowStart: q.windowStart, used: q.used }
+    const refresh = new Date(foodLogic.nextQuotaRefresh(now))
+    this.setData({
+      quotaRemaining: q.remaining,
+      quotaRefreshText: `${refresh.getHours()}:00 补货`,
+      boxPhase: q.remaining === 0 && this.data.boxPhase === 'idle' ? 'closed' : (this.data.boxPhase === 'closed' && q.remaining > 0 ? 'idle' : this.data.boxPhase),
+    })
+  },
 
   onTapBox() {
+    // 打烊自愈：跨过刷新点后点机器即重算配额开门（refreshQuotaView 会把 closed 拨回 idle）
+    if (this.data.boxPhase === 'closed') { this.refreshQuotaView(); this.vibrate('light'); return }
     if (this.data.boxPhase !== 'idle') return
+    const now = Date.now()
+    const q = foodLogic.quotaState(this._drawQuota, now)
+    if (q.remaining <= 0) { this.refreshQuotaView(); this.vibrate('light'); return }
     const food = this.pickRandom()
     if (!food) { wx.showToast({ title: '没有符合条件的食物', icon: 'none' }); return }
-    const roll = foodLogic.rollRarityWithPity(this._ssrPity)   // 伪概率保底，与 food 无关
-    const rarity = roll.rarity
-    // 保底计数到 finishReveal 才提交：动画途中进程被杀不白扣保底
+    // 日历推进（当日首抽可能触发里程碑强制）→ 四档抽取 → 壳色
+    const cal = foodLogic.calendarOnDraw(this._calendar, now)
+    const roll = foodLogic.rollRarity4(
+      { ssrPity: this._ssrPity, totalDraws: this._totalDraws },
+      {
+        forcedRarity: cal.forcedRarity,
+        festivalKoiBoost: foodLogic.isFestival(new Date(now), (this._settings.anniversaries || [])),
+        hasTicket: (this._tickets || 0) > 0,
+      })
+    const shell = foodLogic.pickShellColor(roll.rarity, (this._lastShell || {})[roll.rarity], null)
     const isFav = (this._favorites || []).some(f => f.name === food.name)
     const resultReason = foodLogic.buildRichReason(food, this.buildCtx())
-    this._pendingReveal = { food, rarity, isFav, resultReason, pityAfter: roll.ssrPity }
-    this.setData({ boxPhase: 'revealing', revealRarity: rarity, auraClass: rarity === 'SSR' ? 'aura-SSR' : '' })
+    // 全部副作用暂存，finishReveal 才提交（动画中杀进程不丢不重）
+    this._pendingReveal = {
+      food, rarity: roll.rarity, shell, isFav, resultReason,
+      pityAfter: roll.ssrPity, usedTicket: roll.usedTicket,
+      calendarAfter: cal.record, quotaAfter: { windowStart: q.windowStart, used: q.used + 1 },
+      totalDrawsAfter: this._totalDraws + 1,
+    }
+    this._revealStartTs = now
+    // 揭晓时长系数下沉到 foodLogic.revealFactor：sessionDrawCount 传「自增前」旧值(首抽=0 不算 fast)，算完再自增。
+    const { factor, fast } = foodLogic.revealFactor(this._settings, this._sessionDrawCount || 0, REVEAL_TIMELINE[roll.rarity])
+    this._sessionDrawCount = (this._sessionDrawCount || 0) + 1
+    this._revealFactor = factor
+    this.setData({
+      boxPhase: 'cranking', revealRarity: roll.rarity, revealShell: shell,
+      rarityLabel: RARITY_LABEL[roll.rarity], fastReveal: fast,
+    })
     this.vibrate('medium')
-    this.startRevealHaptics(rarity)
+    this.startRevealHaptics(roll.rarity)
+    this.clearTimer('_crankTimer')
+    this._crankTimer = setTimeout(() => {
+      this._crankTimer = null
+      if (this.data.boxPhase === 'cranking') this.setData({ boxPhase: 'revealing' })
+    }, REVEAL_TIMELINE[roll.rarity].cranking * factor)
     this.clearTimer('_revealTimer')
-    this._revealTimer = setTimeout(() => {
-      this._revealTimer = null
-      this.finishReveal()
-    }, REVEAL_DURATION[rarity] || 900)
+    this._revealTimer = setTimeout(() => { this._revealTimer = null; this.finishReveal() },
+      (REVEAL_TIMELINE[roll.rarity].total || 3300) * factor)
+  },
+
+  // 演出期间任意点击=快进到结果（绝不取消抽取）；前 0.3s 锁定防误触
+  onSkipReveal() {
+    if (this.data.boxPhase !== 'cranking' && this.data.boxPhase !== 'revealing') return
+    if (Date.now() - (this._revealStartTs || 0) < SKIP_LOCK_MS) return
+    this.clearTimer('_crankTimer'); this.clearTimer('_revealTimer')
+    this.finishReveal()
   },
 
   finishReveal() {
@@ -443,28 +566,45 @@ Page({
     this._pendingReveal = null
     this.stopRevealHaptics()
     this._ssrPity = p.pityAfter
+    this._calendar = p.calendarAfter
+    this._drawQuota = p.quotaAfter
+    this._totalDraws = p.totalDrawsAfter
+    if (!this._lastShell) this._lastShell = {}
+    this._lastShell[p.rarity] = p.shell
+    if (p.usedTicket) { this._tickets = Math.max(0, (this._tickets || 0) - 1); this.queueStorageWrite(STORAGE_KEYS.fortuneTicket, this._tickets) }
     this.queueStorageWrite(STORAGE_KEYS.ssrPity, p.pityAfter)
+    this.queueStorageWrite(STORAGE_KEYS.fortuneCalendar, p.calendarAfter)
+    this.queueStorageWrite(STORAGE_KEYS.drawQuota, p.quotaAfter)
+    this.queueStorageWrite(STORAGE_KEYS.totalDraws, p.totalDrawsAfter)
+    this.queueStorageWrite(STORAGE_KEYS.lastShell, this._lastShell)
     this.playDing()
-    // 揭晓瞬间按稀有度给力度：SSR 重击 / SR 中击 / R 不加（点盒时已有反馈）
-    if (p.rarity === 'SSR') this.vibrate('heavy')
+    if (p.rarity === 'KOI') {
+      this.vibrate('heavy')
+      this.clearTimer('_dingEchoTimer')
+      this._dingEchoTimer = setTimeout(() => { this._dingEchoTimer = null; this.playDing() }, 280) // 第二叮错峰，同实例 stop+play 同步连调只会出一声
+    }
+    else if (p.rarity === 'SSR') this.vibrate('heavy')
     else if (p.rarity === 'SR') this.vibrate('medium')
+    this._eatLogged = false
     this.setData({
       boxPhase: 'revealed',
-      currentResult: p.food,
-      currentResultIsFav: p.isFav,
-      resultReason: p.resultReason,
-      auraClass: '',
+      currentResult: p.food, currentResultIsFav: p.isFav, resultReason: p.resultReason,
+      currentRarity: p.rarity, currentShell: p.shell, rarityLabel: RARITY_LABEL[p.rarity],
+      // 我的页两块只读数据顺手同步（福签消耗在上方分支已落 this._tickets）
+      calendarDays: (p.calendarAfter || {}).activeDays || 0,
+      fortuneTickets: this._tickets || 0,
     })
-    this.addToHistory(p.food)
-    if (p.rarity === 'SSR') this.addToSsrCollection(p.food)
+    this.addToDex(p.food, p.rarity, p.shell)   // 抽中即入册（集齐制）
+    this.refreshQuotaView()
   },
 
   onRetry() {
     this.noteRejected(this.data.currentResult)
+    this.clearTimer('_crankTimer')
     this.clearTimer('_revealTimer')
     this.stopRevealHaptics()
     this._pendingReveal = null
-    this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', auraClass: '' })
+    this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', revealShell: '', currentRarity: '', currentShell: '', rarityLabel: '' })
     const restart = () => this.onTapBox()
     if (wx.nextTick) wx.nextTick(restart)
     else setTimeout(restart, 0)
@@ -472,14 +612,31 @@ Page({
 
   onConfirmEat() {
     const { currentResult } = this.data
-    if (currentResult) wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })
+    if (!currentResult) return
+    wx.showToast({ title: `就吃 ${currentResult.name}`, icon: 'none' })   // 先弹；若下方发福签，发签 toast 顶替它展示
+    if (!this._eatLogged) {
+      this._eatLogged = true
+      this.addToHistory(currentResult, this.data.currentRarity, this.data.currentShell)   // 历史与口味画像以确认吃为准；重复点击只提示不重复记
+      const grant = foodLogic.evaluateTicketGrant(this._history, { tickets: this._tickets, lastGrantDay: this._ticketGrantDay })
+      if (grant.granted) {
+        this._tickets = grant.tickets; this._ticketGrantDay = grant.lastGrantDay
+        this.queueStorageWrite(STORAGE_KEYS.fortuneTicket, this._tickets)
+        this.queueStorageWrite(STORAGE_KEYS.ticketGrantDay, this._ticketGrantDay)
+        this.setData({ fortuneTickets: this._tickets })
+        wx.showToast({ title: '连续 7 天 · 获得 🎐 福签', icon: 'none' })
+      }
+    }
   },
 
   // ========== 历史 / 收藏 ==========
 
-  addToHistory(food) {
+  // rarity/shell 可选：扭蛋确认吃时携带稀有度与壳色（spec §9.2；旧记录无此字段，渲染处自然降级不显徽章）
+  addToHistory(food, rarity, shell) {
     if (!food) return
-    const history = [{ name: food.name, emoji: food.emoji, date: new Date().toISOString() }, ...(this._history || [])]
+    const entry = { name: food.name, emoji: food.emoji, date: new Date().toISOString() }
+    if (rarity) entry.rarity = rarity
+    if (shell) entry.shell = shell
+    const history = [entry, ...(this._history || [])]
     if (history.length > 50) history.length = 50
     this._history = history
     if (food.cooldownFamilyId) {
@@ -491,13 +648,22 @@ Page({
     this.queueStorageWrite(STORAGE_KEYS.history, history)
   },
 
-  // 抽到 SSR 记入图鉴（同名去重，存本地缓存）
-  addToSsrCollection(food) {
+  // 集齐制图鉴：抽中即入册；单位=菜×稀有度；同档重复不覆盖（首得壳色有纪念性）
+  addToDex(food, rarity, shell) {
     if (!food) return
-    const col = this._ssrCollection || []
-    if (col.some(c => c.name === food.name)) return
-    this._ssrCollection = [{ name: food.name, emoji: food.emoji, category: food.category, date: new Date().toISOString() }, ...col]
-    this.queueStorageWrite(STORAGE_KEYS.ssrCollection, this._ssrCollection)
+    const col = (this._ssrCollection || []).slice()
+    let entry = col.find(c => c && c.name === food.name)
+    if (!entry) {
+      entry = { name: food.name, emoji: food.emoji, category: food.category, dexNo: food.dexNo ?? null, tiers: {} }
+      col.unshift(entry)
+    }
+    if (entry.dexNo == null && food.dexNo != null) entry.dexNo = food.dexNo
+    if (!entry.tiers) entry.tiers = {}
+    if (!entry.tiers[rarity]) {
+      entry.tiers = { ...entry.tiers, [rarity]: { date: new Date().toISOString(), shell } }
+      this._ssrCollection = col
+      this.queueStorageWrite(STORAGE_KEYS.ssrCollection, col)
+    }
   },
 
   onToggleFav() {
@@ -513,32 +679,54 @@ Page({
     safeSet(STORAGE_KEYS.favorites, newFavorites)
   },
 
-  // ========== 凑一桌 ==========
+  // ========== 设置 / 规则 ==========
 
-  buildCombo() {
-    // 放宽「可成餐」限制：配菜/汤品可作为第 2、3 道入选（buildMealCombo 保证至少一道正餐）
-    const filtered = this.getFilteredFoods({ requireMeal: false })
-    if (filtered.length === 0) { wx.showToast({ title: '没有符合条件的食物', icon: 'none' }); return }
-    this.clearTimer('_comboCloseTimer')
-    this.setData({
-      comboResult: foodLogic.buildMealCombo(filtered, 3),
-      showCombo: true,
-      comboClosing: false,
-    })
-    this.vibrate('light')
+  saveSettings(patch) {
+    this._settings = { ...this._settings, ...patch }
+    safeSet(STORAGE_KEYS.settings, this._settings)
+    this.setData({ settings: this._settings })
   },
 
-  closeCombo() {
-    if (this.data.comboClosing) return
-    this.clearTimer('_comboCloseTimer')
-    this.setData({ comboClosing: true })
-    this._comboCloseTimer = setTimeout(() => {
-      this._comboCloseTimer = null
-      this.setData({ showCombo: false, comboClosing: false })
-    }, 220)
+  openSettingsSheet() { this.setData({ showSettingsSheet: true }) },
+  closeSettingsSheet() { this.setData({ showSettingsSheet: false }) },
+  openRulesSheet() { this.setData({ showRulesSheet: true }) },
+  closeRulesSheet() { this.setData({ showRulesSheet: false }) },
+
+  onToggleFastReveal() { this.saveSettings({ fastReveal: !this._settings.fastReveal }) },
+  onToggleReduceMotion() { this.saveSettings({ reduceMotion: !this._settings.reduceMotion }) },
+
+  // 纪念日固定两槽：picker 返回 'YYYY-MM-DD'，只存 'MM-DD'（isFestival 按 MM-DD 比对）
+  _annivSlots() {
+    const cur = this._settings.anniversaries || []
+    return [cur[0] || '', cur[1] || '']
+  },
+  onAnniversaryChange(e) {
+    const idx = Number(e.currentTarget.dataset.index) === 1 ? 1 : 0
+    const mmdd = String(e.detail.value || '').slice(5)
+    if (!/^\d{2}-\d{2}$/.test(mmdd)) return
+    const list = this._annivSlots()
+    list[idx] = mmdd
+    this.saveSettings({ anniversaries: list })
+  },
+  onClearAnniversary(e) {
+    const idx = Number(e.currentTarget.dataset.index) === 1 ? 1 : 0
+    const list = this._annivSlots()
+    list[idx] = ''
+    this.saveSettings({ anniversaries: list })
   },
 
   onModalContentTap() {},
+
+  // 复制当前菜名，方便去外卖/搜索 App 自己粘贴（无后端，做不了真跳转）
+  onCopyName() {
+    const name = this.data.currentResult && this.data.currentResult.name
+    if (!name) return
+    this.vibrate('light')
+    wx.setClipboardData({
+      data: name,
+      success: () => wx.showToast({ title: `已复制「${name}」`, icon: 'none' }),
+    })
+  },
 
   // ========== 我的 tab ==========
 
@@ -546,18 +734,65 @@ Page({
     const tab = e.currentTarget.dataset.tab
     if (tab === 'mine') {
       const history = this._history || []
+      const dex = foodLogic.buildDexView(this._ssrCollection || [], RARITY_ORDER)
+      this._mineDex = dex   // 实例属性：onSelectDexBook/openDexDetail 依赖，保留（与 data.mineDex 是两回事）
+      const dexBooks = foodLogic.buildDexBooks(dex, this._foods || [], CATEGORY_OPTIONS)
+      const cal = this._calendar || { activeDays: 0 }
       this.setData({
         activeTab: 'mine',
+        dexBooks,
+        dexBookIdx: 0,           // 每次进「我的」回到「全部」册
+        mineDexView: dex,
+        mineDexCount: dex.length,   // 标量计数，替代原 mineDex 大数组传输
+        dexMilestone: foodLogic.dexMilestone(dex.length, DEX_MILESTONES),
         mineProfile: foodLogic.buildTasteProfile(history, this._favorites || [], this._foods || []),
         mineStreak: foodLogic.computeStreak(history, Date.now()),
-        mineHistory: history.slice(0, 20).map(h => ({ ...h, dateStr: h.date ? util.formatDate(new Date(h.date)) : '' })),
+        // rarityLabel 在此预映射：KOI 等枚举值不直出 WXML（界面显示「锦鲤」）
+        mineHistory: history.slice(0, 20).map(h => ({
+          ...h,
+          dateStr: h.date ? util.formatDate(new Date(h.date)) : '',
+          rarityLabel: h.rarity ? (RARITY_LABEL[h.rarity] || h.rarity) : '',
+        })),
         mineFavorites: this._favorites || [],
-        mineSsrDex: (this._ssrCollection || []).map(c => ({ ...c, dateStr: c.date ? util.formatDate(new Date(c.date)) : '' })),
+        calendarDays: cal.activeDays || 0,
+        fortuneTickets: this._tickets || 0,
       })
     } else {
       this.setData({ activeTab: 'home' })
     }
   },
+
+  // 分册书架：切换分册 → 网格只看该 category（首项「全部」不过滤）
+  onSelectDexBook(e) {
+    const idx = Number(e.currentTarget.dataset.index) || 0
+    const books = this.data.dexBooks || []
+    if (idx < 0 || idx >= books.length) return
+    const all = this._mineDex || []
+    this.setData({
+      dexBookIdx: idx,
+      mineDexView: idx === 0 ? all : all.filter(d => d.category === books[idx].cat),
+    })
+  },
+
+  // 单菜详情：点迷你卡查看已收各档卡（按 R→KOI 稳定档位序）
+  openDexDetail(e) {
+    const name = e.currentTarget.dataset.name
+    const entry = (this._ssrCollection || []).find(c => c && typeof c === 'object' && c.name === name)
+    if (!entry) return
+    const tiers = entry.tiers || {}
+    const cards = RARITY_ORDER.filter(t => t in tiers).map(t => ({
+      tier: t,
+      label: RARITY_LABEL[t] || t,
+      shell: (tiers[t] || {}).shell || 'milk',
+      dateStr: (tiers[t] || {}).date ? util.formatDate(new Date(tiers[t].date)) : '',
+    }))
+    this.setData({
+      showDexDetail: true,
+      dexDetail: { name: entry.name, emoji: entry.emoji, dexNo: entry.dexNo, cards },
+    })
+  },
+
+  closeDexDetail() { this.setData({ showDexDetail: false }) },
 
   goToManage() {
     wx.navigateTo({ url: '/pages/manage/manage' })
@@ -581,14 +816,16 @@ Page({
   applyFilterChange() {
     if (this._rejected) this._rejected.clear()
     this.invalidateCache()
-    // 换筛选 = 新语境，回到盲盒待揭晓
+    // 换筛选 = 新语境，回到扭蛋待揭晓
     if (this.data.boxPhase !== 'idle') {
+      this.clearTimer('_crankTimer')
       this.clearTimer('_revealTimer')
       this.stopRevealHaptics()
       this._pendingReveal = null
-      this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', auraClass: '' })
+      this.setData({ boxPhase: 'idle', currentResult: null, revealRarity: '', revealShell: '', currentRarity: '', currentShell: '', rarityLabel: '' })
     }
     this.updateFilterSummary()
+    this.refreshQuotaView()
   },
 
   onSceneChange(e) { this.setData({ 'filters.sceneIdx': e.detail.value }, () => this.applyFilterChange()) },
@@ -604,7 +841,7 @@ Page({
     }, () => this.applyFilterChange())
   },
 
-  openFilterSheet() { this.setData({ showFilterSheet: true, showCombo: false }) },
+  openFilterSheet() { this.setData({ showFilterSheet: true }) },
   closeFilterSheet() { this.setData({ showFilterSheet: false }) },
   onResetFromSheet() { this.resetFilters(); this.closeFilterSheet() },
 
@@ -658,6 +895,38 @@ Page({
     })
   },
 
+  // ===== 公共绘制工具（buildShareCover / drawShareCard 两路径共用） =====
+
+  // 圆角矩形 path（只描路径，beginPath/fill/stroke 由调用方控制）
+  drawRoundRect(c, x, y, rw, rh, r) {
+    if (rw < 2 * r) r = rw / 2
+    if (rh < 2 * r) r = rh / 2
+    c.moveTo(x + r, y)
+    c.lineTo(x + rw - r, y); c.arcTo(x + rw, y, x + rw, y + rh, r)
+    c.lineTo(x + rw, y + rh - r); c.arcTo(x + rw, y + rh, x, y + rh, r)
+    c.lineTo(x + r, y + rh); c.arcTo(x, y + rh, x, y, r)
+    c.lineTo(x, y + r); c.arcTo(x, y, x + rw, y, r)
+    c.closePath()
+  },
+
+  // 放射线：不依赖 conic 渐变 API（兼容性参差），单 path 拼扇形（24 楔，交替填充）
+  drawRays(ctx, cx, cy, radius, color) {
+    ctx.save(); ctx.beginPath()
+    for (let i = 0; i < 24; i += 2) {
+      const a0 = (i * 15) * Math.PI / 180, a1 = ((i + 1) * 15) * Math.PI / 180
+      ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, a0, a1)
+    }
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore()
+  },
+
+  // 文本按可用宽度截断（超出补 …）；依赖调用前已设好 ctx.font
+  fitText(ctx, text, maxWidth) {
+    let t = String(text || '')
+    if (ctx.measureText(t).width <= maxWidth) return t
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1)
+    return t + '…'
+  },
+
   drawShareCard(currentResult, requestId) {
     if (!this._isPageVisible || requestId !== this._shareRequestId) return
     const query = wx.createSelectorQuery()
@@ -672,41 +941,190 @@ Page({
         const canvas = res[0].node
         this._shareCanvasNode = canvas
         const ctx = canvas.getContext('2d')
-        const dpr = (wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2
+        // dpr 封顶 2：600×800 在 3x 屏要画 1800×2400，内存压力大且收益肉眼不可见
+        const dpr = Math.min((wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2, 2)
         const w = 600, h = 800
         canvas.width = w * dpr
         canvas.height = h * dpr
         ctx.scale(dpr, dpr)
-        const drawRoundRect = function(c, x, y, rw, rh, r) {
-          if (rw < 2 * r) r = rw / 2
-          if (rh < 2 * r) r = rh / 2
-          c.moveTo(x + r, y)
-          c.lineTo(x + rw - r, y); c.arcTo(x + rw, y, x + rw, y + rh, r)
-          c.lineTo(x + rw, y + rh - r); c.arcTo(x + rw, y + rh, x, y + rh, r)
-          c.lineTo(x + r, y + rh); c.arcTo(x, y + rh, x, y, r)
-          c.lineTo(x, y + r); c.arcTo(x, y, x + rw, y, r)
-          c.closePath()
-        }
-        ctx.fillStyle = '#FCF7F1'
+
+        // ===== TCG 五段式卡面：页面底 / 卡体 / 顶条 / 艺术窗 / 文字区 =====
+        const rarity = this.data.currentRarity || 'R'
+        const shell = this.data.currentShell
+        const pal = foodLogic.cardPalette(shell)
+        const isDark = rarity === 'KOI'                       // blackdia 暗卡
+        const isSSR = shell === 'ice' || shell === 'goldia'
+        const ink = isDark ? '#060509' : '#2B2B2B'            // 墨边
+        const subColor = isDark ? '#7E8BB4' : '#8A7A6E'       // 次要文字
+        const pillInk = isDark ? '#F4F2FF' : '#2B2B2B'        // 暗卡上墨色不可见，药丸提亮一档
+        const CARD = { x: 40, y: 40, w: 520, h: 720, r: 24 }
+        const BAR_BOTTOM = 124, ART_BOTTOM = 420
+
+        // 1. 页面底：多巴胺黄 / KOI 深底
+        ctx.fillStyle = isDark ? '#1E1B22' : '#FFD43D'
         ctx.fillRect(0, 0, w, h)
-        ctx.fillStyle = '#fff'
-        ctx.beginPath(); drawRoundRect(ctx, 40, 40, w - 80, h - 80, 32); ctx.fill()
-        ctx.strokeStyle = '#FF9466'
-        ctx.lineWidth = 4
-        ctx.beginPath(); ctx.moveTo(w / 2 - 60, 120); ctx.lineTo(w / 2 + 60, 120); ctx.stroke()
-        ctx.font = '120px sans-serif'; ctx.textAlign = 'center'
-        ctx.fillText(currentResult.emoji, w / 2, 280)
-        ctx.fillStyle = '#4A3F3A'; ctx.font = 'bold 48px sans-serif'
-        ctx.fillText(currentResult.name, w / 2, 380)
-        ctx.fillStyle = '#9B8D85'; ctx.font = '28px sans-serif'
-        ctx.fillText(`${currentResult.category} · ${currentResult.scene} · ${currentResult.budget}`, w / 2, 440)
-        ctx.fillStyle = '#B8ADA3'; ctx.font = '24px sans-serif'
-        ctx.fillText('今天这顿，交给运气', w / 2, 520)
-        ctx.fillText('到底该吃啥', w / 2, 560)
-        ctx.fillStyle = '#FBEAF1'
-        ctx.beginPath(); ctx.arc(w / 2, 660, 50, 0, Math.PI * 2); ctx.fill()
-        ctx.fillStyle = '#B8ADA3'; ctx.font = '20px sans-serif'
-        ctx.fillText('扫码一起决定', w / 2, 740)
+
+        // 2. 卡体：先偏移 12px 纯黑硬投影，再卡底（8px 墨边最后压在所有内容上）
+        ctx.fillStyle = '#000000'
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x + 12, CARD.y + 12, CARD.w, CARD.h, CARD.r); ctx.fill()
+        ctx.fillStyle = pal.cardBg
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.fill()
+
+        // 卡内填充统一裁剪进卡体圆角，顶条/艺术窗的方角不外溢
+        ctx.save()
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.clip()
+
+        // 3. 顶条：稀有度渐变 + 底部 3px 墨线；左 RARITY_LABEL，右图鉴编号
+        const barGrad = ctx.createLinearGradient(CARD.x, CARD.y, CARD.x + CARD.w, BAR_BOTTOM)
+        barGrad.addColorStop(0, pal.barFrom); barGrad.addColorStop(1, pal.barTo)
+        ctx.fillStyle = barGrad
+        ctx.fillRect(CARD.x, CARD.y, CARD.w, BAR_BOTTOM - CARD.y)
+        ctx.fillStyle = ink
+        ctx.fillRect(CARD.x, BAR_BOTTOM - 3, CARD.w, 3)
+        ctx.textBaseline = 'middle'
+        ctx.textAlign = 'left'
+        ctx.font = 'bold 40px sans-serif'
+        const rarityText = RARITY_LABEL[rarity] || rarity
+        ctx.fillStyle = '#FFFFFF'
+        ctx.fillText(rarityText, 68, 82)
+        if (!isDark) {           // 亮卡浅色顶条上白字加 1px 深描边保对比
+          ctx.lineWidth = 1
+          ctx.strokeStyle = '#2B2B2B'
+          ctx.strokeText(rarityText, 68, 82)
+        }
+        ctx.textAlign = 'right'
+        ctx.font = '24px sans-serif'
+        ctx.fillStyle = '#FFFFFF'
+        ctx.fillText(`No.${currentResult.dexNo || '???'} / 520`, 532, 84)
+
+        // 4. 艺术窗：artBg + 放射线 + 椭圆投影 + 大 emoji（投影先画）
+        ctx.fillStyle = pal.artBg
+        ctx.fillRect(CARD.x, BAR_BOTTOM, CARD.w, ART_BOTTOM - BAR_BOTTOM)
+        ctx.save()
+        ctx.beginPath(); ctx.rect(CARD.x, BAR_BOTTOM, CARD.w, ART_BOTTOM - BAR_BOTTOM); ctx.clip()
+        this.drawRays(ctx, 300, 290, 280, pal.rayColor)
+        ctx.beginPath()
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(0,0,0,0.16)'
+        ctx.ellipse(300, 380, 90, 16, 0, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'alphabetic'
+        ctx.font = '160px sans-serif'
+        ctx.fillText(currentResult.emoji, 300, 300)
+
+        // 5. SSR（ice/goldia）叠层：45° 虹彩罩 + 固定白高光斜带 + 旋转皇冠
+        if (isSSR) {
+          const iri = ctx.createLinearGradient(CARD.x, BAR_BOTTOM, CARD.x + CARD.w, ART_BOTTOM)
+          iri.addColorStop(0, 'rgba(96,216,255,0.18)')
+          iri.addColorStop(0.5, 'rgba(255,128,190,0.18)')
+          iri.addColorStop(1, 'rgba(255,214,82,0.18)')
+          ctx.fillStyle = iri
+          ctx.fillRect(CARD.x, BAR_BOTTOM, CARD.w, ART_BOTTOM - BAR_BOTTOM)
+          ctx.save()
+          ctx.translate(300, 272); ctx.rotate(-Math.PI / 4)
+          ctx.fillStyle = 'rgba(255,255,255,0.5)'
+          ctx.fillRect(-320, -14, 640, 28)
+          ctx.restore()
+          ctx.save()
+          ctx.translate(430, 180); ctx.rotate(12 * Math.PI / 180)
+          ctx.font = '36px sans-serif'
+          ctx.fillText('👑', 0, 0)
+          ctx.restore()
+        }
+
+        // 6. KOI 叠层：四道火彩斜带 + 🎏（棱镜双层边在卡边最后画）
+        if (isDark) {
+          const flames = [
+            { x: 210, y: 230, rot: -38, c: '255,60,110' },   // #FF3C6E
+            { x: 330, y: 200, rot: -52, c: '255,210,60' },   // #FFD23C
+            { x: 270, y: 330, rot: -30, c: '90,255,190' },   // #5AFFBE
+            { x: 400, y: 290, rot: -58, c: '110,170,255' },  // #6EAAFF
+          ]
+          flames.forEach((f) => {
+            ctx.save()
+            ctx.translate(f.x, f.y); ctx.rotate(f.rot * Math.PI / 180)
+            const g = ctx.createLinearGradient(-170, 0, 170, 0)
+            g.addColorStop(0, `rgba(${f.c},0)`)
+            g.addColorStop(0.5, `rgba(${f.c},0.5)`)
+            g.addColorStop(1, `rgba(${f.c},0)`)
+            ctx.fillStyle = g
+            ctx.fillRect(-170, -10, 340, 20)
+            ctx.restore()
+          })
+          ctx.font = '32px sans-serif'
+          ctx.fillText('🎏', 470, 170)
+        }
+        ctx.restore()   // 退出艺术窗 clip
+        ctx.fillStyle = ink
+        ctx.fillRect(CARD.x, ART_BOTTOM - 3, CARD.w, 3)
+        ctx.restore()   // 退出卡体 clip
+
+        // 7. 菜名 + 推荐理由
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'alphabetic'
+        ctx.fillStyle = pal.nameColor
+        ctx.font = 'bold 52px sans-serif'
+        ctx.fillText(this.fitText(ctx, currentResult.name, 460), 300, 500)
+        if (this.data.resultReason) {
+          ctx.fillStyle = subColor
+          ctx.font = '24px sans-serif'
+          ctx.fillText(this.fitText(ctx, this.data.resultReason, 460), 300, 550)
+        }
+
+        // 8. 属性章：时间/场景两枚圆角药丸，水平居中于 y=600（time 映射与 wxml 屏显一致）
+        ctx.font = '22px sans-serif'
+        const timeLabel = currentResult.time ? (currentResult.time === '快' ? '约 15 分钟' : '约 30 分钟') : ''
+        const pills = [timeLabel, currentResult.scene].filter(Boolean)
+        if (pills.length) {
+          const pillH = 44, pillGap = 16, pillPad = 22
+          const widths = pills.map((t) => ctx.measureText(t).width + pillPad * 2)
+          let px = 300 - (widths.reduce((a, b) => a + b, 0) + pillGap * (pills.length - 1)) / 2
+          pills.forEach((t, i) => {
+            ctx.beginPath(); this.drawRoundRect(ctx, px, 600 - pillH / 2, widths[i], pillH, pillH / 2)
+            ctx.lineWidth = 2
+            ctx.strokeStyle = isDark ? 'rgba(244,242,255,0.55)' : '#2B2B2B'
+            ctx.stroke()
+            ctx.fillStyle = pillInk
+            ctx.textBaseline = 'middle'
+            ctx.fillText(t, px + widths[i] / 2, 600)
+            px += widths[i] + pillGap
+          })
+        }
+
+        // 9. 卡脚：左「今日饭运」右日期 + 二维码占位圆 + 扫码文案（配色 token 化）
+        ctx.font = '20px sans-serif'
+        ctx.textBaseline = 'alphabetic'
+        ctx.fillStyle = subColor
+        ctx.textAlign = 'left'
+        ctx.fillText('今日饭运', 76, 700)
+        ctx.textAlign = 'right'
+        ctx.fillText(util.formatDate(new Date()), 524, 700)
+        ctx.textAlign = 'center'
+        ctx.beginPath()
+        ctx.fillStyle = isDark ? 'rgba(126,139,180,0.35)' : 'rgba(138,122,110,0.25)'
+        ctx.arc(216, 733, 14, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.fillStyle = subColor
+        ctx.fillText('扫码一起决定', 320, 740)
+
+        // 卡体 8px 墨边压顶；KOI 再叠棱镜双层边
+        ctx.lineWidth = 8
+        ctx.strokeStyle = ink
+        ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.stroke()
+        if (isDark) {
+          const prism = ctx.createLinearGradient(CARD.x, CARD.y, CARD.x + CARD.w, CARD.y + CARD.h)
+          prism.addColorStop(0, '#FF4D6D'); prism.addColorStop(0.34, '#FFD23D')
+          prism.addColorStop(0.67, '#4DC9FF'); prism.addColorStop(1, '#B86BFF')
+          ctx.lineWidth = 6
+          ctx.strokeStyle = prism
+          ctx.beginPath(); this.drawRoundRect(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.stroke()
+          ctx.save()
+          ctx.lineWidth = 2
+          ctx.strokeStyle = '#E5484D'
+          ctx.setLineDash([18, 10])
+          ctx.beginPath(); this.drawRoundRect(ctx, CARD.x + 12, CARD.y + 12, CARD.w - 24, CARD.h - 24, CARD.r - 8); ctx.stroke()
+          ctx.restore()
+        }
         wx.canvasToTempFilePath({
           canvas: canvas,
           success: (res) => {

@@ -58,6 +58,11 @@ function withIndexPage(run) {
   const context = {
     scale() {}, fillRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
     arcTo() {}, closePath() {}, fill() {}, stroke() {}, fillText() {}, arc() {},
+    // T16 TCG 卡面重绘新增依赖的 canvas 2d API
+    save() {}, restore() {}, clip() {}, rect() {}, translate() {}, rotate() {},
+    ellipse() {}, setLineDash() {}, strokeText() {},
+    measureText: text => ({ width: String(text).length * 12 }),
+    createLinearGradient: () => ({ addColorStop() {} }),
   }
   const share = {
     selectorCount: 0, exports: [], saves: [],
@@ -128,15 +133,16 @@ function withIndexPage(run) {
   }
 }
 
-// ===== 盲盒生命周期 =====
+// ===== 扭蛋生命周期 =====
 
-test('index lifecycle: 盲盒揭晓途中隐藏，返回前台直接揭晓', () => {
+test('index lifecycle: 扭蛋揭晓途中隐藏，返回前台直接揭晓', () => {
   withIndexPage(({ page }) => {
     page.onTapBox()
-    assert.strictEqual(page.data.boxPhase, 'revealing')
+    assert.strictEqual(page.data.boxPhase, 'cranking')  // 新状态机：揭晓先经 cranking 蓄力段
     assert.ok(page._pendingReveal)
     page.onHide()
     assert.ok(page._pausedReveal)
+    assert.strictEqual(page._crankTimer, null)
     assert.strictEqual(page._revealTimer, null)
     page.onShow()
     assert.strictEqual(page.data.boxPhase, 'revealed')
@@ -162,23 +168,27 @@ test('index lifecycle: 换一个回到盒子并立即重抽', () => {
     timers.run(page._revealTimer)
     assert.strictEqual(page.data.boxPhase, 'revealed')
     const first = page.data.currentResult.name
-    page.onRetry()  // nextTick 同步重抽 → 再次进入 revealing
-    assert.strictEqual(page.data.boxPhase, 'revealing')
+    page.onRetry()  // nextTick 同步重抽 → 再次进入 cranking 蓄力段
+    assert.strictEqual(page.data.boxPhase, 'cranking')
     assert.ok(page._rejected.has(first), '被换掉的菜进入会话级拒绝集')
   })
 })
 
 // ===== 通用基础设施 =====
 
-test('index storage: 揭晓写历史走延迟队列，flush 后合并落盘', () => {
+test('index storage: 揭晓与确认吃走延迟队列，flush 后合并落盘', () => {
   withIndexPage(({ page, timers, storageWrites }) => {
     page.flushPendingWrites()
     storageWrites.length = 0
     page.onTapBox()
-    timers.run(page._revealTimer)  // finishReveal → addToHistory → queueStorageWrite（延迟）
+    timers.run(page._revealTimer)  // finishReveal → 保底/配额/日历/图鉴 queueStorageWrite（延迟）
     assert.strictEqual(storageWrites.length, 0, '揭晓不立即写盘')
+    page.onConfirmEat()            // 历史与口味画像以确认吃为准，同走延迟队列
+    assert.strictEqual(storageWrites.length, 0, '确认吃不立即写盘')
     page.flushPendingWrites()
     assert.ok(storageWrites.includes(STORAGE_KEYS.history), 'flush 后历史落盘')
+    assert.ok(storageWrites.includes(STORAGE_KEYS.drawQuota), 'flush 后配额落盘')
+    assert.ok(storageWrites.includes(STORAGE_KEYS.ssrCollection), 'flush 后图鉴落盘')
   })
 })
 
@@ -233,6 +243,49 @@ test('index share: 分享画布按需挂载，重复点击不会并行导出', (
     assert.strictEqual(page._shareBusy, false)
     assert.strictEqual(share.canvas.width, 1)
     assert.strictEqual(share.saves.length, 1)
+  })
+})
+
+// ===== 修复验证：Fix 1~3 =====
+
+test('index lifecycle: cranking→revealing 转换', () => {
+  withIndexPage(({ page, timers }) => {
+    page.onTapBox()
+    assert.strictEqual(page.data.boxPhase, 'cranking')
+    assert.ok(page._pendingReveal, '_pendingReveal 已暂存')
+    const crankId = page._crankTimer
+    assert.ok(crankId, '_crankTimer 已注册')
+    timers.run(crankId)
+    assert.strictEqual(page.data.boxPhase, 'revealing', 'cranking 定时器触发后应进入 revealing')
+    assert.strictEqual(page._crankTimer, null, '_crankTimer 执行后应置 null')
+  })
+})
+
+test('index lifecycle: onSkipReveal 锁定期内无效，锁定期后快进到 revealed', () => {
+  withIndexPage(({ page, timers }) => {
+    page.onTapBox()
+    assert.strictEqual(page.data.boxPhase, 'cranking')
+    // 锁定期内：_revealStartTs 刚设，跳过无效
+    page.onSkipReveal()
+    assert.strictEqual(page.data.boxPhase, 'cranking', '锁定期内 onSkipReveal 不应生效')
+    // 模拟已过锁定期（601ms 前开始）
+    page._revealStartTs = Date.now() - 601
+    page.onSkipReveal()
+    assert.strictEqual(page.data.boxPhase, 'revealed', '锁定期后 onSkipReveal 应快进到 revealed')
+    assert.strictEqual(page._crankTimer, null, '_crankTimer 应已清空')
+    assert.strictEqual(page._revealTimer, null, '_revealTimer 应已清空')
+  })
+})
+
+test('index lifecycle: 配额耗尽时 onTapBox 不进入 cranking', () => {
+  withIndexPage(({ page }) => {
+    const foodLogic = require('../utils/foodLogic.js')
+    const now = Date.now()
+    const windowStart = foodLogic.quotaState(null, now).windowStart
+    page._drawQuota = { windowStart, used: 15 }
+    page.onTapBox()
+    assert.notStrictEqual(page.data.boxPhase, 'cranking', '配额耗尽时不应进入 cranking')
+    assert.ok(!page._pendingReveal, '配额耗尽时不应有 _pendingReveal')
   })
 })
 

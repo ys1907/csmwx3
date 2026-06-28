@@ -24,3 +24,9 @@ Thumbs.db
 
 # ChatGPT 生成的设计草图（根目录，未参与打包，避免误传与超 2MB 主包）
 ChatGPT Image*.png
+
+# 一次性数据治理脚本的大体量中间产物/留档（约 1MB；运行时与打包均不依赖，仅供脚本回溯，
+# 物理文件保留在磁盘但不入仓，避免每次克隆白白增重）
+scripts/foods.meta.json
+scripts/rebuild_verdict.json
+scripts/review_data.json

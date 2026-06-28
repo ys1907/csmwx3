@@ -47,7 +47,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d684f5680833224d",
@@ -95,7 +96,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "5829b9d8d38ad55d",
@@ -143,7 +145,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d48baac7716e9829",
@@ -194,7 +197,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 120
   },
   {
     "_id": "0ee6655080151e28",
@@ -247,7 +251,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 88
   },
   {
     "_id": "19f5c1edd889b7bb",
@@ -302,7 +307,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 62
   },
   {
     "_id": "f25ead59e337f22e",
@@ -355,7 +361,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "8d8bc6887a39990b",
@@ -408,7 +415,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "a649a1e75815d047",
@@ -461,7 +469,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 63
   },
   {
     "_id": "8a2610c2eb026b84",
@@ -511,7 +520,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "fdbab8c51b4139be",
@@ -562,7 +572,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "9f7d05d7f8ab0a0f",
@@ -612,7 +623,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "33cc69d95fb0d2f1",
@@ -643,7 +655,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -666,7 +678,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b99cc2d1300ae2b1",
@@ -718,7 +731,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f4454232fd1f247d",
@@ -771,7 +785,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "86f8080549774dce",
@@ -823,7 +838,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "384299f69d69ae72",
@@ -854,7 +870,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -883,7 +899,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c5fbfd6f1d846e07",
@@ -913,7 +930,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -933,7 +950,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4173f214fe3ddc8a",
@@ -988,7 +1006,8 @@ module.exports = [
     ],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": 121
   },
   {
     "_id": "4d1e58e630627195",
@@ -1037,7 +1056,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e4da4047b7ec7ad0",
@@ -1083,7 +1103,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0912ed1fb121986e",
@@ -1130,7 +1151,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "97dd71ce3885c91a",
@@ -1176,7 +1198,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e5943f62918e856a",
@@ -1205,7 +1228,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 3,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1230,7 +1253,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d63c5cb0ee03b380",
@@ -1279,7 +1303,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "26f4b786e173982d",
@@ -1331,7 +1356,8 @@ module.exports = [
     ],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "dd86918ad3fb5ea3",
@@ -1379,7 +1405,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0b3883e93d9bd645",
@@ -1409,7 +1436,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.2,
     "equivalentGroupId": null,
@@ -1436,7 +1463,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "9015d2387a5d18ff",
@@ -1465,7 +1493,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1485,7 +1513,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "bc195a9a8dc6338a",
@@ -1538,7 +1567,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "575f9ac24f904a9f",
@@ -1568,7 +1598,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1590,7 +1620,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "75c065dc1a3d14e5",
@@ -1620,7 +1651,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1642,7 +1673,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "822dd1dad5bbe71a",
@@ -1687,7 +1719,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "780e87012cc52387",
@@ -1718,7 +1751,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -1744,7 +1777,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "d73ef8cda623ba47",
@@ -1796,7 +1830,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "1dac3ed82a101af7",
@@ -1858,7 +1893,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 97
   },
   {
     "_id": "b96b1375e5c44119",
@@ -1914,7 +1950,8 @@ module.exports = [
     ],
     "allergenTags": [
       "乳制品"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "e78dc908eda1cabf",
@@ -1961,7 +1998,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4d55a290d43ed053",
@@ -1991,7 +2029,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2014,7 +2052,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "714c803fd663ffd2",
@@ -2066,7 +2105,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 1
   },
   {
     "_id": "ce6ab1d5a3c6465b",
@@ -2093,7 +2133,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2118,7 +2158,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "d1c88807c0890e7c",
@@ -2167,7 +2208,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 89
   },
   {
     "_id": "c3a5be0104cfe610",
@@ -2197,7 +2239,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2219,7 +2261,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4381f8553571345e",
@@ -2271,7 +2314,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 122
   },
   {
     "_id": "73bdfbc4a0a906a4",
@@ -2293,7 +2337,8 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "自己做",
@@ -2301,7 +2346,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2321,7 +2366,8 @@ module.exports = [
       "炎热适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "84c4bd62defef759",
@@ -2371,7 +2417,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": 2
   },
   {
     "_id": "8902f98ecebcc4af",
@@ -2398,7 +2445,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2424,7 +2471,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "64fb0a77a1ea2a1a",
@@ -2454,7 +2502,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2477,7 +2525,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "739132a405a130a2",
@@ -2530,7 +2579,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "2e806d310e3f3a2f",
@@ -2581,7 +2631,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "37cdfc4a94760054",
@@ -2610,7 +2661,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -2630,7 +2681,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "8160d03fe65134d4",
@@ -2690,7 +2742,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e14f4146ac4e2565",
@@ -2739,7 +2792,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c47224467471c458",
@@ -2791,7 +2845,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "花生坚果"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "bbd2de4dd9221581",
@@ -2840,7 +2895,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 3
   },
   {
     "_id": "24eb9dbfdcdd9b2a",
@@ -2892,7 +2948,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 90
   },
   {
     "_id": "929d5ebd9fa53c31",
@@ -2942,7 +2999,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "30cd669c9c144e78",
@@ -2999,7 +3057,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 4
   },
   {
     "_id": "ec605647fb66686b",
@@ -3051,7 +3110,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "547ad3acc7f11571",
@@ -3080,7 +3140,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "烧烤族",
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
@@ -3100,7 +3160,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "1afc9199898a6346",
@@ -3129,7 +3190,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3152,7 +3213,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "342d0980f679bbf5",
@@ -3215,7 +3277,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 98
   },
   {
     "_id": "e11cc8f0ed43c40b",
@@ -3276,7 +3339,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 99
   },
   {
     "_id": "b088834f6ce4394d",
@@ -3305,7 +3369,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3331,7 +3395,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "7ddec9cfb90ac614",
@@ -3361,7 +3426,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
@@ -3386,7 +3451,8 @@ module.exports = [
     "dietWarnings": [
       "含内脏"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "87a5b66147c2b316",
@@ -3434,7 +3500,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 5
   },
   {
     "_id": "182ba5819bc34f0c",
@@ -3491,7 +3558,8 @@ module.exports = [
     "allergenTags": [
       "海鲜",
       "大豆"
-    ]
+    ],
+    "dexNo": 64
   },
   {
     "_id": "0760a7474a7e2a99",
@@ -3547,7 +3615,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 65
   },
   {
     "_id": "1be4c572869c756a",
@@ -3576,7 +3645,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3600,7 +3669,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "03bc9cbe71b0211b",
@@ -3651,7 +3721,8 @@ module.exports = [
       "炎热适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 93
   },
   {
     "_id": "9b99391cc0fb23a8",
@@ -3680,7 +3751,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "烧烤族",
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
@@ -3702,7 +3773,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "1ee957cc6d4dbffc",
@@ -3754,7 +3826,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 41
   },
   {
     "_id": "96bf8de8d647d4ec",
@@ -3815,7 +3888,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 100
   },
   {
     "_id": "34d7103854997f56",
@@ -3844,7 +3918,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3866,7 +3940,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "45dcad995014727e",
@@ -3919,7 +3994,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 6
   },
   {
     "_id": "6b25a85d49ab3749",
@@ -3949,7 +4025,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -3969,7 +4045,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e0e34d5f130bf3cd",
@@ -4016,7 +4093,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "984fcf3e8beb13c3",
@@ -4067,7 +4145,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f4dfb8a9660e5017",
@@ -4115,7 +4194,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3c6e787545bb3db3",
@@ -4174,7 +4254,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "b0417e06fad72181",
@@ -4229,7 +4310,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "637945945453f34a",
@@ -4261,7 +4343,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "红烧肉_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -4283,7 +4365,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d94eed077dcb2bc0",
@@ -4340,7 +4423,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 101
   },
   {
     "_id": "ed6641263bcbbf54",
@@ -4368,7 +4452,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -4390,7 +4474,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "花生坚果"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "aa8ff7a7acbcafb3",
@@ -4443,7 +4528,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 66
   },
   {
     "_id": "392bc0f484538428",
@@ -4498,7 +4584,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 123
   },
   {
     "_id": "3857bffec931ab4c",
@@ -4550,7 +4637,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "e4157a5473626ddd",
@@ -4603,7 +4691,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d1923ed215450e20",
@@ -4659,7 +4748,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 102
   },
   {
     "_id": "705d86a416f07d9d",
@@ -4689,7 +4779,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -4717,7 +4807,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "a5a3496acf9cfd27",
@@ -4775,7 +4866,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 7
   },
   {
     "_id": "6ad68057f327dc6b",
@@ -4825,7 +4917,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "88dd28d72602a32a",
@@ -4871,7 +4964,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0e67c5a50176fff3",
@@ -4927,7 +5021,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c5e2568644e6d74b",
@@ -4977,7 +5072,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 84
   },
   {
     "_id": "f358ea36c52b2210",
@@ -5006,7 +5102,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5028,7 +5124,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3f60e5f80a414969",
@@ -5056,7 +5153,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5079,7 +5176,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b38eb1cae6ec3e0d",
@@ -5129,7 +5227,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 8
   },
   {
     "_id": "892e73caa1634917",
@@ -5180,7 +5279,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 124
   },
   {
     "_id": "0c4e2883e67db623",
@@ -5233,7 +5333,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 9
   },
   {
     "_id": "36bc655ebc23de73",
@@ -5264,7 +5365,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5290,7 +5391,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c60199f14334f04f",
@@ -5343,7 +5445,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c0568c27aba9236e",
@@ -5373,7 +5476,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5393,7 +5496,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d3278d1c8c9045d5",
@@ -5421,7 +5525,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5443,7 +5547,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "1b669e3d3378813d",
@@ -5499,7 +5604,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 103
   },
   {
     "_id": "73debbdddf457f41",
@@ -5519,7 +5625,8 @@ module.exports = [
     "mealRole": "小吃",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "自己做",
@@ -5547,7 +5654,8 @@ module.exports = [
       "炎热适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 94
   },
   {
     "_id": "9e3328479bb6a556",
@@ -5610,7 +5718,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "e81aff1d9a71e5f2",
@@ -5664,7 +5773,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 72
   },
   {
     "_id": "46cd114d1178be0f",
@@ -5687,7 +5797,8 @@ module.exports = [
     "mealRole": "小吃",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -5718,7 +5829,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 42
   },
   {
     "_id": "727ef95914994d93",
@@ -5747,7 +5859,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5768,7 +5880,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e72c110f955e973a",
@@ -5818,7 +5931,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3073cb3e5691c473",
@@ -5878,7 +5992,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 104
   },
   {
     "_id": "aa5aa8d7e8994869",
@@ -5931,7 +6046,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "5414a6fbb8592ec4",
@@ -5962,7 +6078,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -5988,7 +6104,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "914c0f9f2e014f66",
@@ -6037,7 +6154,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 10
   },
   {
     "_id": "c8210a7366d84aa3",
@@ -6088,7 +6206,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "b6928da05aa731cc",
@@ -6119,7 +6238,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "粥族",
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
@@ -6142,7 +6261,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "7463f13dc5ae6043",
@@ -6197,7 +6317,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "ca49804eb14eb80e",
@@ -6247,7 +6368,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "86d482441924f5f2",
@@ -6299,7 +6421,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "5e0165cba395f2e4",
@@ -6321,7 +6444,6 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐",
       "午餐",
       "晚餐",
       "夜宵"
@@ -6363,7 +6485,8 @@ module.exports = [
     "allergenTags": [
       "海鲜",
       "麸质"
-    ]
+    ],
+    "dexNo": 105
   },
   {
     "_id": "110a460571ceacdb",
@@ -6412,7 +6535,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "515f324037a9a31d",
@@ -6464,7 +6588,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b9e21fb62dfff367",
@@ -6518,7 +6643,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "91abaae5c38e9b94",
@@ -6547,7 +6673,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -6570,7 +6696,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "9432da477fc4f380",
@@ -6625,7 +6752,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f6b4221aa5a48ba5",
@@ -6674,7 +6802,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "ad8bac7babcce504",
@@ -6724,7 +6853,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "dc40380212592d29",
@@ -6756,7 +6886,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "回锅肉_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -6781,7 +6911,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "f3403c0c9575242a",
@@ -6838,7 +6969,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 43
   },
   {
     "_id": "1465ac4d485f4048",
@@ -6867,7 +6999,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -6889,7 +7021,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "82628386f54f6654",
@@ -6921,7 +7054,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -6947,7 +7080,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "09e7859bbc7c2b7c",
@@ -7003,7 +7137,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 73
   },
   {
     "_id": "837382ed3ecc61e9",
@@ -7059,7 +7194,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "2999b2b12579432e",
@@ -7108,7 +7244,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "84e6649ed16681eb",
@@ -7157,7 +7294,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "20bcfae968005993",
@@ -7192,7 +7330,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -7219,7 +7357,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "3360fe94dbc7095d",
@@ -7271,7 +7410,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 67
   },
   {
     "_id": "815e250eedc506a6",
@@ -7327,7 +7467,8 @@ module.exports = [
     ],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": 125
   },
   {
     "_id": "7a4ebb8c329ee8b3",
@@ -7356,7 +7497,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -7380,7 +7521,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "a96a138065fe0204",
@@ -7403,7 +7545,8 @@ module.exports = [
     "mealPeriods": [
       "早餐",
       "午餐",
-      "晚餐"
+      "晚餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -7431,7 +7574,8 @@ module.exports = [
       "炎热适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 95
   },
   {
     "_id": "b77cb87864bd9f2b",
@@ -7484,7 +7628,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a7458c30ae9c405f",
@@ -7513,7 +7658,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "猪排族",
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
@@ -7535,7 +7680,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "5410206f8bb62f15",
@@ -7580,7 +7726,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "51672ca738a5ca04",
@@ -7631,7 +7778,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "602f7fda06dfcde0",
@@ -7663,7 +7811,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "白切鸡_套餐族",
     "defaultPoolWeight": 0.7,
     "cooldownFamilyId": null,
@@ -7683,7 +7831,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "95fd79710ba635e4",
@@ -7729,7 +7878,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a42277517eba06af",
@@ -7752,7 +7902,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "早餐",
-      "午餐"
+      "午餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -7782,7 +7933,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 44
   },
   {
     "_id": "44f70f061c3693c7",
@@ -7839,7 +7991,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "40680baaf530587b",
@@ -7894,7 +8047,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 11
   },
   {
     "_id": "c7151198978e033b",
@@ -7954,7 +8108,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 106
   },
   {
     "_id": "ec28b86e3eb178b8",
@@ -8002,7 +8157,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4048827638a44227",
@@ -8056,7 +8212,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "795e5c09d8c93a3d",
@@ -8086,7 +8243,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -8113,7 +8270,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f61d721338f2e967",
@@ -8170,7 +8328,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "b6565f1fb5571c9c",
@@ -8227,7 +8386,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 12
   },
   {
     "_id": "253a3345bce61cb6",
@@ -8279,7 +8439,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "d7d0155f558488eb",
@@ -8328,7 +8489,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "735a7a5d667e4be2",
@@ -8359,7 +8521,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "盐焗鸡_套餐族",
     "defaultPoolWeight": 0.6,
     "cooldownFamilyId": null,
@@ -8381,7 +8543,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "70699c9ddcfacbcb",
@@ -8440,7 +8603,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 107
   },
   {
     "_id": "83ca467d9c1cc370",
@@ -8486,7 +8650,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "7939d9130fb86910",
@@ -8540,7 +8705,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 58
   },
   {
     "_id": "7649342f909a797f",
@@ -8594,7 +8760,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "bd0add1627c75047",
@@ -8622,7 +8789,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -8644,7 +8811,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a34743b016b2ca34",
@@ -8696,7 +8864,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "73ca52949353b7a2",
@@ -8725,7 +8894,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -8745,7 +8914,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0d2bf46423474781",
@@ -8776,7 +8946,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "梅菜扣肉_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -8798,7 +8968,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "34a0c64ed34c94a7",
@@ -8854,7 +9025,8 @@ module.exports = [
     "allergenTags": [
       "麸质",
       "蛋"
-    ]
+    ],
+    "dexNo": 45
   },
   {
     "_id": "4e23d79b95659a7e",
@@ -8902,7 +9074,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "e385698c5eb52197",
@@ -8961,7 +9134,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 108
   },
   {
     "_id": "dbcd0457666872fa",
@@ -9020,7 +9194,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 59
   },
   {
     "_id": "2e931671256522d9",
@@ -9042,7 +9217,8 @@ module.exports = [
     "mealRole": "小吃",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -9071,7 +9247,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": 46
   },
   {
     "_id": "9f8dbe4546274508",
@@ -9119,7 +9296,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "ff158a00d6206f94",
@@ -9169,7 +9347,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4f152d23b9490bd9",
@@ -9219,7 +9398,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "ecb7f240f7dd031e",
@@ -9251,7 +9431,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "白切鸡_套餐族",
     "defaultPoolWeight": 0.7,
     "cooldownFamilyId": null,
@@ -9273,7 +9453,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "78d35ca7a94af23d",
@@ -9324,7 +9505,8 @@ module.exports = [
       "含内脏",
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0533d09cf0255eff",
@@ -9381,7 +9563,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "7bb09d5a45402ddf",
@@ -9411,7 +9594,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -9435,7 +9618,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "59773aa1a448a9f1",
@@ -9464,7 +9648,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "煎饼族",
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
@@ -9487,7 +9671,8 @@ module.exports = [
     "allergenTags": [
       "麸质",
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "ecfcc3baf4576261",
@@ -9545,7 +9730,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 74
   },
   {
     "_id": "70a23091679ecbcd",
@@ -9602,7 +9788,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "32da66075f369823",
@@ -9654,7 +9841,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 13
   },
   {
     "_id": "d173c37a9ce707b0",
@@ -9702,7 +9890,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "f271e2cb137473b1",
@@ -9751,7 +9940,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b09989fb3a18a4a5",
@@ -9801,7 +9991,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b46fa629fb8e2429",
@@ -9854,7 +10045,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "乳制品"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "79125c5ac0f9f49e",
@@ -9910,7 +10102,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "bce603231967ce70",
@@ -9961,7 +10154,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a3b19c2cd03196f0",
@@ -10012,7 +10206,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 47
   },
   {
     "_id": "3970aef3ed05fa44",
@@ -10043,7 +10238,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10071,7 +10266,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "7310501ac55108dc",
@@ -10120,7 +10316,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 48
   },
   {
     "_id": "378396d0790a912b",
@@ -10179,7 +10376,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": 14
   },
   {
     "_id": "b96de3eb9833d674",
@@ -10234,7 +10432,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "37e2a63ee18333e4",
@@ -10264,7 +10463,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10292,7 +10491,8 @@ module.exports = [
     "allergenTags": [
       "海鲜",
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c2a1c49593c8ce6a",
@@ -10344,7 +10544,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f0b40febb786db1b",
@@ -10393,7 +10594,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "84fe9384f315dd40",
@@ -10423,7 +10625,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10448,7 +10650,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "4421f200eae7b2ab",
@@ -10500,7 +10703,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c8603ebced2970f4",
@@ -10554,7 +10758,8 @@ module.exports = [
     "dietWarnings": [
       "含内脏"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0a95f6aeb6b6bae4",
@@ -10609,7 +10814,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": 15
   },
   {
     "_id": "7cd46bf2542a650d",
@@ -10659,7 +10865,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a5a15811d33b9deb",
@@ -10710,7 +10917,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "bbb5157919fbe873",
@@ -10740,7 +10948,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10762,7 +10970,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3f8fc66449b69d31",
@@ -10809,7 +11018,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 16
   },
   {
     "_id": "113ff7d93fa379a4",
@@ -10840,7 +11050,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10863,7 +11073,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "447aad30fce42b32",
@@ -10916,7 +11127,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "84b19e3e452ca6cf",
@@ -10945,7 +11157,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -10967,7 +11179,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "016e5929c26f2058",
@@ -10999,7 +11212,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11022,7 +11235,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "419969e9519e2d72",
@@ -11073,7 +11287,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "f9d29bb655bb46f1",
@@ -11130,7 +11345,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 17
   },
   {
     "_id": "73094f894da76782",
@@ -11164,7 +11380,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11190,7 +11406,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "2d607999f369b513",
@@ -11218,7 +11435,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11238,7 +11455,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "81deeaff49ebc9f7",
@@ -11284,7 +11502,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "cd7a2cd735836d1d",
@@ -11341,7 +11560,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 126
   },
   {
     "_id": "465cb53b7a64d12e",
@@ -11390,7 +11610,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "9892463213154a00",
@@ -11421,7 +11642,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11443,7 +11664,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0d15fe377ba897e3",
@@ -11496,7 +11718,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c6c40f58e065524b",
@@ -11543,7 +11766,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "cbec4f398772edd2",
@@ -11589,7 +11813,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d993d1fbc6f76525",
@@ -11618,7 +11843,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11640,7 +11865,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "f816d3a0a308a612",
@@ -11689,7 +11915,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f510e9e2ee1521f8",
@@ -11721,7 +11948,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11748,7 +11975,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "88ef36b95c89173e",
@@ -11776,7 +12004,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11796,7 +12024,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "2c89be98b03890bf",
@@ -11846,7 +12075,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 75
   },
   {
     "_id": "7ee4cd10cc1da15b",
@@ -11874,7 +12104,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -11894,7 +12124,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "56ae1282e957823d",
@@ -11943,7 +12174,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "26c3f41b24185dfd",
@@ -11974,7 +12206,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12000,7 +12232,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "aac5acdae38d53c7",
@@ -12029,7 +12262,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12053,7 +12286,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "dd4969c677ec8854",
@@ -12083,7 +12317,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12103,7 +12337,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "755d48600513e6e8",
@@ -12157,7 +12392,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 18
   },
   {
     "_id": "096e96d3a1e05dcd",
@@ -12185,7 +12421,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12205,7 +12441,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3db906205d3f0352",
@@ -12234,7 +12471,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
@@ -12257,7 +12494,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "1bffd73cebd8cf26",
@@ -12308,7 +12546,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 19
   },
   {
     "_id": "51c3c8fe2556de98",
@@ -12364,7 +12603,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "adc2d43587bc21a2",
@@ -12413,7 +12653,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "59f22cc81db9c371",
@@ -12446,7 +12687,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12472,7 +12713,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c14bc679576fd3bb",
@@ -12500,7 +12742,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12523,7 +12765,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e8b49230ddeb5a29",
@@ -12574,7 +12817,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 20
   },
   {
     "_id": "0664dfa60f222e70",
@@ -12628,7 +12872,8 @@ module.exports = [
     "allergenTags": [
       "大豆",
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "77f9cc0bef65695a",
@@ -12682,7 +12927,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 127
   },
   {
     "_id": "f07263689b4299ac",
@@ -12735,7 +12981,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 76
   },
   {
     "_id": "24ab93df4e0751a4",
@@ -12764,7 +13011,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12786,7 +13033,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "9dd83fb4f9bb15ac",
@@ -12815,7 +13063,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12842,7 +13090,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "637ba40359aa79c2",
@@ -12872,7 +13121,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12894,7 +13143,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "089685c0ef41f72b",
@@ -12942,7 +13192,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "8b3d9f5b53d69a0a",
@@ -12971,7 +13222,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -12993,7 +13244,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "f8ab1fd93da328f7",
@@ -13024,7 +13276,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "宫保鸡丁_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -13049,7 +13301,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a8654caa5f38a7ac",
@@ -13107,7 +13360,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 77
   },
   {
     "_id": "b5b8d9c85411e87d",
@@ -13163,7 +13417,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 128
   },
   {
     "_id": "c8462ed9ae437cdb",
@@ -13192,7 +13447,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13216,7 +13471,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "59df5749f29da710",
@@ -13266,7 +13522,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "265341f3342cdd0b",
@@ -13320,7 +13577,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "7306bed7c70bcac4",
@@ -13369,7 +13627,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4ad3423ed7cc9f38",
@@ -13421,7 +13680,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 60
   },
   {
     "_id": "90dc96cbade183d6",
@@ -13473,7 +13733,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "af6096f1948d9d24",
@@ -13503,7 +13764,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -13528,7 +13789,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "afbdb1cd344a7532",
@@ -13575,7 +13837,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4f3c4f8e520b327a",
@@ -13629,7 +13892,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "66060c622a7abfbf",
@@ -13682,7 +13946,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a313671fdd74a6db",
@@ -13703,7 +13968,6 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐",
       "午餐",
       "晚餐",
       "夜宵"
@@ -13741,7 +14005,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 109
   },
   {
     "_id": "5af7909b805028b1",
@@ -13796,7 +14061,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 78
   },
   {
     "_id": "c5e503c1f5ea9d0e",
@@ -13828,7 +14094,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "麻婆豆腐_套餐族",
     "defaultPoolWeight": 1,
     "cooldownFamilyId": null,
@@ -13855,7 +14121,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "222f548fec561d17",
@@ -13913,7 +14180,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "a38c0fe5145eb837",
@@ -13962,7 +14230,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e563be61b1602553",
@@ -14007,7 +14276,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e20fdc415d17b22a",
@@ -14055,7 +14325,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "5635926f6a6bbf1d",
@@ -14099,7 +14370,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "60df9444a4a9c5ba",
@@ -14157,7 +14429,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "3022688a851a9c75",
@@ -14185,7 +14458,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14205,7 +14478,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "1b96689aca823168",
@@ -14258,7 +14532,8 @@ module.exports = [
     "allergenTags": [
       "花生坚果",
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "9cb18ea6a9777f82",
@@ -14323,7 +14598,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 49
   },
   {
     "_id": "26c8872423acc4d0",
@@ -14344,7 +14620,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "早餐",
-      "午餐"
+      "午餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -14375,7 +14652,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 50
   },
   {
     "_id": "57fb509407f907b0",
@@ -14427,7 +14705,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "4fc57a1f1816791c",
@@ -14476,7 +14755,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b426cf4db401f26c",
@@ -14505,7 +14785,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14527,7 +14807,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "cf9ea3e8e14facdf",
@@ -14581,7 +14862,8 @@ module.exports = [
       "含辣",
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d463d9aec04e7f9a",
@@ -14631,7 +14913,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "095fa7d860910a73",
@@ -14661,7 +14944,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14683,7 +14966,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b60512adf6744c96",
@@ -14731,7 +15015,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "880124598002a07b",
@@ -14779,7 +15064,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "5404986ca86d7215",
@@ -14832,7 +15118,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "109d63b263a76372",
@@ -14864,7 +15151,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -14892,7 +15179,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "77000051b8015966",
@@ -14947,7 +15235,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "f4e190b9b1a6bf49",
@@ -14979,7 +15268,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15005,7 +15294,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "268e3e1fde6d98c0",
@@ -15059,7 +15349,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "8c6a8942ef868a0e",
@@ -15112,7 +15403,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a75cf34d8d5e1ca3",
@@ -15164,7 +15456,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "053cadf626ff2d0b",
@@ -15194,7 +15487,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15218,7 +15511,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "77b6fd98226ddd83",
@@ -15268,7 +15562,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d3a9df29d01d4542",
@@ -15322,7 +15617,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 21
   },
   {
     "_id": "151414b89811e751",
@@ -15374,7 +15670,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "78bb3026258e6e58",
@@ -15403,7 +15700,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "包子族",
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
@@ -15427,7 +15724,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e4db718889be51b6",
@@ -15455,7 +15753,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15479,7 +15777,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "ecb013833d7e2d18",
@@ -15529,7 +15828,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d19f9a041402e1b1",
@@ -15559,7 +15859,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "equivalentGroupId": "盐焗鸡_套餐族",
     "defaultPoolWeight": 0.7,
     "cooldownFamilyId": null,
@@ -15579,7 +15879,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "fe5d75c3bf30a406",
@@ -15627,7 +15928,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "27a7fdf3e181a379",
@@ -15680,7 +15982,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "e3a0b70bc75f71a7",
@@ -15709,7 +16012,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.35,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15729,7 +16032,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a42afb43c94f5e4c",
@@ -15760,7 +16064,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15783,7 +16087,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3059e817f8a28507",
@@ -15811,7 +16116,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15833,7 +16138,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0ce07e25f9a5e2f2",
@@ -15862,7 +16168,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.65,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15885,7 +16191,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "10f3ba49b1d38407",
@@ -15914,7 +16221,7 @@ module.exports = [
       "自己做"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "粥族",
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
@@ -15937,7 +16244,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "57cc5ac85054df10",
@@ -15966,7 +16274,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -15989,7 +16297,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "de151242176c791a",
@@ -16040,7 +16349,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "a0fa7a009501bdb2",
@@ -16069,7 +16379,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16089,7 +16399,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b54ac7f7d3f6a7fe",
@@ -16113,8 +16424,7 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "夜宵",
-      "加餐",
-      "早餐"
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -16146,7 +16456,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 51
   },
   {
     "_id": "872f24092538972c",
@@ -16195,7 +16506,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "1c9e282683ad246f",
@@ -16226,7 +16538,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16249,7 +16561,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a6a408af8dbda08d",
@@ -16302,7 +16615,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "fbc5c06f2ba7322e",
@@ -16354,7 +16668,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "83833b2a29d5e3b0",
@@ -16405,7 +16720,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "98f70066bfc3df2a",
@@ -16456,7 +16772,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 22
   },
   {
     "_id": "3326144837f7b340",
@@ -16508,7 +16825,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 23
   },
   {
     "_id": "9adaf84c1c4e4b1c",
@@ -16559,7 +16877,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "da0f9054a941e1e1",
@@ -16622,7 +16941,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 110
   },
   {
     "_id": "8c749e6498a13c48",
@@ -16654,7 +16974,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16682,7 +17002,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c2dc69ec25c767eb",
@@ -16739,7 +17060,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "2a8162792f856193",
@@ -16795,7 +17117,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 24
   },
   {
     "_id": "0b872308a8af9f0d",
@@ -16853,7 +17176,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "81f2866c2a01caa2",
@@ -16907,7 +17231,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 129
   },
   {
     "_id": "ecaeccd7abced58f",
@@ -16939,7 +17264,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -16966,7 +17291,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "91ece2db90757483",
@@ -17013,7 +17339,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "da969fe1c01336bf",
@@ -17071,7 +17398,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 111
   },
   {
     "_id": "aa473750330c830b",
@@ -17128,7 +17456,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "df9be12eab859eea",
@@ -17177,7 +17506,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 91
   },
   {
     "_id": "eda97ea8ff7ab815",
@@ -17206,7 +17536,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -17226,7 +17556,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "7cf1ba471bce515f",
@@ -17258,7 +17589,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "粥族",
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
@@ -17281,7 +17612,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "71a3531930cd2524",
@@ -17309,7 +17641,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -17329,7 +17661,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "a6cf72e7beca3689",
@@ -17382,7 +17715,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "89bee0104591df31",
@@ -17433,7 +17767,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "70a01643e5c5a64e",
@@ -17483,7 +17818,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c9f78c96e23ce0b7",
@@ -17536,7 +17872,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e0ceb59a7e3b5b3c",
@@ -17589,7 +17926,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3d8e289e6b373f30",
@@ -17647,7 +17985,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "414dfcacaf036c92",
@@ -17702,7 +18041,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "fc16db90f4f0e46a",
@@ -17755,7 +18095,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 130
   },
   {
     "_id": "bff1feb8486f1c70",
@@ -17810,7 +18151,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "e49535326d5a6fb9",
@@ -17866,7 +18208,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 25
   },
   {
     "_id": "bf2dd8c6e345d4d8",
@@ -17895,7 +18238,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -17915,7 +18258,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "84dd4e16d9721cdd",
@@ -17969,7 +18313,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "ab6f3ce90130576e",
@@ -18024,7 +18369,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 52
   },
   {
     "_id": "7552926c585bbd44",
@@ -18056,7 +18402,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "cooldownFamilyId": "火锅族",
     "defaultPoolWeight": 0.38,
     "equivalentGroupId": null,
@@ -18079,7 +18425,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "9ddb3f8ce01b004c",
@@ -18134,7 +18481,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c45ac0b7afaa1f13",
@@ -18183,7 +18531,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "1032091e0997d581",
@@ -18237,7 +18586,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "68ec6582367b9c6b",
@@ -18266,7 +18616,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -18286,7 +18636,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "ec2b62f6bb801c7b",
@@ -18347,7 +18698,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "67dc55c20c981e73",
@@ -18393,7 +18745,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "bc1f0ce56fe64c43",
@@ -18441,7 +18794,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3721ba2b2350ea65",
@@ -18501,7 +18855,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "88e308721ec1232f",
@@ -18550,7 +18905,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0e543193b91be383",
@@ -18600,7 +18956,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 53
   },
   {
     "_id": "5e53f48fda4e1d2f",
@@ -18656,7 +19013,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "89507b57f8f07a71",
@@ -18704,7 +19062,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "a8126f1d40bd60f0",
@@ -18733,7 +19092,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -18755,7 +19114,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "46a7f24f84c33cfa",
@@ -18807,7 +19167,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "9b5aa90804ab8076",
@@ -18856,7 +19217,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "4baf1e745d89a43d",
@@ -18908,7 +19270,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d76ec106c362cb84",
@@ -18937,7 +19300,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.55,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -18957,7 +19320,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "8b8f477c4d2ebfd4",
@@ -19009,7 +19373,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 85
   },
   {
     "_id": "1a932ed81298b63c",
@@ -19055,7 +19420,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3040c9d130469272",
@@ -19109,7 +19475,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 131
   },
   {
     "_id": "ef6e5c490bd5050d",
@@ -19164,7 +19531,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "12519f50553f9dde",
@@ -19218,7 +19586,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 132
   },
   {
     "_id": "ddae67bbcbbe8b72",
@@ -19274,7 +19643,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "de1d2390ccb540f5",
@@ -19326,7 +19696,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "cde9fb07b9c2ebe4",
@@ -19354,7 +19725,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -19374,7 +19745,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "7d82c6bc871b48aa",
@@ -19432,7 +19804,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 79
   },
   {
     "_id": "cdb05166f24a91cd",
@@ -19489,7 +19862,8 @@ module.exports = [
     "allergenTags": [
       "海鲜",
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "d01a3bc789de5bc3",
@@ -19540,7 +19914,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 133
   },
   {
     "_id": "ce5942f06080ebe9",
@@ -19595,7 +19970,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "d0b34acf0b37043d",
@@ -19639,7 +20015,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c580823ad1c870cd",
@@ -19661,7 +20038,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "午餐",
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "scenes": [
       "堂食",
@@ -19695,7 +20073,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": 86
   },
   {
     "_id": "4e14d36b35d5d8df",
@@ -19724,7 +20103,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -19746,7 +20125,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "2a7408e433a9f2d1",
@@ -19802,7 +20182,8 @@ module.exports = [
     "allergenTags": [
       "海鲜",
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "b0fe0d8f3dea58bb",
@@ -19853,7 +20234,8 @@ module.exports = [
     ],
     "allergenTags": [
       "海鲜"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "fc7cc91aeac2c9c4",
@@ -19886,7 +20268,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -19913,7 +20295,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c16620118291d2ec",
@@ -19963,7 +20346,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 92
   },
   {
     "_id": "b8a231b71c92d17d",
@@ -20022,7 +20406,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "9db371d77af7fc22",
@@ -20074,7 +20459,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "18c5492ecc213b76",
@@ -20127,7 +20513,8 @@ module.exports = [
       "雨天适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0ce9cc80e17daad4",
@@ -20157,7 +20544,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.3,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20177,7 +20564,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "8cbf22ef7bd78fad",
@@ -20228,7 +20616,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 26
   },
   {
     "_id": "31bdf59301c98fde",
@@ -20278,7 +20667,8 @@ module.exports = [
     "dietWarnings": [
       "含内脏"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3581a06dfde73825",
@@ -20326,7 +20716,8 @@ module.exports = [
     "regionTags": [],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "233e20d7cd760db5",
@@ -20347,7 +20738,8 @@ module.exports = [
     "mealRole": "正餐",
     "canBeMeal": true,
     "mealPeriods": [
-      "早餐"
+      "早餐",
+      "加餐"
     ],
     "scenes": [
       "外卖",
@@ -20376,7 +20768,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 54
   },
   {
     "_id": "5b03e28fe17d8bad",
@@ -20437,7 +20830,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "dd170cbf7596ca25",
@@ -20496,7 +20890,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "c4627737a24f35e2",
@@ -20554,7 +20949,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "275db94c15b33e86",
@@ -20610,7 +21006,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 112
   },
   {
     "_id": "5b29244bcf44a2f3",
@@ -20645,7 +21042,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20673,7 +21070,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "92c09f08be9808d1",
@@ -20729,7 +21127,8 @@ module.exports = [
     "allergenTags": [
       "麸质",
       "蛋"
-    ]
+    ],
+    "dexNo": 113
   },
   {
     "_id": "d255e73d1ad7d35d",
@@ -20783,7 +21182,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 80
   },
   {
     "_id": "b5fdf792f35dfc39",
@@ -20813,7 +21213,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20837,7 +21237,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "621a6a6731256bb4",
@@ -20867,7 +21268,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20890,7 +21291,8 @@ module.exports = [
       "高油",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "f01cfaca2e7c26d5",
@@ -20921,7 +21323,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20943,7 +21345,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c691e4dd09ed50d6",
@@ -20973,7 +21376,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -20995,7 +21398,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "c3d6cec166470492",
@@ -21027,7 +21431,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.9,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21052,7 +21456,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "dcbdf3de2c10a68e",
@@ -21084,7 +21489,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.9,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21109,7 +21514,8 @@ module.exports = [
       "含辣",
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "fc41680a61b4cb4d",
@@ -21138,7 +21544,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 1,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21160,7 +21566,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "9770a6eaaeede919",
@@ -21211,7 +21618,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "31e64da1e98d169a",
@@ -21242,7 +21650,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.75,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21266,7 +21674,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "b1e8d83b845a2633",
@@ -21321,7 +21730,8 @@ module.exports = [
     "dietWarnings": [
       "含辣"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 27
   },
   {
     "_id": "9ab0db063244512e",
@@ -21372,7 +21782,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 28
   },
   {
     "_id": "93ccc4b4e10de191",
@@ -21422,7 +21833,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 29
   },
   {
     "_id": "966eb6dedd1dc920",
@@ -21452,7 +21864,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21472,7 +21884,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "e0ee89acc9e5001d",
@@ -21502,7 +21915,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21522,7 +21935,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d317507a97152a34",
@@ -21574,7 +21988,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "628e502c77af939b",
@@ -21626,7 +22041,8 @@ module.exports = [
     "dietWarnings": [
       "高油"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "9332bd21ec15aa43",
@@ -21678,7 +22094,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "d91e39cee9b3bd59",
@@ -21729,7 +22146,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "3f908ecff7f2d4eb",
@@ -21784,7 +22202,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "b070331b996f2b03",
@@ -21814,7 +22233,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21836,7 +22255,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "53e6b69ef7b26950",
@@ -21867,7 +22287,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21889,7 +22309,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "8067170cc704e3af",
@@ -21941,7 +22362,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 55
   },
   {
     "_id": "c655bcfa19c0ecb3",
@@ -21971,7 +22393,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -21991,7 +22413,8 @@ module.exports = [
     ],
     "weatherTags": [],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "62069e73e01e8861",
@@ -22047,7 +22470,8 @@ module.exports = [
     "dietWarnings": [],
     "allergenTags": [
       "蛋"
-    ]
+    ],
+    "dexNo": 68
   },
   {
     "_id": "f0b2339868b0b14d",
@@ -22103,7 +22527,8 @@ module.exports = [
     "dietWarnings": [
       "含内脏"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 56
   },
   {
     "_id": "cc03b1f671a5e803",
@@ -22135,7 +22560,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22161,7 +22586,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "b6f32dc739b5ef38",
@@ -22219,7 +22645,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "681edb5dd0a0872a",
@@ -22253,7 +22680,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.7,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22279,7 +22706,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "97be4ea9875a14a8",
@@ -22313,7 +22741,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22341,7 +22769,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "1754df06687e3e59",
@@ -22399,7 +22828,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": 114
   },
   {
     "_id": "08c570c5695377ca",
@@ -22432,7 +22862,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.5,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22455,7 +22885,8 @@ module.exports = [
       "降温适合"
     ],
     "dietWarnings": [],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "0455c7bac81380dc",
@@ -22508,7 +22939,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 134
   },
   {
     "_id": "4ec8163b94a6b583",
@@ -22537,7 +22969,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22564,7 +22996,8 @@ module.exports = [
     ],
     "allergenTags": [
       "大豆"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "9d1fcf3c8e87085d",
@@ -22599,7 +23032,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.6,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22627,7 +23060,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "69dc6494c5ccc9e7",
@@ -22656,7 +23090,7 @@ module.exports = [
       "公司食堂"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.8,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22679,7 +23113,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": null
   },
   {
     "_id": "390e54280023ef65",
@@ -22731,7 +23166,8 @@ module.exports = [
     "dietWarnings": [
       "高碳水"
     ],
-    "allergenTags": []
+    "allergenTags": [],
+    "dexNo": 135
   },
   {
     "_id": "e2f5f3b838677d21",
@@ -22763,7 +23199,7 @@ module.exports = [
       "外卖"
     ],
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.4,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22788,7 +23224,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "1e8b0ff71ada645c",
@@ -22823,7 +23260,7 @@ module.exports = [
       "堂食"
     ],
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "defaultPoolWeight": 0.45,
     "equivalentGroupId": null,
     "cooldownFamilyId": null,
@@ -22851,7 +23288,8 @@ module.exports = [
     ],
     "allergenTags": [
       "麸质"
-    ]
+    ],
+    "dexNo": null
   },
   {
     "_id": "4aa7669bf93f3d35",
@@ -22882,13 +23320,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "937fcc968f2d9e59",
@@ -22919,13 +23358,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "4ada40e1df8c6a3f",
@@ -22956,13 +23396,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "5597d452bc438b3b",
@@ -22993,13 +23434,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "a1c23b0d98d2f48d",
@@ -23030,13 +23472,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.6,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "bb9f397c6086ba5a",
@@ -23067,13 +23510,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "d7286c43ec411ec4",
@@ -23104,13 +23548,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "cff774aa86077fe2",
@@ -23141,13 +23586,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "7abd36e4cda4295f",
@@ -23178,13 +23624,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "8785791411300089",
@@ -23215,13 +23662,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "77a09a4c5cd9f26b",
@@ -23251,13 +23699,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "a5339b0469530732",
@@ -23288,13 +23737,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "5a6eea009c3de544",
@@ -23326,13 +23776,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "dcf0e7fbf0400975",
@@ -23363,13 +23814,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "300da34051f350b7",
@@ -23400,13 +23852,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "e8a84115aa5adf5f",
@@ -23443,7 +23896,8 @@ module.exports = [
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": 30
   },
   {
     "_id": "01fbec6d70e3b90a",
@@ -23480,7 +23934,8 @@ module.exports = [
       "堂食": "高",
       "自己做": "中",
       "公司食堂": "低"
-    }
+    },
+    "dexNo": 31
   },
   {
     "_id": "7b60ceb071e93027",
@@ -23511,13 +23966,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "1cc3eaea93a6c988",
@@ -23548,13 +24004,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "a4d275bc8d830b14",
@@ -23590,7 +24047,8 @@ module.exports = [
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "8e513cea45911ed3",
@@ -23620,13 +24078,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "047e2baeb247bd3f",
@@ -23655,13 +24114,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.5,
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "低",
       "堂食": "高",
       "自己做": "中",
       "公司食堂": "极低"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "9f1eb9afea21a253",
@@ -23692,13 +24152,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.75,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "3f4cac193711cb82",
@@ -23729,13 +24190,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.8,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "3da6beddca3600f1",
@@ -23766,13 +24228,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "b9767e322ee0a9f1",
@@ -23803,13 +24266,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "b1697e8e15fcaf53",
@@ -23840,13 +24304,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "4c54e7ad624e9cf1",
@@ -23877,13 +24342,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "d627f7d7f15975ea",
@@ -23914,13 +24380,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "a66ab2dc12fa5511",
@@ -23951,13 +24418,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.85,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "a388de79b3e7a2a9",
@@ -23996,7 +24464,8 @@ module.exports = [
       "堂食": "高",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "a3e3fd2679f7e2a1",
@@ -24034,7 +24503,8 @@ module.exports = [
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "639f816fa6eef456",
@@ -24071,7 +24541,8 @@ module.exports = [
       "堂食": "高",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "3ddcb57c3340443f",
@@ -24108,7 +24579,8 @@ module.exports = [
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "590942a2d12491b5",
@@ -24144,7 +24616,8 @@ module.exports = [
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "33e9968517d70d24",
@@ -24181,7 +24654,8 @@ module.exports = [
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "bb7e931cc621c244",
@@ -24218,7 +24692,8 @@ module.exports = [
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "4ba727006904b361",
@@ -24255,7 +24730,8 @@ module.exports = [
       "堂食": "高",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "db3bdbe5ebb6a507",
@@ -24294,7 +24770,8 @@ module.exports = [
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "70e998bf2ce608ba",
@@ -24332,7 +24809,8 @@ module.exports = [
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "afd49d5993ee663a",
@@ -24364,13 +24842,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "3c6e91b605b99cfe",
@@ -24402,13 +24881,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.65,
     "spicyLevel": 1,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "高"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "e332c0e44a518199",
@@ -24439,13 +24919,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.5,
     "spicyLevel": 0,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "中",
       "堂食": "中",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "b775bad75af989c4",
@@ -24481,7 +24962,8 @@ module.exports = [
       "堂食": "低",
       "自己做": "高",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "d50d2164e1d74237",
@@ -24514,13 +24996,14 @@ module.exports = [
     ],
     "defaultPoolWeight": 0.7,
     "spicyLevel": 2,
-    "enabled": true,
+    "enabled": false,
     "availability": {
       "外卖": "高",
       "堂食": "高",
       "自己做": "中",
       "公司食堂": "中"
-    }
+    },
+    "dexNo": null
   },
   {
     "_id": "gx39y1ads5mq85g5iw",
@@ -24555,7 +25038,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 32
   },
   {
     "_id": "ifp0ne9mr3jmq85g5iw",
@@ -24591,7 +25075,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 33
   },
   {
     "_id": "82oen6i4lrbmq85g5iw",
@@ -24626,7 +25111,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 34
   },
   {
     "_id": "83p63614zmmq85g5ix",
@@ -24661,7 +25147,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 35
   },
   {
     "_id": "kf1bjd2vbfmq85g5ix",
@@ -24692,7 +25179,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": null
   },
   {
     "_id": "xrfnwlb640dmq85g5ix",
@@ -24727,7 +25215,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 115
   },
   {
     "_id": "rqvd08rooemq85g5ix",
@@ -24760,7 +25249,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 87
   },
   {
     "_id": "a8i95lbo77mq85g5ix",
@@ -24794,7 +25284,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 136
   },
   {
     "_id": "qlbwe880axkmq85g5ix",
@@ -24829,7 +25320,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "中"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 36
   },
   {
     "_id": "36w3x29e41gmq85g5ix",
@@ -24864,7 +25356,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "bhvf5y7drbimq85g5ix",
@@ -24899,7 +25392,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "iakd757gfzbmq85g5ix",
@@ -24933,7 +25427,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "vonu6ednq4mq85g5ix",
@@ -24956,7 +25451,8 @@ module.exports = [
     "spicyLevel": 2,
     "canBeMeal": true,
     "mealPeriods": [
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.4,
@@ -24966,7 +25462,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 81
   },
   {
     "_id": "ecmhywiex0kmq85g5ix",
@@ -25001,7 +25498,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 61
   },
   {
     "_id": "zzv5hwoeq0gmq85g5ix",
@@ -25035,7 +25533,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "zd93trog9ymq85g5ix",
@@ -25069,7 +25568,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "q9urqc9ht8lmq85g5ix",
@@ -25094,7 +25594,8 @@ module.exports = [
     "mealPeriods": [
       "午餐",
       "晚餐",
-      "夜宵"
+      "夜宵",
+      "加餐"
     ],
     "mealRole": "小吃",
     "defaultPoolWeight": 0.4,
@@ -25104,7 +25605,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 57
   },
   {
     "_id": "lab7pfmk6vmq85g5ix",
@@ -25138,7 +25640,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 69
   },
   {
     "_id": "raipd3o0bwmq85g5ix",
@@ -25170,7 +25673,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "0065bdubuht5kmq85g5ix",
@@ -25204,7 +25708,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 116
   },
   {
     "_id": "02as42ky0ygymq85g5ix",
@@ -25237,7 +25742,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 117
   },
   {
     "_id": "6kott912k0omq85g5ix",
@@ -25262,7 +25768,8 @@ module.exports = [
     "canBeMeal": true,
     "mealPeriods": [
       "午餐",
-      "晚餐"
+      "晚餐",
+      "加餐"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.4,
@@ -25272,7 +25779,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 96
   },
   {
     "_id": "d8p1ac9ejmfmq85g5ix",
@@ -25295,7 +25803,8 @@ module.exports = [
     "spicyLevel": 0,
     "canBeMeal": true,
     "mealPeriods": [
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.3,
@@ -25305,7 +25814,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 82
   },
   {
     "_id": "mkdkmy8bh5hmq85g5ix",
@@ -25341,7 +25851,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "中"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 70
   },
   {
     "_id": "hi5ufekoz8cmq85g5ix",
@@ -25376,7 +25887,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "中"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "3xieluzwylymq85g5ix",
@@ -25411,7 +25923,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 137
   },
   {
     "_id": "5pi8uult84bmq85g5ix",
@@ -25445,7 +25958,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "4eatts5oakymq85g5ix",
@@ -25479,7 +25993,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 71
   },
   {
     "_id": "t2grudl2fiqmq85g5ix",
@@ -25515,7 +26030,8 @@ module.exports = [
       "自己做": "高",
       "公司食堂": "中"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 37
   },
   {
     "_id": "4eggzei8c7cmq85g5ix",
@@ -25549,7 +26065,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 38
   },
   {
     "_id": "t8ualazdp6kmq85g5ix",
@@ -25584,7 +26101,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 39
   },
   {
     "_id": "80w0uzczpjlmq85g5ix",
@@ -25618,7 +26136,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 40
   },
   {
     "_id": "5wdcswo5488mq85g5ix",
@@ -25649,7 +26168,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": null
   },
   {
     "_id": "4sfuat6m0k6mq85g5ix",
@@ -25683,7 +26203,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 118
   },
   {
     "_id": "yn66mhfp4rmq85g5ix",
@@ -25716,7 +26237,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": null
   },
   {
     "_id": "a597mkr6qxsmq85g5ix",
@@ -25750,7 +26272,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": null
   },
   {
     "_id": "l4g97dt1kbmq85g5ix",
@@ -25783,7 +26306,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": null
   },
   {
     "_id": "rgihymchb7mq85g5ix",
@@ -25818,7 +26342,8 @@ module.exports = [
       "自己做": "中",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": false,
+    "dexNo": null
   },
   {
     "_id": "xgzjb66rxmmq85g5ix",
@@ -25852,7 +26377,8 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 119
   },
   {
     "_id": "36x9muiy8s8mq85g5ix",
@@ -25875,7 +26401,8 @@ module.exports = [
     "spicyLevel": 1,
     "canBeMeal": true,
     "mealPeriods": [
-      "晚餐"
+      "晚餐",
+      "夜宵"
     ],
     "mealRole": "正餐",
     "defaultPoolWeight": 0.35,
@@ -25885,6 +26412,7 @@ module.exports = [
       "自己做": "低",
       "公司食堂": "低"
     },
-    "enabled": true
+    "enabled": true,
+    "dexNo": 83
   }
 ]

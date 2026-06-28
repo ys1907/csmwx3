@@ -5,8 +5,12 @@ const {
   matchesScene, availabilityLevel, foodHasTag,
   foodWeight, weightedPick, weightedPickIndex, buildTasteProfile,
   computeStreak, buildMealCombo,
-  buildRichReason, inferSeason, rollRarityWithPity
+  buildRichReason, inferSeason, rollRarity4, pickShellColor,
+  quotaWindowStart, quotaState, nextQuotaRefresh,
+  calendarOnDraw, isFestival, cardPalette, evaluateTicketGrant,
+  buildDexView, buildDexBooks, dexMilestone, revealFactor
 } = require('./foodLogic.js')
+const { RARITY_PROB, SHELL_COLORS, CATEGORY_OPTIONS, DEX_MILESTONES } = require('../data/options.js')
 
 const FOODS = [
   { name: '红烧肉', category: '家常菜', scene: '自己做', budget: '💰💰', time: '快', tags: ['肉', '甜'] },
@@ -485,31 +489,296 @@ test('inferSeason: 夏→炎热适合、冬→降温适合、春秋→空', () =
   assert.deepStrictEqual(inferSeason(new Date(2026, 10, 30).getTime()), [])           // 11 月（冬前）
 })
 
-test('rollRarityWithPity: 基础概率（pity=0）R88 / SR11 / SSR1', () => {
-  assert.strictEqual(rollRarityWithPity(0, () => 0.005).rarity, 'SSR')  // r<0.01
-  assert.strictEqual(rollRarityWithPity(0, () => 0.05).rarity, 'SR')    // 0.01<=r<0.12
-  assert.strictEqual(rollRarityWithPity(0, () => 0.5).rarity, 'R')      // r>=0.12
+test('RARITY_PROB 总和为 1', () => {
+  const sum = Object.values(RARITY_PROB).reduce((a, b) => a + b, 0)
+  assert.ok(Math.abs(sum - 1) < 1e-9)
 })
 
-test('rollRarityWithPity: 未中SSR则计数+1，中SSR重置为0', () => {
-  assert.strictEqual(rollRarityWithPity(0, () => 0.5).ssrPity, 1)
-  assert.strictEqual(rollRarityWithPity(5, () => 0.5).ssrPity, 6)
-  assert.strictEqual(rollRarityWithPity(10, () => 0.005).ssrPity, 0)   // 中SSR重置
+test('rollRarity4: 区间映射 KOI→SSR→SR→R（rng 注入）', () => {
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.005).rarity, 'KOI')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.04).rarity, 'SSR')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.10).rarity, 'SR')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, {}, () => 0.50).rarity, 'R')
 })
 
-test('rollRarityWithPity: SSR概率随计数递增并封顶16%', () => {
-  assert.strictEqual(rollRarityWithPity(15, () => 0.155).rarity, 'SSR')   // pity15→rSSR=0.16，0.155命中
-  assert.notStrictEqual(rollRarityWithPity(20, () => 0.17).rarity, 'SSR') // 封顶0.16，0.17不中
-  assert.notStrictEqual(rollRarityWithPity(14, () => 0.155).rarity, 'SSR')// pity14→rSSR=0.15，0.155不中
+test('rollRarity4: SSR 软保底递增+封顶15%+25抽硬保底，KOI/SSR 均清零 pity', () => {
+  assert.equal(rollRarity4({ ssrPity: 10, totalDraws: 100 }, {}, () => 0.15).rarity, 'SSR')
+  assert.equal(rollRarity4({ ssrPity: 24, totalDraws: 100 }, {}, () => 0.99).rarity, 'SSR') // 硬保底第25抽
+  const koi = rollRarity4({ ssrPity: 20, totalDraws: 100 }, {}, () => 0.005)
+  assert.equal(koi.rarity, 'KOI'); assert.equal(koi.ssrPity, 0)
+  const miss = rollRarity4({ ssrPity: 3, totalDraws: 100 }, {}, () => 0.9)
+  assert.equal(miss.ssrPity, 4)
+  // 封顶生效：pity=15 未封顶应为 0.05+0.15=0.20，封顶后 SSR 上界=0.01+0.15=0.16
+  assert.equal(rollRarity4({ ssrPity: 15, totalDraws: 100 }, {}, () => 0.17).rarity, 'SR')
+  assert.equal(rollRarity4({ ssrPity: 15, totalDraws: 100 }, {}, () => 0.155).rarity, 'SSR')
 })
 
-test('rollRarityWithPity: 累计25抽硬保底必出SSR', () => {
-  assert.strictEqual(rollRarityWithPity(24, () => 0.99).rarity, 'SSR')
-  assert.strictEqual(rollRarityWithPity(24, () => 0.99).ssrPity, 0)
+test('rollRarity4: 新手第8抽必SSR；日历强制覆盖一切；节日 KOI×5；福签把 R 抬到 SR', () => {
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 7 }, {}, () => 0.99).rarity, 'SSR')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 7 }, { forcedRarity: 'KOI' }, () => 0.99).rarity, 'KOI')
+  assert.equal(rollRarity4({ ssrPity: 0, totalDraws: 100 }, { festivalKoiBoost: true }, () => 0.04).rarity, 'KOI')
+  const up = rollRarity4({ ssrPity: 0, totalDraws: 100 }, { hasTicket: true }, () => 0.9)
+  assert.equal(up.rarity, 'SR'); assert.equal(up.usedTicket, true)
+  const noUp = rollRarity4({ ssrPity: 10, totalDraws: 100 }, { hasTicket: true }, () => 0.15)
+  assert.equal(noUp.rarity, 'SSR'); assert.equal(noUp.usedTicket, false)
 })
 
-test('rollRarityWithPity: 与选菜解耦（只吃 pity + rng）', () => {
-  const food = { name: '蛋炒饭', tags: [], defaultPoolWeight: 1.0 }
-  assert.strictEqual(rollRarityWithPity(0, () => 0.005).rarity, 'SSR')
-  assert.strictEqual(weightedPick([food], {}, () => 0.5).name, '蛋炒饭')
+test('pickShellColor: 只出本档色；rng 边界落首/尾', () => {
+  assert.equal(pickShellColor('R', null, () => 0), 'milk')
+  assert.equal(pickShellColor('R', null, () => 0.999), 'mando')
+  assert.equal(pickShellColor('KOI', null, () => 0.5), 'blackdia')
+  for (const tier of Object.keys(SHELL_COLORS)) {
+    const c = pickShellColor(tier, null, Math.random)
+    assert.ok(SHELL_COLORS[tier].includes(c))
+  }
+})
+
+test('pickShellColor: 不立即重复（命中上次则顺移一位；单色档除外）', () => {
+  assert.equal(pickShellColor('R', 'milk', () => 0), 'sky')
+  assert.equal(pickShellColor('SR', 'mint', () => 0.999), 'pink')
+  assert.equal(pickShellColor('KOI', 'blackdia', () => 0), 'blackdia')
+})
+
+test('quota: 时段归属 3/9/15/21，2:59 归前日21点窗、3:01 归当日3点窗', () => {
+  const d259 = new Date(2026, 5, 11, 2, 59).getTime()
+  const d301 = new Date(2026, 5, 11, 3, 1).getTime()
+  assert.equal(quotaWindowStart(d259), new Date(2026, 5, 10, 21, 0, 0, 0).getTime())
+  assert.equal(quotaWindowStart(d301), new Date(2026, 5, 11, 3, 0, 0, 0).getTime())
+  assert.equal(quotaWindowStart(new Date(2026, 5, 11, 14, 59).getTime()), new Date(2026, 5, 11, 9, 0, 0, 0).getTime())
+})
+
+test('quota: 同窗累计、跨窗重置、剩余不为负；下次刷新点正确', () => {
+  const now = new Date(2026, 5, 11, 10, 0).getTime()
+  const ws = quotaWindowStart(now)
+  assert.deepEqual(quotaState(null, now), { windowStart: ws, used: 0, remaining: 15 })
+  assert.equal(quotaState({ windowStart: ws, used: 15 }, now).remaining, 0)
+  assert.equal(quotaState({ windowStart: ws, used: 20 }, now).remaining, 0)
+  assert.equal(quotaState({ windowStart: ws - 1, used: 15 }, now).remaining, 15)
+  assert.equal(nextQuotaRefresh(now), new Date(2026, 5, 11, 15, 0, 0, 0).getTime())
+  assert.equal(nextQuotaRefresh(new Date(2026, 5, 11, 22, 0).getTime()), new Date(2026, 5, 12, 3, 0, 0, 0).getTime())
+})
+
+// ===== 饭运日历 =====
+
+function dayN(n) { return new Date(2026, 0, n, 12, 0).getTime() } // 2026-01-n 中午
+
+test('日历: 新一天活跃天数+1，同日再抽不重复计数也不再强制', () => {
+  let r = calendarOnDraw(null, dayN(1))
+  assert.equal(r.record.activeDays, 1); assert.equal(r.forcedRarity, null)
+  const again = calendarOnDraw(r.record, dayN(1))
+  assert.equal(again.record.activeDays, 1); assert.equal(again.forcedRarity, null)
+})
+
+test('日历: 第14/28天首抽强制SSR、第52天强制KOI并重置开新一轮；断签不清零', () => {
+  let rec = null
+  for (let n = 1; n <= 13; n++) rec = calendarOnDraw(rec, dayN(n)).record
+  const d14 = calendarOnDraw(rec, dayN(14))
+  assert.equal(d14.forcedRarity, 'SSR')
+  rec = d14.record
+  const d21 = calendarOnDraw(rec, dayN(21))
+  assert.equal(d21.record.activeDays, 15); assert.equal(d21.forcedRarity, null)
+  rec = d21.record
+  let day = 22
+  while (rec.activeDays < 27) { rec = calendarOnDraw(rec, dayN(day++)).record }
+  const d28 = calendarOnDraw(rec, dayN(day++))
+  assert.equal(d28.forcedRarity, 'SSR'); rec = d28.record
+  while (rec.activeDays < 51) { rec = calendarOnDraw(rec, dayN(day++)).record }
+  const d52 = calendarOnDraw(rec, dayN(day++))
+  assert.equal(d52.forcedRarity, 'KOI')
+  assert.equal(d52.record.activeDays, 0)
+  assert.equal(d52.record.cycle, 1)
+  const next = calendarOnDraw(d52.record, dayN(day))
+  assert.equal(next.record.activeDays, 1)
+  assert.deepEqual(d52.record.claimed, [])   // 重置后 claimed 清空（第二轮里程碑可再触发）
+  // 第二轮推进到第 14 天，SSR 里程碑再次生效
+  let rec2 = next.record
+  let day2 = day + 1
+  while (rec2.activeDays < 13) { rec2 = calendarOnDraw(rec2, dayN(day2++)).record }
+  assert.equal(calendarOnDraw(rec2, dayN(day2)).forcedRarity, 'SSR')
+})
+
+test('节日: 固定节日/七夕表/自定义纪念日命中，平日不命中', () => {
+  assert.ok(isFestival(new Date(2026, 4, 20), []))                       // 5-20
+  assert.ok(isFestival(new Date(2026, 1, 14), []))                       // 2-14
+  assert.ok(isFestival(new Date(2026, 7, 19), []))                       // 七夕2026
+  assert.ok(isFestival(new Date(2026, 2, 3), ['03-03']))                 // 自定义生日
+  assert.equal(isFestival(new Date(2026, 2, 3), []), false)
+})
+
+test('cardPalette: 10 壳全覆盖且字段齐整；未知壳回退 milk', () => {
+  for (const tier of Object.keys(SHELL_COLORS)) for (const shell of SHELL_COLORS[tier]) {
+    const p = cardPalette(shell)
+    for (const k of ['barFrom', 'barTo', 'artBg', 'nameColor', 'cardBg', 'rayColor']) {
+      assert.equal(typeof p[k], 'string', `${shell}.${k}`)
+      assert.ok(p[k].startsWith('#') || p[k].startsWith('rgba'), `${shell}.${k}`)
+    }
+  }
+  assert.equal(cardPalette('nonsense').barFrom, cardPalette('milk').barFrom)
+})
+
+test('福签发放: 第7天发放 / 同日幂等 / 第8天不发 / 断签清签', () => {
+  const mk = n => ({ name: 'x', emoji: '🍜', date: new Date(2026, 0, n).toISOString() })
+  const h7 = [1, 2, 3, 4, 5, 6, 7].map(mk)              // 2026-01-01 ~ 01-07 连续 7 天
+  const now7 = new Date(2026, 0, 7, 12, 0).getTime()
+  // ① 第 7 天：发放一张，lastGrantDay 记为今天（dayKey 月份从 0 计）
+  const g1 = evaluateTicketGrant(h7, { tickets: 0, lastGrantDay: '' }, now7)
+  assert.equal(g1.granted, true)
+  assert.equal(g1.tickets, 1)
+  assert.equal(g1.lastGrantDay, '2026-0-7')
+  // ② 同日重复调用：幂等，不再发
+  const g2 = evaluateTicketGrant(h7, g1, now7)
+  assert.equal(g2.granted, false)
+  assert.equal(g2.tickets, 1)
+  // ③ 第 8 天：streak=8 非 7 的倍数，不发
+  const g3 = evaluateTicketGrant(h7.concat([mk(8)]), g1, new Date(2026, 0, 8, 12, 0).getTime())
+  assert.equal(g3.granted, false)
+  assert.equal(g3.tickets, 1)
+  // ④ 断签：最后记录停在前天 → current=0，持有福签清零（lastGrantDay 不变）
+  const g4 = evaluateTicketGrant(h7, g1, new Date(2026, 0, 9, 12, 0).getTime())
+  assert.equal(g4.granted, false)
+  assert.equal(g4.tickets, 0)
+})
+
+// ===== 图鉴聚合下沉（buildDexView / buildDexBooks / dexMilestone）=====
+
+const DEX_RO = ['R', 'SR', 'SSR', 'KOI']  // 稳定档序，独立于 import 顺序
+
+test('buildDexView: 过滤脏数据（null/裸字符串/无 name）', () => {
+  const col = [null, 'x', { tiers: {} }, { name: '番茄炒蛋', emoji: '🍅', dexNo: 3, category: '家常菜', tiers: { R: { shell: 'milk' } } }]
+  const out = buildDexView(col, DEX_RO)
+  assert.equal(out.length, 1)
+  assert.equal(out[0].name, '番茄炒蛋')
+})
+
+test('buildDexView: 稳定档序 + topShell 取高档', () => {
+  const out = buildDexView([{ name: 'A', emoji: '🍜', tiers: { R: { shell: 'milk' }, SSR: { shell: 'ice' } } }], DEX_RO)
+  assert.deepStrictEqual(out[0].tierDots, ['R', 'SSR'])
+  assert.equal(out[0].topShell, 'ice')   // SSR 优先于 R
+})
+
+test('buildDexView: topShell 壳色缺省 milk', () => {
+  const out = buildDexView([{ name: 'B', emoji: '🍙', tiers: { R: {} } }], DEX_RO)
+  assert.equal(out[0].topShell, 'milk')
+})
+
+test('buildDexView: full 仅四档集齐为 true', () => {
+  const three = buildDexView([{ name: 'C', tiers: { R: {}, SR: {}, SSR: {} } }], DEX_RO)
+  assert.equal(three[0].full, false)
+  const four = buildDexView([{ name: 'D', tiers: { R: {}, SR: {}, SSR: {}, KOI: {} } }], DEX_RO)
+  assert.equal(four[0].full, true)
+})
+
+test('buildDexView: category 缺省空串且只含 7 个渲染键', () => {
+  const out = buildDexView([{ name: 'E', emoji: '🍲', dexNo: 9, tiers: { R: { shell: 'sky' } }, date: 'x' }], DEX_RO)
+  assert.equal(out[0].category, '')
+  assert.deepStrictEqual(Object.keys(out[0]).sort(), ['category', 'dexNo', 'emoji', 'full', 'name', 'tierDots', 'topShell'])
+})
+
+test('buildDexBooks: 首项「全部」口径 = 可抽主结果菜数', () => {
+  const dexView = buildDexView([{ name: 'a', category: '家常菜', tiers: { R: {} } }], DEX_RO)
+  const foods = [
+    { category: '家常菜', enabled: true, canBeMeal: true },
+    { category: '家常菜', enabled: true, canBeMeal: true },
+    { category: '小吃点心', enabled: true, canBeMeal: true },
+  ]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  assert.deepStrictEqual(books[0], { cat: '全部', lit: 1, total: 3 })
+})
+
+test('buildDexBooks: 分母排除出池(enabled:false)/配菜(canBeMeal:false)', () => {
+  const foods = [
+    { category: '家常菜', enabled: true, canBeMeal: true },
+    { category: '家常菜', enabled: false, canBeMeal: true },   // 出池
+    { category: '家常菜', enabled: true, canBeMeal: false },   // 配菜
+  ]
+  const books = buildDexBooks([], foods, CATEGORY_OPTIONS)
+  assert.equal(books[0].total, 1)
+})
+
+test('buildDexBooks: 按 CATEGORY_OPTIONS 顺序只列命中册', () => {
+  const dexView = [{ category: '小吃点心' }, { category: '家常菜' }]
+  const foods = [{ category: '家常菜', enabled: true, canBeMeal: true }, { category: '小吃点心', enabled: true, canBeMeal: true }]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  const cats = books.map(b => b.cat)
+  assert.equal(cats[0], '全部')
+  assert.deepStrictEqual(cats.slice(1), ['家常菜', '小吃点心'])   // 家常菜(idx0) 先于 小吃点心(idx1)
+})
+
+test('buildDexBooks: 词表外分类兜底不丢册且不重复', () => {
+  const dexView = [{ category: '火星菜' }]
+  const foods = [{ category: '火星菜', enabled: true, canBeMeal: true }]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  const mars = books.filter(b => b.cat === '火星菜')
+  assert.equal(mars.length, 1)
+  assert.deepStrictEqual(mars[0], { cat: '火星菜', lit: 1, total: 1 })
+})
+
+test('buildDexBooks: category 空串不产生空名分册（守卫 if(d.category)）', () => {
+  const dexView = [{ category: '' }, { category: '家常菜' }]
+  const foods = [{ category: '家常菜', enabled: true, canBeMeal: true }]
+  const books = buildDexBooks(dexView, foods, CATEGORY_OPTIONS)
+  assert.equal(books.some(b => b.cat === ''), false)
+})
+
+test('dexMilestone: 未达任何称号', () => {
+  assert.deepStrictEqual(dexMilestone(5, DEX_MILESTONES), { current: 5, next: { n: 10, title: '初探食客' }, earned: '' })
+})
+
+test('dexMilestone: 达成中间称号取最高', () => {
+  const m = dexMilestone(35, DEX_MILESTONES)
+  assert.equal(m.earned, '资深食客')
+  assert.deepStrictEqual(m.next, { n: 50, title: '美食家' })
+  assert.equal(m.current, 35)
+})
+
+test('dexMilestone: 已达最高无下一档', () => {
+  const m = dexMilestone(120, DEX_MILESTONES)
+  assert.equal(m.earned, '传说食神')
+  assert.equal(m.next, null)
+})
+
+test('options: DEX_MILESTONES 形状不变', () => {
+  assert.deepStrictEqual(DEX_MILESTONES, [
+    { n: 10, title: '初探食客' }, { n: 30, title: '资深食客' },
+    { n: 50, title: '美食家' }, { n: 100, title: '传说食神' },
+  ])
+})
+
+// ===== 揭晓时长系数下沉（revealFactor，逐字复刻原 onTapBox 真实逻辑：fast 与 reduceMotion 无关）=====
+
+test('revealFactor: 常规(首抽,无fast无reduce)→ factor=1, fast=false', () => {
+  assert.deepStrictEqual(revealFactor({ fastReveal: false, reduceMotion: false }, 0, { total: 3900 }), { factor: 1, fast: false })
+})
+
+test('revealFactor: 同会话第2抽起 → fast=true, factor=0.5', () => {
+  assert.deepStrictEqual(revealFactor({ fastReveal: false, reduceMotion: false }, 1, { total: 3900 }), { factor: 0.5, fast: true })
+})
+
+test('revealFactor: 设置快速揭晓(首抽) → fast=true, factor=0.5', () => {
+  assert.deepStrictEqual(revealFactor({ fastReveal: true, reduceMotion: false }, 0, { total: 3900 }), { factor: 0.5, fast: true })
+})
+
+test('revealFactor: reduceMotion 压缩 factor，但不吞 fast（fastReveal 时 fast 仍 true）', () => {
+  const r = revealFactor({ fastReveal: true, reduceMotion: true }, 0, { total: 3900 })
+  assert.equal(r.factor, 900 / 3900)
+  assert.equal(r.fast, true)   // 真实 onTapBox: fast = fastReveal||sessionDrawCount>0，与 reduceMotion 无关
+})
+
+test('revealFactor: reduceMotion 且非 fast → factor=900/total, fast=false', () => {
+  const r = revealFactor({ fastReveal: false, reduceMotion: true }, 0, { total: 3900 })
+  assert.equal(r.factor, 900 / 3900)
+  assert.equal(r.fast, false)
+})
+
+test('revealFactor: reduceMotion 各档 factor=900/total 精确', () => {
+  assert.equal(revealFactor({ reduceMotion: true }, 0, { total: 4700 }).factor, 900 / 4700)
+  assert.equal(revealFactor({ reduceMotion: true }, 0, { total: 6200 }).factor, 900 / 6200)
+})
+
+test('revealFactor: consts 逐键可注入覆盖默认', () => {
+  assert.equal(revealFactor({ reduceMotion: true }, 0, { total: 1000 }, { REDUCED_TOTAL_MS: 500, FAST_REVEAL_FACTOR: 0.3 }).factor, 0.5)
+})
+
+test('revealFactor: settings 空对象兜底 → factor=1, fast=false', () => {
+  assert.deepStrictEqual(revealFactor({}, 0, { total: 3900 }), { factor: 1, fast: false })
 })

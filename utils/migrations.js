@@ -4,7 +4,7 @@
 // store 可注入（默认走 storage.js），便于单测。
 const { safeGet, safeSet, safeRemove } = require('./storage.js')
 
-const SCHEMA_VERSION = 2
+const SCHEMA_VERSION = 4
 const SCHEMA_KEY = 'wtec_schema_version'
 
 const MIGRATIONS = [
@@ -32,6 +32,40 @@ const MIGRATIONS = [
     run: (s) => {
       s.remove('wtec_week_food')
       s.remove('wtec_week_food_date')
+    },
+  },
+  {
+    v: 3, // v2→v3：图鉴改集齐制——条目从 {name,emoji,category,date} 升为 {…, dexNo, tiers:{SSR:{date,shell}}}
+    run: (s) => {
+      const dex = s.get('wtec_ssr_dex', [])
+      if (!Array.isArray(dex)) return
+      const out = dex.map(e => {
+        if (!e || typeof e !== 'object') return e // 非对象条目（如裸字符串）原样保留
+        if (e.tiers) return e // 已是新结构（幂等）
+        return {
+          name: e.name, emoji: e.emoji, category: e.category, dexNo: null,
+          tiers: { SSR: { date: e.date || new Date().toISOString(), shell: 'goldia' } },
+        }
+      })
+      s.set('wtec_ssr_dex', out)
+    },
+  },
+  {
+    v: 4, // v3→v4：随 v9 菜单瘦身做「全新版本」——重置抽卡/收集进度。
+    // 保留：收藏 wtec_fav、设置 wtec_settings；自建菜由 FOODS_SEED_VERSION 重播种时保留，不在此处理。
+    run: (s) => {
+      ;[
+        'wtec_ssr_dex',          // 图鉴收集
+        'wtec_ssr_pity',         // 抽卡保底计数
+        'wtec_total_draws',      // 累计抽数
+        'wtec_draw_quota',       // 时段抽取配额
+        'wtec_fortune_calendar', // 饭运日历
+        'wtec_fortune_ticket',   // 福签持有数
+        'wtec_ticket_grant_day', // 福签最近发放日
+        'wtec_cooldown_fam',     // 冷却家族
+        'wtec_last_shell',       // 档内壳色防重
+        'wtec_history',          // 决策历史
+      ].forEach(k => s.remove(k))
     },
   },
 ]

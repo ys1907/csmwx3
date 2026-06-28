@@ -43,6 +43,9 @@ Page({
     showFoodSheet: false,
     editingId: null,             // null=新增，否则编辑该 _id
     foodForm: { name: '', emoji: '', categoryIdx: 0, sceneIdx: 0, budgetIdx: 0, timeIdx: 0, tags: '' },
+    // 删除确认 Sheet（自绘贴纸风，替代 wx.showModal）
+    confirmDeleteId: '',
+    confirmDeleteName: '',
     statusBarHeight: 44,
   },
 
@@ -272,26 +275,27 @@ Page({
     })
   },
 
-  // 删除（破坏性，需确认）
+  // 删除（破坏性，需确认）——确认 UI 为自绘贴纸 Sheet（见 wxml 末尾）
   deleteFood(e) {
     const id = e.currentTarget.dataset.id || this.data.editingId
     const food = (this._foods || []).find(f => f._id === id)
-    wx.showModal({
-      title: '删除菜品',
-      content: food ? `确定删除「${food.name}」吗？` : '确定删除吗？',
-      confirmText: '删除',
-      confirmColor: '#FF3B30',
-      success: (res) => {
-        if (!res.confirm) return
-        const newFoods = (this._foods || []).filter(f => f._id !== id)
-        this._foods = newFoods
-        this.setData({ foodCount: newFoods.length, showFoodSheet: false }, () => {
-          this.persistFoods(newFoods)
-          this.computeDisplayFoods(false)
-          wx.showToast({ title: '已删除', icon: 'success' })
-        })
-      }
+    this.setData({ confirmDeleteId: id, confirmDeleteName: food ? food.name : '' })
+  },
+
+  onConfirmDelete() {
+    const id = this.data.confirmDeleteId
+    if (!id) return
+    const newFoods = (this._foods || []).filter(f => f._id !== id)
+    this._foods = newFoods
+    this.setData({ foodCount: newFoods.length, showFoodSheet: false, confirmDeleteId: '', confirmDeleteName: '' }, () => {
+      this.persistFoods(newFoods)
+      this.computeDisplayFoods(false)
+      wx.showToast({ title: '已删除', icon: 'success' })
     })
+  },
+
+  onCancelDelete() {
+    this.setData({ confirmDeleteId: '', confirmDeleteName: '' })
   },
 
   // ===== 历史 / 收藏 =====
@@ -360,27 +364,24 @@ Page({
     // 仅导出「新增 + 被编辑过」的菜：按 _id 比对内置种子并逐字段判断差异，
     // 避免旧逻辑「按菜名剔除内置菜」导致改过的内置菜被当作原版而丢失编辑
     const seedById = new Map(foodsData.map(util.migrateFood).map(f => [f._id, f]))
-    const isCustomOrEdited = (f) => {
-      const seed = seedById.get(f._id)
-      if (!seed) return true
-      return f.name !== seed.name || f.emoji !== seed.emoji || f.category !== seed.category ||
-        f.scene !== seed.scene || f.budget !== seed.budget || f.time !== seed.time ||
-        (f.tags || []).join(',') !== (seed.tags || []).join(',') ||
-        (f.scenes || []).join(',') !== (seed.scenes || []).join(',') ||
-        (f.mealPeriods || []).join(',') !== (seed.mealPeriods || []).join(',') ||
-        f.canBeMeal !== seed.canBeMeal || f.enabled !== seed.enabled ||
-        f.defaultPoolWeight !== seed.defaultPoolWeight || f.spicyLevel !== seed.spicyLevel
-    }
     const payload = {
       version: APP_VERSION,
       exportAt: new Date().toISOString(),
-      foods: foods.filter(isCustomOrEdited),
+      foods: foods.filter(f => util.isSeedEdited(f, seedById.get(f._id))),
       history,
       favorites,
-      // 换机迁移要带上抽卡与冷却状态（pkData 属已下线玩法，不再导出；导入侧仍兼容旧备份）
+      // 换机迁移要带上抽卡与冷却状态（pkData 属已下线玩法，已彻底移除）
       ssrPity: safeGet(STORAGE_KEYS.ssrPity, 0),
       ssrCollection: safeGet(STORAGE_KEYS.ssrCollection, []),
-      cooldownFamilyPicks: safeGet(STORAGE_KEYS.cooldownFamilyPicks, {})
+      cooldownFamilyPicks: safeGet(STORAGE_KEYS.cooldownFamilyPicks, {}),
+      // v8 扭蛋全量状态：饭运日历/福签/发签日/终生抽数/壳色防重/设置/时段配额
+      fortuneCalendar: safeGet(STORAGE_KEYS.fortuneCalendar, null),
+      fortuneTicket: safeGet(STORAGE_KEYS.fortuneTicket, 0),
+      ticketGrantDay: safeGet(STORAGE_KEYS.ticketGrantDay, ''),
+      totalDraws: safeGet(STORAGE_KEYS.totalDraws, 0),
+      lastShell: safeGet(STORAGE_KEYS.lastShell, {}),
+      settings: safeGet(STORAGE_KEYS.settings, null),
+      drawQuota: safeGet(STORAGE_KEYS.drawQuota, null)
     }
     wx.setClipboardData({
       data: JSON.stringify(payload, null, 2),
@@ -394,7 +395,7 @@ Page({
         try {
           const payload = JSON.parse(res.data)
           if (!payload || typeof payload !== 'object') throw new Error('格式错误')
-          const { foods: importFoods, history: importHistory, favorites: importFavorites, pkData: importPk } = payload
+          const { foods: importFoods, history: importHistory, favorites: importFavorites } = payload
           const favorites = this.data.favorites
           const history = this._history || []
           // 按 _id 优先合并：同 _id 覆盖（恢复对内置菜的编辑），同名异 id 合并字段保留本地 id，全新菜追加。
@@ -454,19 +455,53 @@ Page({
           }, () => {
             this.persistFoods(mergedFoods)
             this.saveUserData()
-            if (importPk && typeof importPk === 'object') safeSet(STORAGE_KEYS.pkData, importPk) // 旧备份兼容
             // 抽卡与冷却状态：取两边较大/合并，避免导入旧备份把本地进度倒退
             if (typeof payload.ssrPity === 'number') {
               safeSet(STORAGE_KEYS.ssrPity, Math.max(safeGet(STORAGE_KEYS.ssrPity, 0), payload.ssrPity))
             }
             if (Array.isArray(payload.ssrCollection)) {
+              // 老备份条目无 tiers → 按 migrations v3 同款规则就地变形（默认壳 goldia）；裸字符串/null 条目丢弃
+              const nowIso = new Date().toISOString()
+              const importedDex = payload.ssrCollection
+                .filter(c => c && typeof c === 'object' && c.name)
+                .map(c => c.tiers ? c : {
+                  name: c.name, emoji: c.emoji, category: c.category, dexNo: null,
+                  tiers: { SSR: { date: c.date || nowIso, shell: 'goldia' } },
+                })
               const localDex = safeGet(STORAGE_KEYS.ssrCollection, [])
-              const dexNames = new Set(localDex.map(c => c.name))
-              const mergedDex = localDex.concat(payload.ssrCollection.filter(c => c && c.name && !dexNames.has(c.name)))
+              const dexNames = new Set(localDex.map(c => c && c.name))
+              const mergedDex = localDex.concat(importedDex.filter(c => !dexNames.has(c.name)))
               safeSet(STORAGE_KEYS.ssrCollection, mergedDex)
             }
             if (payload.cooldownFamilyPicks && typeof payload.cooldownFamilyPicks === 'object') {
               safeSet(STORAGE_KEYS.cooldownFamilyPicks, { ...payload.cooldownFamilyPicks, ...safeGet(STORAGE_KEYS.cooldownFamilyPicks, {}) })
+            }
+            // ===== v8 扭蛋状态恢复（老备份无这些键 → 整段静默跳过；粗校验防脏数据） =====
+            // 数字进度键取两边较大值：避免导入旧备份把本地倒退（totalDraws 倒退还会重触发新手第 8 抽必 SSR）
+            if (typeof payload.totalDraws === 'number' && isFinite(payload.totalDraws)) {
+              safeSet(STORAGE_KEYS.totalDraws, Math.max(safeGet(STORAGE_KEYS.totalDraws, 0), payload.totalDraws))
+            }
+            if (typeof payload.fortuneTicket === 'number' && isFinite(payload.fortuneTicket)) {
+              safeSet(STORAGE_KEYS.fortuneTicket, Math.max(safeGet(STORAGE_KEYS.fortuneTicket, 0), payload.fortuneTicket))
+            }
+            if (typeof payload.ticketGrantDay === 'string' && payload.ticketGrantDay) {
+              safeSet(STORAGE_KEYS.ticketGrantDay, payload.ticketGrantDay)
+            }
+            if (payload.fortuneCalendar && typeof payload.fortuneCalendar === 'object') {
+              // 活跃天数少的一侧视为旧档，不让旧备份覆盖本地日历进度
+              const localCal = safeGet(STORAGE_KEYS.fortuneCalendar, null)
+              if (!localCal || (payload.fortuneCalendar.activeDays || 0) >= (localCal.activeDays || 0)) {
+                safeSet(STORAGE_KEYS.fortuneCalendar, payload.fortuneCalendar)
+              }
+            }
+            if (payload.lastShell && typeof payload.lastShell === 'object') {
+              safeSet(STORAGE_KEYS.lastShell, { ...payload.lastShell, ...safeGet(STORAGE_KEYS.lastShell, {}) })  // 本地更近，本地优先
+            }
+            if (payload.settings && typeof payload.settings === 'object') {
+              safeSet(STORAGE_KEYS.settings, { ...safeGet(STORAGE_KEYS.settings, {}), ...payload.settings })  // 恢复语义，备份优先
+            }
+            if (payload.drawQuota && typeof payload.drawQuota === 'object' && safeGet(STORAGE_KEYS.drawQuota, null) === null) {
+              safeSet(STORAGE_KEYS.drawQuota, payload.drawQuota)  // 配额是时段性状态：本机已有则不被备份顶替（防导入刷配额）
             }
             this.computeDisplayFoods(false)
             wx.showToast({ title: '导入成功', icon: 'success' })
